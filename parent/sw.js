@@ -1,6 +1,6 @@
 /* 金錢的秘密基地・家長版：離線快取。更新家長版時把 VERSION 改掉，舊快取會自動清除。
    VERSION 要以 mgpa- 開頭，只清家長版自己的快取，不碰國小版（mg-）、國中版（mgjh-）和首頁（mgroot-）。 */
-const VERSION = 'mgpa-2026-12-06g';
+const VERSION = 'mgpa-2026-12-06h';
 const CORE = ['./', './index.html', './handbook.html', './manifest.webmanifest',
   './garden.webp', './greenhouse.webp', './harbor.webp', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
