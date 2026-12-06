@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>金錢的秘密基地・家長版</title>
+<meta name="description" content="陪孩子學理財的家長版：十站對應孩子在學校的闖關內容，分國小與國中情境，每站有「在家可以這樣做」、親子任務和感受練習，完成後可列印家庭理財約定。免帳號，紀錄只存在裝置。陳靜姿校長製作。">
+<meta name="theme-color" content="#F2B45C">
+<!-- LINE／Facebook 分享預覽。網址對應 GitHub 儲存庫 chancey58-spec/money-garden 的 parent/ 資料夾；改作者放到自己的帳號時，請把 og:url 和 og:image 換成自己的網址 -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="金錢的秘密基地・家長版">
+<meta property="og:title" content="金錢的秘密基地・家長版｜陪孩子學理財">
+<meta property="og:description" content="十站對應孩子在學校的理財闖關，分國小、國中情境。在家可以這樣做、親子任務、孩子想買被拒絕時怎麼回應，最後一起訂家庭理財約定。免帳號，紀錄只存在裝置。陳靜姿校長製作。">
+<meta property="og:url" content="https://chancey58-spec.github.io/money-garden/parent/">
+<meta property="og:image" content="https://chancey58-spec.github.io/money-garden/parent/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap">
+<style>
+:root{
+  --sky1:#FBD9A6; --sky2:#FFF1DC; --bg:#FFF9EF; --surface:#FFFFFF; --surface-2:#FFF6E6; --ink:#2E2A22; --muted:#6A6255; --line:#EADCC4;
+  --leaf:#2E9E4F; --leaf-dk:#22763B; --leaf-soft:#DDF4E2; --water:#2C8BDD; --water-dk:#1E6AB0; --water-soft:#DCEEFD;
+  --sun:#E8962A; --sun-dk:#A8620F; --sun-soft:#FFEBCC; --berry:#D63F63; --berry-dk:#C2304F; --berry-soft:#FDE1E7; --grape:#7D52C9; --grape-soft:#EEE5FC;
+  --display:"LXGW WenKai TC","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  --body:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --sky1:#2A1E10; --sky2:#3A2B18; --bg:#17140F; --surface:#231E17; --surface-2:#2C251C; --ink:#F3ECDF; --muted:#BDB2A0; --line:#40362A;
+  --leaf:#5CC77B; --leaf-dk:#7DD896; --leaf-soft:#1F3A27; --water:#6BB3F0; --water-dk:#8CC5F5; --water-soft:#1B3049;
+  --sun:#F2B45C; --sun-dk:#F6C77E; --sun-soft:#3E2E15; --berry:#F07A97; --berry-dk:#F07A97; --berry-soft:#45202A; --grape:#B497EE; --grape-soft:#2E2445;
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);color:var(--ink);background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 220px,var(--bg) 460px);min-height:100vh;line-height:1.7;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--water-dk)}
+.top{max-width:1000px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:1.35rem;letter-spacing:.03em;cursor:pointer;background:none;border:0;padding:0}
+.homep{text-decoration:none;font-weight:700;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:4px 14px;color:var(--ink);white-space:nowrap}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+@media (max-width:560px){.homep span{display:none}.brand{font-size:1.1rem}}
+main{max-width:1000px;margin:0 auto;padding:4px 18px 28px}
+h1,h2,h3{font-family:var(--display);line-height:1.35}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);margin:.2em 0 .1em}
+h2{font-size:1.45rem;margin:0 0 .4em}
+h3{font-size:1.15rem;margin:0 0 .35em}
+.lead{margin:0 0 14px;color:var(--muted);font-size:1.05rem}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:18px 20px;margin:0 0 16px;box-shadow:0 6px 18px rgba(90,60,20,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:10px 18px;min-height:46px;font-weight:700;cursor:pointer;background:var(--c,var(--sun-dk));color:#fff;text-decoration:none}
+.btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.btn.small{min-height:36px;padding:4px 12px;font-size:.92rem}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+@media (prefers-color-scheme: dark){.btn:not(.ghost){color:#1A140C}}
+.link{background:none;border:0;color:var(--water-dk);text-decoration:underline;cursor:pointer;padding:2px 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:.92rem}
+ul.tidy{margin:.2em 0 0;padding-left:1.25em} ul.tidy li{margin:.25em 0}
+/* 登入 */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}
+.hero img{width:100%;height:auto;border-radius:22px;display:block;aspect-ratio:4/3;object-fit:cover}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero img{aspect-ratio:16/7;order:-1}}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:10px 0}
+.kid{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--surface-2);border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
+.kid b{font-size:1.15rem}
+.field{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.field input,.field select,.field textarea,.inp{border:2px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surface);min-height:44px}
+.field textarea{min-height:76px;resize:vertical}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:8px 16px;min-height:42px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sun-dk);color:#fff}
+@media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{color:#1A140C}}
+/* 首頁 */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 16px}
+.tool{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.tool b{font-size:1.05rem} .tool span{color:var(--muted);font-size:.88rem}
+.region{margin:0 0 22px}
+.banner{position:relative;border-radius:22px;overflow:hidden;margin:0 0 10px}
+.banner img{width:100%;height:150px!important;object-fit:cover;display:block}
+.banner div{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0));color:#fff}
+.banner h2{margin:0;font-size:1.35rem;color:#fff} .banner p{margin:0;font-size:.92rem;opacity:.95}
+.stations{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.stc{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px 14px;cursor:pointer}
+.stc .no{font-size:.85rem;color:var(--muted);font-weight:700}
+.stc b{font-size:1.08rem;font-family:var(--display)}
+.stc .sch{font-size:.85rem;color:var(--muted)}
+.stc.learned{border-color:var(--leaf)}
+.stc.next{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun-soft)}
+.stc .bd{position:absolute;top:8px;right:10px;font-size:1.5rem}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--surface-2);border:1px solid var(--line)}
+.pill.ok{background:var(--leaf-soft);color:var(--leaf-dk);border-color:transparent}
+.pill.sch{background:var(--water-soft);color:var(--water-dk);border-color:transparent}
+.pill.nx{background:var(--sun-soft);color:var(--sun-dk);border-color:transparent}
+details.steps summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.three div{background:var(--surface-2);border-radius:14px;padding:10px 12px}
+@media (max-width:640px){.three{grid-template-columns:1fr}}
+/* 站內 */
+.sthead{display:flex;gap:14px;align-items:center}
+.sthead .ge{font-size:3rem;line-height:1}
+.school{background:var(--water-soft);color:var(--water-dk);border-radius:14px;padding:8px 12px;font-weight:700;margin:10px 0 0}
+.sec h3 .n{display:inline-block;min-width:1.6em;text-align:center;border-radius:999px;background:var(--sun-soft);color:var(--sun-dk);margin-right:6px}
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 14px;cursor:pointer;min-height:46px}
+.opt.good{border-color:var(--leaf);background:var(--leaf-soft)}
+.opt.bad{border-color:var(--berry);background:var(--berry-soft)}
+.opt.sel{outline:3px solid var(--sun);outline-offset:1px}
+.why{display:block;font-size:.92rem;margin-top:4px;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:42px}
+.chip[aria-pressed="true"]{background:var(--sun-soft);border-color:var(--sun)}
+.chip.likely{border-color:var(--leaf)}
+.scene{background:var(--surface-2);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.scene .e{font-size:2.2rem;line-height:1}
+.fb{border-radius:14px;padding:10px 14px;margin-top:8px}
+.fb.ok{background:var(--leaf-soft)} .fb.no{background:var(--sun-soft)}
+.check{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;min-height:44px}
+.check input{width:24px;height:24px;accent-color:var(--leaf)}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+/* 人格 */
+.pq{border-top:1px dashed var(--line);padding:10px 0}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.scale button{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 4px;min-height:44px;cursor:pointer;font-size:.9rem}
+.scale button[aria-pressed="true"]{background:var(--sun-dk);border-color:var(--sun-dk);color:#fff}
+@media (prefers-color-scheme: dark){.scale button[aria-pressed="true"]{color:#1A140C}}
+.ptype{display:flex;gap:12px;background:var(--surface-2);border-radius:16px;padding:12px 14px;margin:8px 0}
+.ptype .e{font-size:2.2rem;line-height:1}
+/* 徽章 */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.bdg{text-align:center;border:2px solid var(--line);border-radius:18px;padding:12px 8px;background:var(--surface)}
+.bdg .e{font-size:2.4rem;display:block}
+.bdg.off{opacity:.4;filter:grayscale(1)}
+.bdg b{display:block}
+/* 約定 */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+@media (max-width:640px){.pgrid{grid-template-columns:1fr}}
+.pct{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:520px){.pct{grid-template-columns:repeat(2,1fr)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+#storeWarn{display:none;background:#C62828;color:#fff;text-align:center;padding:8px 12px;font-weight:700}
+.credit{max-width:1000px;margin:0 auto;padding:8px 18px 32px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.86rem;color:var(--muted)}
+.credit a{color:inherit}
+#printArea{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  body.pp > *:not(#printArea){display:none!important}
+  body.pp #printArea{display:block}
+  #printArea{font-family:var(--body);color:#000}
+  #printArea h1{text-align:center;font-size:24pt;margin:0 0 4pt}
+  #printArea .sub{text-align:center;margin:0 0 12pt}
+  #printArea table{width:100%;border-collapse:collapse;font-size:12pt}
+  #printArea th,#printArea td{border:1px solid #999;padding:6pt 8pt;vertical-align:top;text-align:left}
+  #printArea th{width:26%;background:#f6efe2}
+  #printArea .sign{display:flex;justify-content:space-around;margin-top:28pt;font-size:13pt}
+  #printArea .foot{margin-top:18pt;font-size:9pt;color:#555;text-align:center}
+}
+</style>
+</head>
+<body>
+<div id="storeWarn">⚠️ 這個瀏覽器無法儲存紀錄（可能是無痕模式），關掉頁面後紀錄會消失。</div>
+<header class="top">
+  <a class="homep" href="../index.html" title="回到首頁">🏠<span> 回到年段選擇</span></a>
+  <button class="brand" data-act="home">金錢的秘密基地・家長版</button>
+  <div class="who" id="who"></div>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer class="credit" id="credit"></footer>
+<div id="printArea"></div>
+<script>
+/* ===== 內容資料：每站分國小（es）與國中（jh）情境 ===== */
+const REGIONS=[
+ {key:'basic',name:'初階・秘密花園',img:'garden.webp',ids:[1,2,3,4],es:'建立金錢觀念',jh:'金錢觀念與預算（孩子七年級）'},
+ {key:'mid',name:'中階・溫室',img:'greenhouse.webp',ids:[5,6,7],es:'數位安全與自我價值',jh:'數位金融與消費自主（孩子八年級）'},
+ {key:'adv',name:'進階・世界花市港口',img:'harbor.webp',ids:[8,9,10],es:'全球視野',jh:'全球經濟與公民責任（孩子九年級）'}];
+const GUIDE={1:['🐰','兔兔'],2:['🦔','刺蝟阿刺'],3:['🐿️','松鼠博士'],4:['🕊️','白鴿'],5:['🐝','蜂蜂隊長'],6:['🐞','瓢蟲小點老闆'],7:['🐢','烏龜爺爺'],8:['🦩','紅鶴旅人芙拉'],9:['🐻','熊熊船長'],10:['🦌','鹿村長']};
+const BADGE={1:['💧','取捨陪伴者'],2:['🪣','水桶管家'],3:['⛄','時間園丁'],4:['⭐','守信榜樣'],5:['🔐','防詐守門人'],6:['💡','本領教練'],7:['⏳','冷靜示範者'],8:['🧪','物價觀察家'],9:['⚓','沉穩舵手'],10:['📜','約定見證人']};
+const ST={
+1:{
+ es:{title:'需要與想要',school:'國小第 1 站「魔法種子的選擇題」：分辨需要和想要',
+  core:['需要：沒有它，生活、健康或學習會出問題；想要：有了更開心，沒有也能過。','同一樣東西可能是需要，也可能是想要，要看情境（鞋子破了，或是想換新款）。','孩子學的不是「想要就是壞的」，而是先照顧需要，再有計畫地滿足想要。'],
+  home:['逛超市時玩「需要還是想要」：讓孩子把購物車裡的東西分兩類，說說理由。','孩子說「我想要」時，先回「聽起來你很喜歡」，再問「它是需要還是想要？」','家長自己買東西時也說出來：「這是想要，我下個月再買」，讓孩子看見大人的選擇。'],
+  task:{t:'購物車分類遊戲',p:'下次一起去超市，或一起看網購清單，請孩子把每樣東西分成「需要」和「想要」，再挑一樣「想要」，討論要不要買、什麼時候買。'},
+  talk:['你最近最想要的東西是什麼？為什麼想要？','有沒有什麼東西，你以前很想要，買了以後就不常用了？'],
+  myth:{q:'孩子說「我想要」時，先接住他的感受，再一起分辨需要和想要，比直接拒絕更有效。',a:true,why:'對。想要不是壞事。先接住感受，孩子比較聽得進去；再一起排先後、等待和規劃。一味拒絕，孩子反而學不到怎麼取捨。'},
+  feel:{e:'🃏',t:'孩子放學回來說：「全班都有新卡牌，只有我沒有！」你說這個月不買，他大哭：「你們都不懂！」',
+   fs:[['😢','失落',1],['😳','丟臉',1],['😍','羨慕',1],['😠','生氣',1],['😊','開心',0],['😴','無聊',0]],
+   rs:[['「沒有卡牌一定很難過，下課好像被排在外面。這個月的錢已經分配好了，我們來看看你的花錢桶，算算存幾週可以買。」',1,'先接住情緒，再說明理由，最後給孩子一個自己做得到的選擇（存錢）。這就是「接・說・選」。'],['「哭什麼！別人有你就要有嗎？」',0,'否定情緒，孩子會覺得「說出感受會被罵」，下次可能就不跟你說了。'],['「好啦好啦，別哭了，明天買給你。」',0,'用買東西止哭，孩子學到的是「哭鬧有用」。可以心疼，但界線要守住。']]}},
+ jh:{title:'需要、想要與機會成本',school:'國中第 1 站「每一筆錢都是選擇題」：需要與想要、機會成本',
+  core:['需要與想要要看情境判斷。同一支手機，可能是聯絡的需要，也可能是換新款的想要。','機會成本：選了 A 就放棄了 B，真正的代價是「放棄的那個最好選擇」。','國中生很在意同儕眼光，「大家都有」是很常見的壓力來源。'],
+  home:['孩子想換手機或球鞋時，請他列出「要放棄什麼」：存款目標、其他想買的東西、打工時數。','把錢換成時間：一雙 3,000 元的鞋，等於以最低工資打工約 15 小時。','家長分享自己做過的取捨，包括後悔的選擇，比說教更有說服力。'],
+  task:{t:'一張取捨清單',p:'請孩子挑一樣最近想買的東西，和你一起寫下：價格、要工作或存多久、買了會放棄什麼。寫完由孩子自己決定要不要買，家長只問問題、不下結論。'},
+  talk:['「大家都有」的時候，你心裡最在意的是什麼？','如果這筆錢不花在這裡，你最想拿來做什麼？'],
+  myth:{q:'國中生已經懂事了，花錢的事讓他自己決定就好，家長不用討論。',a:false,why:'讓孩子做決定很好，但國中生還在練習。家長可以陪他把代價想清楚，再讓他做主，而不是放手不管。'},
+  feel:{e:'📱',t:'孩子說：「全班只剩我用舊手機，我要換最新款。」你說現在的手機還能用，孩子甩門說：「你根本不在乎我在學校怎麼被看！」',
+   fs:[['😳','丟臉',1],['😠','生氣',1],['😔','被誤解',1],['😍','羨慕',1],['😌','安心',0],['🤩','興奮',0]],
+   rs:[['「被同學看到用舊手機，你一定很不舒服，我在乎這件事。手機還能用，所以家裡不會全額出。我們來算算，如果你想自己存一部分，要多久？」',1,'接住同儕壓力，說明家裡的原則，再把選擇交給孩子。國中生特別需要被當成能做決定的人。'],['「你們這代就是愛比較，我們以前哪有手機。」',0,'拿過去比較，孩子會覺得被看輕，討論就停了。'],['「好啦，買給你，但這學期成績要進步。」',0,'用物質交換成績，會把金錢和學習的意義混在一起，也沒有談到真正的需要。']]}}},
+2:{
+ es:{title:'零用錢與四個水桶',school:'國小第 2 站「保護花園的防護罩」：四個水桶分配零用錢',
+  core:['四個水桶：花錢、儲蓄、緊急預備金、給予。先分配，再花錢。','學校教的居家版是三格儲蓄罐 5:3:2：存錢 5、花錢 3、分享 2。','分法沒有標準答案，重要的是每個水桶都有水。'],
+  home:['零用錢固定時間、固定金額給，孩子才有辦法規劃。國小中高年級可以從每週給開始。','一起做三格或四格儲蓄罐，零用錢一拿到就先分。','花錢桶裡的錢讓孩子自己決定。即使買了你覺得不值得的東西，也是一次學習。'],
+  task:{t:'做一個家庭水桶罐',p:'和孩子一起用紙盒或玻璃瓶做三格儲蓄罐（存錢、花錢、分享），一起決定比例。這週的零用錢照比例放進去，週末一起看看每一格剩多少。'},
+  talk:['你覺得零用錢多少才夠？「夠」的意思是什麼？','如果花錢桶空了，還想買東西，你會怎麼辦？'],
+  myth:{q:'孩子還小，零用錢應該等他需要時再給，固定給反而會亂花。',a:false,why:'固定給才能練習規劃。不固定的零用錢，孩子學到的是「開口就有」，而不是「先分配再花」。'},
+  feel:{e:'🍬',t:'週三孩子的花錢桶已經空了，他想預支下週的零用錢買零食。你說不行，他說：「你好小氣！」',
+   fs:[['😠','生氣',1],['😣','後悔',1],['😤','不甘心',1],['😰','著急',1],['😎','驕傲',0],['😴','無聊',0]],
+   rs:[['「錢提早用完的感覺很難受，我懂。我們說好零用錢週日才發，這次不預支。你想想看，下週要怎麼分，才不會週三就沒了？」',1,'讓孩子承擔小小的後果，比幫他解決更有學習效果。同時陪他想下次的做法。'],['「誰叫你亂花，活該。」',0,'孩子已經很懊惱了，再責備只會讓他躲起來，不會想下次怎麼做。'],['「這次先借你，下次不要了喔。」',0,'一再預支，孩子會學到「錢不夠就跟人借」，界線也會越來越模糊。']]}},
+ jh:{title:'月預算與緊急預備金',school:'國中第 2 站「先分配，再花錢」：預算比例、四個水桶、緊急預備金',
+  core:['用比例做預算，例如：生活花費 50%、儲蓄 20%、緊急預備金 10%、自由運用與分享 20%。','緊急預備金是救急用的，不拿來買想要的東西。','國中生的開銷變大（交通、聚餐、文具、社團），零用錢可以改成「月給」，讓孩子練習管一個月。'],
+  home:['和孩子一起列出一個月的固定開銷，決定哪些由零用錢支付，哪些家長另外出。','零用錢改成月給前，先試一個月，月底一起檢討，再調整金額。','壓歲錢、獎學金這類大筆收入，也請孩子先寫預算再動用。'],
+  task:{t:'一張月預算表',p:'和孩子一起寫下一個月的零用錢預算：收入、固定支出（交通、早餐）、儲蓄目標、可以自由花的錢。月底再對照實際花費，聊聊哪裡和計畫不一樣。'},
+  talk:['一個月的零用錢，你覺得最難控制的是哪一項？','如果突然要多花一筆錢（例如手機摔壞），你會從哪裡拿？'],
+  myth:{q:'零用錢改成月給之前，可以先試一個月，月底一起檢討再調整金額。',a:true,why:'對。先試再調，孩子會覺得規則是一起訂的，也比較願意遵守。重點是約好哪些開銷由零用錢負責、多久檢討一次。'},
+  feel:{e:'🍱',t:'月中孩子說錢花完了，還有兩週的午餐和交通。他說：「再給我 1,000 就好。」你說要先看看記帳，他不耐煩：「很煩欸，給就給啊！」',
+   fs:[['😤','不耐煩',1],['😳','丟臉',1],['😰','焦慮',1],['😠','生氣',1],['😊','開心',0],['😌','輕鬆',0]],
+   rs:[['「錢不夠用很讓人心慌，被問又覺得很沒面子，對吧？午餐和交通是需要，我會先處理。但我們一起看看錢花到哪裡，下個月怎麼調整。」',1,'需要的部分先照顧好，但不跳過檢討。把「沒面子」說出來，孩子比較願意攤開記帳。'],['「下個月零用錢扣回來，自己想辦法。」',0,'午餐和交通是需要，直接斷掉會讓孩子陷入困境，也可能去跟別人借錢。'],['「好啦，給你，下次省一點。」',0,'沒有一起找原因，下個月很可能重演。']]}}},
+3:{
+ es:{title:'存錢與複利',school:'國小第 3 站「母雞與滾雪球」：資產、負債和複利',
+  core:['資產像會下蛋的母雞，會帶來更多錢；負債像偷吃種子的小怪獸，會讓錢一直流出去。','利息是銀行給的謝禮；複利是「謝禮也會生謝禮」，像滾雪球。','複利需要時間，越早開始越好。'],
+  home:['幫孩子開一個自己的存款帳戶，讓他看到利息入帳。','孩子存到一個目標金額時，家長可以「加碼」一點，當作家庭版的利息，鼓勵他持續存。','一起找家裡的「小怪獸」：每月扣款卻很少用的訂閱或會員。'],
+  task:{t:'家庭花園大偵探',p:'和孩子在家裡找一隻「母雞」（例如存款、會結果的植物）和一隻「小怪獸」（例如很少用的訂閱），各畫下來或拍照，說說為什麼。'},
+  talk:['如果你有 100 元，放一年會多一點，你願意等嗎？','家裡有沒有每個月都在付、但其實可以不要的東西？'],
+  myth:{q:'讓孩子看到存款利息入帳，即使金額很小，也有教育意義。',a:true,why:'對。孩子要學的是「時間的力量」和「等待的習慣」。金額小沒關係，親眼看到錢會自己長大，是很重要的體驗。'},
+  feel:{e:'⛄',t:'孩子存了兩個月，想全部領出來買一套積木。你提醒他存錢目標還沒到，他說：「存錢好慢、好無聊，我不要存了！」',
+   fs:[['😤','不耐煩',1],['😞','失望',1],['😩','想放棄',1],['🤩','興奮',0],['😨','害怕',0],['😎','得意',0]],
+   rs:[['「存了兩個月還沒到，真的會覺得好慢。你已經存了這麼多，很不容易。要不要畫一張進度表？或者我們商量，存到一半時我加碼一點。」',1,'肯定已經做到的部分，再用看得見的進度和小獎勵，幫孩子撐過「無聊期」。'],['「存錢本來就是這樣，忍耐一下。」',0,'道理沒錯，但沒接住孩子的感受，也沒給方法，孩子很可能真的放棄。'],['「那好吧，你的錢你決定，全部領出來吧。」',0,'孩子可以做決定，但家長可以先陪他想清楚，而不是在他情緒最高的時候順著做。']]}},
+ jh:{title:'單利、複利與資產',school:'國中第 3 站「讓錢替你工作」：資產負債、單利與複利',
+  core:['資產讓錢流進來，負債讓錢持續流出去。','單利只算本金的利息；複利是利息再生利息，時間越長差距越大。','可以用「72 法則」估算：年報酬率 6%，大約 12 年翻倍。'],
+  home:['讓孩子用計算機或試算表，算算每月存 500 元、10 年後會有多少，比較單利和複利。','討論家裡的大額支出（房貸、車貸）是資產還是負債，不用給標準答案。','如果孩子有壓歲錢，可以一起看定存利率，討論要不要存一部分定存。'],
+  task:{t:'複利試算挑戰',p:'請孩子用手機計算機或試算表，算出「每月存 1,000 元，年利率 2%，存 10 年」大約有多少錢，再改成年利率 6% 比較看看。由孩子講解給家長聽。'},
+  talk:['你覺得買手機算資產還是負債？為什麼？','如果現在開始每月存一點，你最想在 20 歲時用它來做什麼？'],
+  myth:{q:'讓國中生用計算機親手算一次複利，比聽家長說十次「要存錢」更有感覺。',a:true,why:'對。國中數學已經學過比例和乘方。親手算出 10 年、20 年的差距，孩子才會真正感受到時間的力量。'},
+  feel:{e:'🧧',t:'孩子想用 20,000 元壓歲錢全部買電競耳機和鍵盤。你建議至少存一半，孩子說：「那是我的錢，你憑什麼管！」',
+   fs:[['😠','生氣',1],['😤','不被尊重',1],['😣','委屈',1],['🤩','期待',1],['😨','害怕',0],['😴','無聊',0]],
+   rs:[['「那是你的錢，你想自己做主，我尊重。我擔心的是錢一次花完，之後想要的東西就沒有預算了。你先寫一份規劃給我看，說服我，好嗎？」',1,'承認孩子的自主權，說出家長真正的擔心，再請孩子用規劃說服你，把衝突變成練習。'],['「你還未成年，錢由我保管，沒得商量。」',0,'家長確實可以代為管理，但完全不讓孩子參與，孩子只學到「錢不是我的」。'],['「隨便你，花完了不要來找我。」',0,'看似尊重，其實是放手不管，孩子失去了練習規劃的機會。']]}}},
+4:{
+ es:{title:'借錢與守信',school:'國小第 4 站「借來的超級肥料」：利息和信用',
+  core:['借來的錢一定要還，還要多還一點利息；借越久，還越多。','信用就是別人對你的信任：準時還，信任星星就越來越亮。','能不借就不借，要借就借得少、還得快。'],
+  home:['孩子跟家長預支零用錢時，可以約定「下週多還 1 元」，讓他體驗利息。','孩子之間借錢很常見。可以教他：借出去的錢，要有「拿不回來也可以」的心理準備。','家長答應孩子的事也要做到，你就是孩子學「信用」的第一個榜樣。'],
+  task:{t:'家庭守信紀錄',p:'這一週，親子各寫下 3 件答應對方的事（例如幾點回家、週末一起去公園），做到就畫一顆星，週末互相檢查。'},
+  talk:['同學跟你借錢，你會借嗎？借多少你覺得可以？','如果答應別人的事做不到，你會怎麼做？'],
+  myth:{q:'跟家人借錢不用算利息，也不用約時間還。',a:false,why:'在家練習借和還，是最安全的信用課。約好還款時間，甚至收一點象徵性的利息，孩子才知道借錢是有代價的。'},
+  feel:{e:'🧸',t:'孩子想跟同學一起買 300 元的周邊，錢不夠，要你先借他。你說要約好怎麼還才借，他說：「你又不是銀行，幹嘛那麼麻煩！」',
+   fs:[['😤','不耐煩',1],['😳','尷尬',1],['😰','著急',1],['😠','生氣',1],['😌','放心',0],['🥰','溫暖',0]],
+   rs:[['「你很想跟同學一起買，怕來不及。我願意借你，但我們像大人一樣寫好：每週還多少、什麼時候還完。這樣你以後跟別人借錢，也知道怎麼做。」',1,'家長願意幫忙，同時把借錢的規則講清楚。孩子在安全的地方練習「借了要還」。'],['「不行，小孩子不准借錢。」',0,'一刀切斷，孩子少了練習的機會，也可能轉向跟同學借。'],['「好啦，不用還了，拿去吧。」',0,'把借錢變成送錢，孩子學不到信用與責任。']]}},
+ jh:{title:'信用卡與先買後付',school:'國中第 4 站「借來的錢一定要還」：借貸利息、信用卡、先買後付',
+  core:['信用卡循環利率上限 15%。只繳最低應繳金額，剩下的會一直滾利息。','「先買後付」「分期 0 利率」看起來輕鬆，其實是借錢；逾期會有費用，也會影響信用。','附卡要年滿 15 歲才能申請，由正卡持卡人負責繳款。'],
+  home:['讓孩子看一張信用卡帳單（遮住個資），找出「本期應繳」「最低應繳」和循環利息。','討論同學之間的借錢與代墊，約定超過多少要先跟家長說。','如果考慮給附卡或行動支付，先約定額度、用途和每月對帳時間。'],
+  task:{t:'讀懂一張帳單',p:'拿一張信用卡或電信帳單（遮住卡號與個資），請孩子找出應繳金額、繳款期限和逾期的後果。再算算看：欠 10,000 元一直不還清，以 15% 估算，一年的循環利息大約多少（約 1,500 元）。'},
+  talk:['你知道「先買後付」是什麼嗎？你身邊有人用嗎？','如果朋友常常找你代墊，你會怎麼說？'],
+  myth:{q:'信用卡只要每月繳最低應繳金額，就不會有任何問題。',a:false,why:'只繳最低應繳不會被催繳，但剩下的金額會用循環利率計息，利息高、還很久。很多年輕人的卡債就是這樣開始的。'},
+  feel:{e:'👟',t:'孩子想用「先買後付」買一雙 3,600 元的球鞋，分 6 期，每期 600 元。你說不同意，他說：「每個月才 600，我還得起，你就是不信任我！」',
+   fs:[['😤','不被信任',1],['😠','生氣',1],['😞','失望',1],['🤩','渴望',1],['😌','平靜',0],['😴','無聊',0]],
+   rs:[['「被說不行，感覺像不被信任，換作是我也會不舒服。我擔心的不是你，是這種付款方式很容易越用越多。我們一起看看條款，如果你能先存到一半，剩下的我們再談。」',1,'把「不信任你」和「擔心這個工具」分開說，再給一條可以努力的路。'],['「先買後付就是借錢，借錢就是不對，不准。」',0,'理由對，但語氣把孩子推遠了，他可能會偷偷用。'],['「好，那你自己負責，繳不出來不要找我。」',0,'未成年孩子用這類服務，風險和後果常常落在家長身上，放手不管並不是尊重。']]}}},
+5:{
+ es:{title:'防詐與密碼',school:'國小第 5 站「花園密匙保衛戰」：防詐騙與保護帳號密碼',
+  core:['越催、越急、越要你保密的訊息，越可能是詐騙。','帳號密碼、驗證碼、家長的手機和卡片，都不能交給別人。','遇到可疑訊息，先停下來拿給家長看；也可以打 165 反詐騙專線。'],
+  home:['和孩子約定「家庭暗號」：有人自稱家人要借錢或要你去某個地方，說得出暗號才算數。','孩子用的遊戲帳號，家長一起設定密碼與雙重驗證。','約好：任何要你「點連結、輸入密碼、買點數」的訊息，先給家長看，不會被罵。'],
+  task:{t:'設定家庭暗號',p:'全家一起想一個只有家人知道的暗號，記在心裡、不寫在手機裡。再一起演練一次：有人打電話說「我是你舅舅，快幫我買點數」，孩子要怎麼回應。'},
+  talk:['如果你在遊戲裡被騙了，你敢跟我說嗎？為什麼？','你覺得騙子最常用什麼話讓人著急？'],
+  myth:{q:'孩子被騙時，家長先不責備，孩子下次才會願意說。',a:true,why:'對。孩子最怕被罵。只要確定「說出來會被幫忙，不會被罵」，遇到更嚴重的事時，他才會第一時間找你。'},
+  feel:{e:'🎮',t:'孩子在遊戲裡被騙走了珍貴的寶物，因為對方說「先給我看，等一下還你」。孩子一直不敢說，你發現後他哭著說：「我好笨！」',
+   fs:[['😳','羞愧',1],['😢','難過',1],['😨','害怕被罵',1],['😠','生氣',1],['😎','得意',0],['😴','無聊',0]],
+   rs:[['「被騙一定很難過，而且你願意說出來，很勇敢。被騙不是因為笨，是騙子很會設計。我們一起把密碼改掉，也去檢舉。」',1,'先肯定他說出來，才能保證下次遇到更嚴重的事，他還會來找你。'],['「早就跟你說過不要相信網路上的人！」',0,'這句話會讓孩子下次選擇隱瞞，反而更危險。'],['「沒關係啦，我再幫你買一個。」',0,'安慰很好，但跳過了學習：怎麼發現、怎麼補救、怎麼預防。']]}},
+ jh:{title:'詐騙與人頭帳戶',school:'國中第 5 站「帳號保衛戰」：詐騙手法、人頭帳戶、密碼安全',
+  core:['常見手法：假網拍、假投資、假求職、遊戲交易、假冒親友或官方。','把銀行帳戶、提款卡或網銀密碼交給別人，可能變成人頭帳戶，自己也會觸法。','「高薪輕鬆打工」「幫忙收包裹、轉帳就有錢」都是警訊。'],
+  home:['一起看 165 全民防騙網的最新手法，讓孩子說說哪一個最容易上當。','孩子開立帳戶後約定：存摺、提款卡、密碼絕不交給任何人。','約好「被騙或可能誤觸，第一時間說，家長先幫忙、不先罵」。'],
+  task:{t:'演一場詐騙對話',p:'家長扮演詐騙者，傳一則「網拍面交」「高薪打工」或「遊戲點數代儲」的訊息給孩子，請孩子找出 3 個破綻並回覆。之後交換角色。'},
+  talk:['如果有人說「借你的帳戶收一筆錢，給你 2,000 元」，你會怎麼想？','你的同學有沒有遇過遊戲交易或網拍被騙？'],
+  myth:{q:'只是把帳戶借給朋友用，自己又沒有拿錢，不會有法律責任。',a:false,why:'依洗錢防制法，沒有正當理由把帳戶、提款卡或網銀交給別人使用，就可能被處罰；帳戶被拿去詐騙，還會被列為警示帳戶。'},
+  feel:{e:'💼',t:'孩子在社群看到「學生打工，在家收包裹，日領 3,000」，興奮地說已經私訊了。你說這是詐騙，他不服氣：「你什麼都說是詐騙！」',
+   fs:[['😤','不服氣',1],['😞','失望',1],['😳','丟臉',1],['🤩','期待',1],['😌','安心',0],['😴','無聊',0]],
+   rs:[['「你想自己賺錢，這個想法很棒，我支持。只是這則訊息有幾個地方讓我擔心，我們一起查查 165 的資料。如果是真的工作，我陪你去面試。」',1,'肯定動機，再一起查證，讓孩子自己看到破綻，比直接說「不行」更有用。'],['「你怎麼這麼好騙，以後不准用社群！」',0,'禁用無法真正保護孩子，只會讓他以後不跟你說。'],['「好吧，你試試看，被騙就知道了。」',0,'代收包裹、交出帳戶可能讓孩子觸法，這不是可以「試試看」的小錯。']]}}},
+6:{
+ es:{title:'小小創業與家事',school:'國小第 6 站「小小創業家」：用能力幫別人解決問題',
+  core:['賺錢就是用自己的能力，幫別人解決問題。','做生意要算成本：賣出的錢扣掉材料費，才是真正賺到的。','失敗了可以改進，創業家也需要勇氣和耐心。'],
+  home:['家事分成「家人本來就該做的」和「額外的工作」，只有額外的工作才付費。','孩子想在班級市集或跳蚤市場擺攤時，陪他算一次成本和售價。','和孩子聊聊家長的工作：我幫誰解決了什麼問題？'],
+  task:{t:'家庭小生意',p:'和孩子一起規劃一個小生意，例如整理舊書賣給二手書店、做手作卡片義賣。先算成本、訂價格，做完一起算算賺了多少、學到什麼。'},
+  talk:['你覺得自己有什麼本領，可以幫到別人？','除了家長的工作，你還知道哪些工作？他們幫別人解決什麼問題？'],
+  myth:{q:'孩子做所有家事都應該付錢，這樣他才有動力。',a:false,why:'家是大家一起維護的，基本家事不該付費。可以把「額外的工作」（例如洗車、整理儲藏室）設成賺錢機會，兩者分清楚。'},
+  feel:{e:'🔖',t:'孩子在學校市集賣手作書籤，只賣出兩張。回家後他說：「我再也不要做了，根本沒人要！」',
+   fs:[['😞','失望',1],['😣','沮喪',1],['😳','丟臉',1],['😠','生氣',1],['😎','驕傲',0],['😴','無聊',0]],
+   rs:[['「準備那麼久只賣出兩張，一定很失望。但你真的做了一件很多大人都不敢做的事。我們一起想想：誰買了？為什麼？下次可以改什麼？」',1,'先陪伴失落，再把失敗變成資料。孩子會學到「失敗是改進的線索」。'],['「早就說了，你做的東西不會有人買。」',0,'打擊自信，孩子下次不會再嘗試。'],['「沒關係，剩下的我全部買下來。」',0,'出於心疼，但孩子沒有機會面對真實的市場回饋。']]}},
+ jh:{title:'打工權益與成本',school:'國中第 6 站「用本領賺錢」：勞動權益、成本與利潤',
+  core:['15 歲以上未滿 16 歲是童工：每天不超過 8 小時，晚上 8 點到隔天早上 6 點不能工作；未滿 15 歲原則上不能受僱。','2026 年最低工資時薪 196 元；打工也有勞保或職災保險等權益。','做生意要算成本與利潤，找出損益兩平點：要賣多少才不會賠。'],
+  home:['孩子想打工時，一起看工作內容、時薪、工時和交通，確認合法。','提醒孩子打工前先拿書面約定，第一張薪資單一起看。','如果孩子想經營網拍或接案，陪他算成本與平台手續費。'],
+  task:{t:'打工條件檢查表',p:'找一則真實的打工徵才訊息（或孩子想做的工作），一起檢查：時薪有沒有高於 196 元、工時合不合法、有沒有勞保或職災保險、有沒有要求先繳錢或交證件。'},
+  talk:['如果打工，你最想做什麼？為什麼？','如果老闆說「學生先試做三天，不用錢」，你覺得合理嗎？'],
+  myth:{q:'15 歲的國中生暑假打工，晚上 8 點以後不能排班。',a:true,why:'對。勞動基準法規定童工（15 歲以上未滿 16 歲）不得在晚上 8 點到隔天早上 6 點之間工作，每天也不能超過 8 小時。'},
+  feel:{e:'🧋',t:'孩子說暑假想去飲料店打工，每天做到晚上 10 點，時薪 180 元。你說不行，他說：「別人都可以，你就是不想讓我長大！」',
+   fs:[['😤','不被信任',1],['😠','生氣',1],['😞','失望',1],['🤩','渴望',1],['😌','安心',0],['😴','無聊',0]],
+   rs:[['「你想自己賺錢、想長大，我真的很開心。可是這份工作的時薪低於最低工資，工時也超過法律對你這個年紀的保護。我們一起找一份合法的，我陪你去問。」',1,'把「不讓你長大」翻轉成「我想保護你的權益」，再一起找合法的選項。'],['「書都讀不好，還想打工？」',0,'把打工和成績對立，孩子會覺得自己的想法不被尊重。'],['「好吧，你自己小心點。」',0,'這份工作條件違法，家長同意等於讓孩子在沒有保障的環境下工作。']]}}},
+7:{
+ es:{title:'冷靜期',school:'國小第 7 站「魔法冷靜期」：想買的東西先等 3 天',
+  core:['想買的東西先放進「冷靜罐」，等 3 天再決定。','廣告、直播、限時、限量，都是讓人來不及想就買的設計。','冷靜期過了還想要，而且錢夠，就可以有計畫地買。'],
+  home:['在家放一個「冷靜罐」或冷靜清單，孩子想要的東西先寫進去，3 天後一起打開。','看廣告或直播時，一起找出讓人想馬上買的話術（只剩 3 組、今天限定）。','家長自己也用冷靜期，讓孩子看到大人也會等。'],
+  task:{t:'家庭冷靜罐',p:'做一個冷靜罐，或在冰箱貼一張冷靜清單。這週家裡每個人（包括家長）想買的「想要」都先寫進去，3 天後一起打開，看看還有幾樣真的想買。'},
+  talk:['你有沒有買了以後很快就後悔的東西？','什麼樣的廣告最容易讓你想買？'],
+  myth:{q:'冷靜期 3 天過了，孩子還想要，花錢桶的錢也夠，就應該讓他自己決定。',a:true,why:'對。冷靜期不是拖延戰術。3 天後真的一起打開討論，該讓他買就讓他買，孩子才會相信這個方法。'},
+  feel:{e:'📺',t:'孩子看了開箱影片，吵著今天就要買那個玩具。你說先放進冷靜罐，他在地上大哭：「我現在就要！」',
+   fs:[['😵','衝動',1],['😠','生氣',1],['😢','失望',1],['🤩','興奮',1],['😌','平靜',0],['😴','無聊',0]],
+   rs:[['（先蹲下來）「你真的好想要，現在要等很難受。我們先一起深呼吸三次，把它畫進冷靜罐。3 天後你還想要，我們就一起看你的花錢桶夠不夠。」',1,'孩子情緒高漲時聽不進道理。先陪他平靜，再說規則和他可以做的事。'],['「再哭就什麼都不買！」',0,'威脅能讓哭聲停，但孩子學不到怎麼處理「好想要」的感覺。'],['「好啦好啦，買給你，不要哭了。」',0,'孩子學到大哭比冷靜罐有效，下次會哭得更大聲。']]}},
+ jh:{title:'網購與遊戲課金',school:'國中第 7 站「冷靜期與網購陷阱」：衝動消費、網購七天猶豫期、遊戲課金',
+  core:['網購通常有 7 天猶豫期可以退貨；但下載的數位內容、已開通的線上服務，多半不適用。','遊戲轉蛋、抽卡是機率設計，抽到稀有角色的機率常常不到 1%。','未成年人的消費，家長有權利也有責任一起把關。'],
+  home:['手機的付款設定（App Store、Google Play）開啟「購買需要家長同意」。','一起算算看：抽中機率 0.6% 的角色，平均要抽幾次、花多少錢。','約定每月課金或網購的上限，並一起看每月消費紀錄。'],
+  task:{t:'訂一份網購與課金約定',p:'一起看孩子最常用的遊戲或購物 App，找出付款方式、機率公告和退貨規定。親子一起決定每月上限、要不要事先告知，再寫進「家庭理財約定」。'},
+  talk:['你玩的遊戲有沒有「限時」「保底」的設計？你怎麼看？','網購最容易讓你衝動的是什麼時候？'],
+  myth:{q:'孩子用家長的手機或卡片課金，只要申訴，錢一定可以全部退回來。',a:false,why:'退款要看平台規定和個案，不一定能全退。事前設定「購買需要同意」、和孩子約好規則，比事後申訴可靠。'},
+  feel:{e:'🎰',t:'你發現孩子這個月在遊戲裡儲值了 4,000 元，你說要停掉付款方式，孩子大吼：「我已經快抽到了！現在停掉，前面都白花了！」',
+   fs:[['😵','衝動',1],['😰','焦慮',1],['😳','心虛',1],['😠','生氣',1],['😌','平靜',0],['🥰','溫暖',0]],
+   rs:[['「已經花了很多，現在停下來，感覺前面都浪費了，我懂這種不甘心。但「快抽到了」正是遊戲的設計。我們先暫停付款，一起算算機率，再決定以後的上限。」',1,'說出「已經花了捨不得停」的感受（沉沒成本），不羞辱孩子，再用數學讓他看見設計。'],['「4,000 元！你知道我要工作多久才賺得到嗎？」',0,'讓孩子內疚，可能讓他之後改用更隱密的方式儲值。'],['「好吧，再給你 1,000 元，抽完就不准了。」',0,'正中遊戲設計：「再一次就好」很少真的是最後一次。']]}}},
+8:{
+ es:{title:'物價與匯率',school:'國小第 8 站「種子旅行記」：通膨和匯率',
+  core:['通膨像縮小藥水：同樣的錢，過了幾年能買的東西變少。','不同國家用不同的錢，換錢的比例叫做匯率。','把錢藏在撲滿裡不會變多，還可能慢慢「縮小」。'],
+  home:['請長輩說說以前的物價，例如一碗麵、一張公車票，和現在比較。','出國或看外國商品時，讓孩子換算成台幣。','保留一張幾年前的發票或價目表，和現在一起比。'],
+  task:{t:'家庭物價時光機',p:'請孩子訪問一位長輩：「你小時候一碗麵、一顆雞蛋多少錢？」再和現在的價格比較，算算漲了幾倍，畫成一張比較圖。'},
+  talk:['如果 10 年後東西都變貴了，你撲滿裡的錢會怎樣？','你最想去哪個國家？那裡的錢叫什麼？'],
+  myth:{q:'東西會越來越貴，所以長期不用的錢，放進存款帳戶比一直放在撲滿好。',a:true,why:'對。撲滿裡的錢不會被偷，卻會被通膨「偷走」購買力。存款帳戶至少有利息，也能讓孩子看到錢慢慢長大。'},
+  feel:{e:'🍦',t:'孩子發現喜歡的冰淇淋從 30 元漲到 40 元，零用錢卻沒漲。他抱怨：「什麼都變貴，零用錢也要漲！」你說不會漲，他很不高興。',
+   fs:[['😠','不公平',1],['😞','失望',1],['😟','擔心',1],['🤔','困惑',1],['😎','得意',0],['😴','無聊',0]],
+   rs:[['「東西變貴，錢卻一樣，難怪你覺得不公平。你發現的就是通膨！我們一起把你常買的東西列出來，看看漲了多少，再討論零用錢要不要調整。」',1,'孩子提出的是好問題。把抱怨變成觀察，再用資料一起討論，孩子會學到「用理由爭取」。'],['「大人的錢也沒有變多，你就少買一點。」',0,'不一定錯，但沒有回應孩子觀察到的現象，錯過了討論的機會。'],['「好啦，那每週多 10 元。」',0,'可以調整，但沒有討論依據，孩子學不到物價和預算的關係。']]}},
+ jh:{title:'通膨、實質利率與匯率',school:'國中第 8 站「會縮水，也會出國的錢」：通貨膨脹、實質利率、匯率',
+  core:['實質利率 ≈ 名目利率 − 通膨率。存款利率 1.5%、通膨 2%，錢其實在縮水。','匯率變動會影響出國花費和進口商品的價格。','懂通膨，才知道長期的錢為什麼需要規劃，而不是只放著。'],
+  home:['一起查最新的消費者物價指數（CPI）年增率和定存利率，算算實質利率。','出國或買海外商品時，請孩子用匯率換算，並比較刷卡的手續費。','討論家裡哪些開銷這幾年漲最多。'],
+  task:{t:'實質利率小調查',p:'請孩子查一家銀行的一年定存利率和最近一期 CPI 年增率，算出實質利率，再向家長說明：10 萬元放一年，購買力是變多還是變少。'},
+  talk:['你覺得「錢變薄」對你的未來有什麼影響？','如果日圓變便宜，對誰有利、對誰不利？'],
+  myth:{q:'通膨率比存款利率高的時候，錢放在銀行，購買力其實在下降。',a:true,why:'對。實質利率 ≈ 存款利率 − 通膨率。通膨率比較高時，實質利率是負的，同樣的錢能買的東西會慢慢變少。'},
+  feel:{e:'✈️',t:'孩子規劃畢業旅行去日本，算好的預算因為匯率變動多了 2,000 元。你說多的部分要他自己出，他說：「又不是我害的，為什麼要我負責！」',
+   fs:[['😠','不公平',1],['😰','焦慮',1],['😞','失望',1],['😤','委屈',1],['😌','安心',0],['😴','無聊',0]],
+   rs:[['「匯率變了不是你的錯，突然多出一筆錢真的很煩。這正是規劃要預留空間的原因。我們一起看看，是調整行程、等匯率，還是家裡和你各出一半？」',1,'承認不是孩子的錯，再把它變成「預算要留緩衝」的實例，一起找出路。'],['「規劃本來就要算進去，是你自己沒想到。」',0,'孩子第一次遇到匯率風險，直接指責會讓他討厭規劃。'],['「算了，多的我出。」',0,'可以幫忙，但錯過了討論匯率和預備金的好時機。']]}}},
+9:{
+ es:{title:'投資與耐心',school:'國小第 9 站「雨天也播種」：下跌不慌張、分批買（定期定額）',
+  core:['投資有風險，價格會上上下下，像天氣有晴有雨。','定期定額：每個月固定買一點，價格低的時候買到比較多。','長期用不到的錢才拿來投資，下跌時不慌張。'],
+  home:['如果家裡有投資，可以讓孩子看看長期走勢圖，說說上上下下的感覺。','和孩子分清楚：存錢、消費、投資有什麼不同。','家長面對市場下跌的態度，孩子都看在眼裡。'],
+  task:{t:'家庭種子實驗',p:'選一家孩子熟悉的公司（例如他喝的飲料品牌），一起追蹤股價 4 週，每週記一次，再聊聊價格為什麼上下，以及「如果每週買一點」會怎樣。'},
+  talk:['如果你買的東西價格下跌了，你會想賣掉還是等等看？','你覺得投資和賭博有什麼不一樣？'],
+  myth:{q:'小學生談投資太早了，會讓孩子變得愛錢。',a:false,why:'孩子要學的是「長期、分散、不慌張」和風險是什麼。早一點理解，長大後比較不容易被高報酬話術騙。'},
+  feel:{e:'📉',t:'孩子聽到家長聊天說「股票跌了好多」，緊張地問：「我們家是不是要沒錢了？」',
+   fs:[['😨','害怕',1],['😟','擔心',1],['😰','不安',1],['😕','困惑',1],['😊','開心',0],['😎','得意',0]],
+   rs:[['「你聽到我們說股票跌了，會擔心很正常。家裡生活的錢沒有放在股票裡，你的生活不會受影響。股票像天氣，有晴有雨，我們是用很久都不會用到的錢來投資的。」',1,'孩子需要先感到安全，才聽得進道理。具體說明「生活不受影響」最能讓他安心。'],['「小孩子不用管大人的事。」',0,'孩子的焦慮沒被處理，反而會覺得錢是可怕、不能談的事。'],['「對啊，跌很慘，所以你要省一點。」',0,'把大人的焦慮轉給孩子，會讓孩子對錢產生恐懼。']]}},
+ jh:{title:'ETF 與定期定額',school:'國中第 9 站「雨天也播種」：風險與報酬、ETF、定期定額',
+  core:['報酬越高，風險通常越高；保證高報酬多半是詐騙。','ETF 一次買進一籃子股票，可以分散風險；定期定額可以降低「買在高點」的壓力。','未成年人開立證券戶需要法定代理人同意，家長可以陪孩子一起學。'],
+  home:['如果孩子有長期不用的錢，可以一起研究未成年證券戶與定期定額。','和孩子一起看一檔 ETF 過去 10 年的走勢，找出最大跌幅和回升花了多久。','討論社群上的「飆股」「穩賺」訊息，練習辨識投資詐騙。'],
+  task:{t:'模擬定期定額',p:'挑一檔孩子感興趣的 ETF，查出過去 12 個月每月第一個交易日的價格，模擬每月投入 1,000 元，算出總共買到幾單位、平均成本和現在的價值。'},
+  talk:['如果投資下跌 30%，你會怎麼做？為什麼？','你在社群上看過「穩賺不賠」的投資廣告嗎？'],
+  myth:{q:'定期定額買 ETF，就一定會賺錢。',a:false,why:'定期定額分散了進場時間，ETF 分散了個股風險，但市場仍可能長期下跌。重點是用長期不用的錢，並了解自己能承受多少風險。'},
+  feel:{e:'📊',t:'孩子用壓歲錢買的 ETF 半年跌了 15%，他焦急地說：「我要全部賣掉，早知道就不要聽你的！」',
+   fs:[['😨','害怕',1],['😠','生氣',1],['😣','後悔',1],['😰','焦慮',1],['😎','得意',0],['😴','無聊',0]],
+   rs:[['「看到錢變少，誰都會慌，也會想怪人，我理解。我們先不急著決定，一起回顧當初為什麼買、這筆錢多久會用到，再看看過去的下跌多久回來。最後由你決定。」',1,'先讓情緒降溫，再回到原本的計畫。最後把決定權交還給孩子，他才會真正學到風險。'],['「跌一點就慌，你根本不適合投資。」',0,'貶低孩子，他可能從此遠離投資，或賭氣做出更衝動的決定。'],['「好，那我把虧損補給你。」',0,'幫孩子吸收風險，他就學不到投資的真實樣貌。']]}}},
+10:{
+ es:{title:'約定、稅與分享',school:'國小第 10 站「分享噴泉與契約」：契約精神、稅收和分享捐贈',
+  core:['契約就是說好的約定，大家都要遵守。','稅是大家一起放進「公用桶」的錢，用來蓋學校、修馬路、照顧需要幫助的人。','分享讓錢的溫度傳出去，也讓自己更快樂。'],
+  home:['買東西時一起看發票，找出稅額，說說稅用到哪裡去。','讓孩子用自己分享桶的錢，選一個想幫助的對象。','和孩子一起訂「家庭理財約定」，親子都簽名。'],
+  task:{t:'簽下家庭理財約定',p:'打開本網站的「家庭理財約定」，和孩子一起填寫零用錢、存錢、冷靜期和分享的約定，列印出來，全家簽名，貼在冰箱上。'},
+  talk:['你覺得我們繳的稅，用在哪裡最重要？','如果你的分享桶有 100 元，你最想幫助誰？'],
+  myth:{q:'分享的重點不是金額，小學生用分享桶裡的 10 元幫助別人，也很有意義。',a:true,why:'對。分享的重點是關心別人的心。從小小的分享開始，孩子會更有同理心，也更珍惜自己擁有的。'},
+  feel:{e:'⛲',t:'孩子想把分享桶裡的錢全部捐給網路上看到的募款，但你發現來源不明，跟他說要先查查。他失望地說：「你都不讓我做好事！」',
+   fs:[['😞','失望',1],['😠','生氣',1],['😢','難過',1],['🥰','想幫忙',1],['😎','得意',0],['😴','無聊',0]],
+   rs:[['「你想幫助別人的心意好棒，我很感動。正因為你的錢很珍貴，我們要確定它真的送到需要的人手上。我們一起查查立案的機構，由你來選。」',1,'肯定善意，再把查證變成一起完成的行動，讓孩子的好意更有力量。'],['「捐那麼多幹嘛，自己留著。」',0,'否定了孩子的善意，也和分享的價值相反。'],['「好啦，你要捐就捐吧。」',0,'錯過了教孩子分辨募款真假的機會。']]}},
+ jh:{title:'契約、稅與公共責任',school:'國中第 10 站「契約、稅與公共責任」：契約與消費者保護、稅收與勞健保、捐贈',
+  core:['未成年人簽的契約，原則上需要法定代理人（通常是家長）同意。','稅收與勞健保是社會共同的安全網；打工也要知道自己有沒有加保。','捐款前先查證是不是立案團體或合法勸募，並可以索取收據。'],
+  home:['和孩子一起看一份真實的契約（手機門號、補習班、健身房），找出期限、違約金和解約條件。','討論「稅繳給誰、用在哪裡」，可以一起看政府預算的圖表。','訂定「家庭理財約定」。國中生可以參與更多條款的討論，親子都簽名。'],
+  task:{t:'讀一份真實的契約',p:'找一份家裡的契約（手機門號、補習班、會員合約），請孩子找出：契約期間、每月費用、提前解約要付多少。最後一起完成本網站的「家庭理財約定」並簽名。'},
+  talk:['你覺得未成年人簽約，為什麼需要家長同意？','你希望我們的家庭理財約定裡，加上哪一條？'],
+  myth:{q:'國中生在網路上按「同意」，不算真正簽約。',a:false,why:'按下同意也可能成立契約。未成年人的契約要看有沒有家長同意、是不是日常生活所需，但最好的做法是事前一起看清楚條款。'},
+  feel:{e:'📝',t:'孩子在網路上報名了 6 個月的線上課程，按了同意才發現每月會自動扣款。你要他取消，他說：「我已經答應人家了，現在取消很丟臉！」',
+   fs:[['😳','丟臉',1],['😰','焦慮',1],['😣','後悔',1],['😤','不甘心',1],['😌','輕鬆',0],['🤩','興奮',0]],
+   rs:[['「想信守承諾，代表你很負責，這很好。但未成年人簽約需要家長同意，取消是合法的。我們一起看條款、一起寫訊息給對方。下次按同意之前，我們先一起讀。」',1,'肯定孩子重視承諾，再提供法律知識和具體協助，讓孩子學到「先讀再按」。'],['「你怎麼什麼都不看就亂按！」',0,'責備讓孩子下次不敢說，問題反而更難及早處理。'],['「算了，讓它扣吧，當作學教訓。」',0,'後果可以是老師，但家長應該先協助處理，讓孩子知道遇到問題有辦法解決。']]}}}
+};
+/* 家長金錢人格（四型與學生版同一套，方便和孩子比較） */
+const PERSONA=[
+ {k:'imp',n:'慷慨行動型',e:'💸',kid:'衝動型',d:'對孩子很大方，行動力強，常常說買就買。',risk:'孩子可能學到「想要就能馬上得到」，比較難等待。',tip:'答應之前先說「我們放進冷靜罐，3 天後再決定」，讓孩子看見大人也會等。'},
+ {k:'anx',n:'謹慎擔心型',e:'😨',kid:'焦慮型',d:'很重視安全，不亂花錢，常常擔心錢不夠。',risk:'孩子可能把錢和不安、愧疚連在一起，連需要的東西都不敢開口。',tip:'把「我們家沒錢」換成「這不在這個月的預算裡」，讓錢變成可以規劃的事，而不是可怕的事。'},
+ {k:'num',n:'低調少談型',e:'🧊',kid:'無感型',d:'覺得錢是大人的事，不想讓孩子為錢煩惱，也不容易被廣告影響。',risk:'孩子少了練習的機會，對錢的去向沒有感覺。',tip:'每週挑一個小決定讓孩子參與，例如比較兩種牛奶的價格，或讓他負責一次採買。'},
+ {k:'grow',n:'規劃陪伴型',e:'🌱',kid:'成長型',d:'會規劃、願意等待，也常和孩子討論錢的事。',risk:'有時會想替孩子把每一步都安排好。',tip:'多留一點空間讓孩子犯小錯，事後一起聊，而不是事前幫他擋掉。'}];
+const PQ=[
+ {k:'imp',t:'孩子開口要東西，我常常很快就答應。'},{k:'anx',t:'我常跟孩子說「我們家沒錢」或「賺錢很辛苦」。'},
+ {k:'num',t:'家裡的錢怎麼用，我覺得是大人的事，不太跟孩子說。'},{k:'grow',t:'孩子想買東西時，我會和他一起討論要不要買、怎麼存。'},
+ {k:'imp',t:'心情不好或很累的時候，我會買東西犒賞自己或孩子。'},{k:'anx',t:'談到錢的事，我會覺得緊張或有壓力。'},
+ {k:'num',t:'我不太清楚孩子的零用錢都花到哪裡去。'},{k:'grow',t:'我願意讓孩子用自己的錢做決定，即使他可能買錯。'}];
+const PSCALE=['很不像我','有點不像','有點像我','很像我'];
+const KIDTIP={imp:'孩子是「衝動型」：陪他練習等待，冷靜罐和「先存再買」最有用。',anx:'孩子是「焦慮型」：告訴他花在需要上不用自責，讓他知道家裡的錢有規劃。',num:'孩子是「無感型」：陪他記帳一週，一起看看錢都去了哪裡。',grow:'孩子是「成長型」：肯定他的規劃，給他更多自己做決定的空間。'};
+/* ===== 程式 ===== */
+const SIGN='設計者：陳靜姿校長製作';
+const KEY='money-garden-parent-v1', SKEY='mgpa-kid';
+const app=document.getElementById('app');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let storeOK=true;
+function blankAll(){return{v:1,kids:[],persona:{}}}
+function loadAll(){try{const t=localStorage.getItem(KEY);localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test');const d=t?JSON.parse(t):blankAll();d.kids=d.kids||[];d.persona=d.persona||{};return d}catch(e){storeOK=false;return blankAll()}}
+let D=loadAll();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){storeOK=false;warn()}}
+function warn(){document.getElementById('storeWarn').style.display=storeOK?'none':'block'}
+function ss(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
+function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+let K=null, V={name:'login'};
+const STAGE={es:'國小',jh:'國中'};
+const kidById=id=>D.kids.find(k=>k.id===id);
+function rec(id){K.rec=K.rec||{};K.rec[K.stage]=K.rec[K.stage]||{};return K.rec[K.stage][id]=K.rec[K.stage][id]||{}}
+const peek=(id,st)=>((K.rec||{})[st||K.stage]||{})[id]||{};
+const done=(id,st)=>{const r=peek(id,st);return !!(r.task&&r.feelPick!=null)};
+const doneCount=st=>Object.keys(ST).filter(id=>done(id,st)).length;
+const at=()=>((K.at||{})[K.stage])||0;
+const jhGrade=id=>id<=4?'七年級':id<=7?'八年級':'九年級';
+function order(n,seed){const a=[...Array(n).keys()];let t=seed>>>0;const rnd=()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^(t>>>15),1|t);r^=r+Math.imul(r^(r>>>7),61|r);return((r^(r>>>14))>>>0)/4294967296};for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const seedOf=(id,k)=>id*101+(K.stage==='jh'?57:19)+k*1009;
+const pctSum=p=>['sp','sv','em','gv'].reduce((a,k)=>a+(+p[k]||0),0);
+function go(v){V=v;render();window.scrollTo(0,0)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* --- 畫面 --- */
+function render(){
+  const w=document.getElementById('who');
+  w.innerHTML=K?`<span>👧 ${esc(K.nick)}・${STAGE[K.stage]}情境</span><button class="link" data-act="switch">換孩子</button>`:'';
+  app.innerHTML=!K?loginView():V.name==='station'?stationView(V.id):V.name==='persona'?personaView():V.name==='badges'?badgeView():V.name==='pact'?pactView():homeView();
+  warn();
+}
+function loginView(){
+  const list=D.kids.length?`<h3>選擇孩子</h3><div class="kids">${D.kids.map(k=>`<button class="kid" data-act="pick" data-id="${k.id}"><b>👧 ${esc(k.nick)}</b><span class="muted small">${STAGE[k.stage]}情境・已完成 ${doneCountFor(k)} 站</span></button>`).join('')}</div>`:'';
+  return `<div class="hero"><div>
+    <h1>陪孩子一起學理財</h1>
+    <p class="lead">孩子在學校闖關「金錢的秘密基地」，這裡是給家長的版本。十站對應孩子在學校學到的內容，每站有在家可以做的事、一個親子任務，還有「孩子想買東西被拒絕時」的回應練習。</p>
+    <p class="small muted">🔒 不需要帳號，紀錄只存在這台裝置，不會上傳。暱稱不必用真實姓名。</p>
+  </div><img src="harbor.webp" alt="世界花市港口插畫" width="1000" height="750"></div>
+  <div class="card">${list}
+    <h3>${D.kids.length?'新增另一個孩子':'這是哪個孩子的家庭理財花園？'}</h3>
+    <form id="addKid" class="row" autocomplete="off">
+      <label class="field" style="flex:1 1 200px;margin:0"><span class="small muted">孩子的暱稱</span><input class="inp" name="nick" maxlength="12" placeholder="例如：小安" required></label>
+      <div class="field" style="margin:0"><span class="small muted">孩子現在讀</span>
+        <div class="seg" role="group" aria-label="孩子的學段"><button type="button" data-act="newstage" data-v="es" aria-pressed="${(V.ns||'es')==='es'}">國小</button><button type="button" data-act="newstage" data-v="jh" aria-pressed="${V.ns==='jh'}">國中</button></div></div>
+      <button class="btn" type="submit" style="align-self:flex-end">開始 🌱</button>
+    </form>
+    <p class="small muted" style="margin:8px 0 0">一台手機可以加好幾個孩子，紀錄分開存。要改暱稱或刪除紀錄，進入後在頁面最下方的「資料設定」。</p>
+  </div>`;
+}
+function doneCountFor(k){return Object.keys(ST).filter(id=>{const r=((k.rec||{})[k.stage]||{})[id]||{};return r.task&&r.feelPick!=null}).length}
+function homeView(){
+  const a=at(), n=doneCount();
+  const atOpts=['<option value="0">還沒開始／不清楚</option>'].concat(Object.keys(ST).map(id=>`<option value="${id}" ${+id===a?'selected':''}>第 ${id} 站：${ST[id][K.stage].title}${K.stage==='jh'?'（'+jhGrade(+id)+'）':''}</option>`)).join('');
+  return `<h1>${esc(K.nick)} 的家庭理財花園</h1>
+  <div class="row" style="margin:0 0 12px"><div class="seg" role="group" aria-label="情境"><button data-act="stage" data-v="es" aria-pressed="${K.stage==='es'}">🌱 國小情境</button><button data-act="stage" data-v="jh" aria-pressed="${K.stage==='jh'}">🚀 國中情境</button></div>
+    <span class="pill ok">已完成 ${n} / 10 站</span></div>
+  <div class="card"><label class="field" style="margin:0"><b>孩子在學校玩到第幾站了？</b><span class="small muted">可以問孩子，或看孩子的成績單。我們會標出孩子學過的站，建議從最新的一站開始陪他。</span>
+    <select class="inp" data-f="at">${atOpts}</select></label></div>
+  <div class="tools">
+    <button class="tool" data-act="persona"><b>🪞 家長金錢人格</b><span>${D.persona.top?'我的結果：'+pName(D.persona.top):'8 題，看看自己的金錢觀'}</span></button>
+    <button class="tool" data-act="pact"><b>📜 家庭理財約定</b><span>${(K.pact||{})[K.stage]&&(K.pact[K.stage]).saved?'已填寫，可以列印':'一起填寫、列印、簽名'}</span></button>
+    <button class="tool" data-act="badges"><b>🏅 徽章牆</b><span>${badgeTotal()} 個徽章</span></button>
+    <a class="tool" href="handbook.html"><b>📘 家長指南</b><span>使用說明＋親師說明信</span></a>
+  </div>
+  <div class="card" style="background:var(--sun-soft);border-color:transparent;padding:12px 16px"><b>💾 記得保存家庭理財約定</b><br><span class="small">紀錄只存在這台裝置，換手機、清除瀏覽器資料或用無痕模式，徽章和約定就會消失。填好約定後，請按「列印／存成 PDF」或「下載文字檔」另外保存。</span> <button class="link" data-act="pact">去填寫約定 →</button></div>
+  <details class="card steps"${n?'':' open'}><summary>🗣️ 孩子想買東西被拒絕時：「接・說・選」三步驟</summary>
+    <div class="three"><div><b>① 接住情緒</b><br>先說出孩子的感受：「你真的好想要」「被拒絕很失望吧」。</div><div><b>② 說明理由</b><br>簡短說出家裡的原則：「這不在這個月的預算裡」，不翻舊帳、不比較。</div><div><b>③ 給出選擇</b><br>給孩子一件自己做得到的事：存錢、放進冷靜罐、一起找替代方案。</div></div>
+    <p class="small muted" style="margin:8px 0 0">每一站都有一個情境讓你練習。沒有對錯分數，只是幫你多準備一句話。</p></details>
+  ${REGIONS.map(R=>`<section class="region"><div class="banner"><img src="${R.img}" alt="" loading="lazy" width="1000" height="750"><div><h2>${R.name}</h2><p>${R[K.stage]}</p></div></div>
+    <div class="stations">${R.ids.map(id=>stCard(id,a)).join('')}</div></section>`).join('')}
+  ${kidSettings()}`;
+}
+function kidSettings(){
+  return `<details class="card"${V.del||V.ren?' open':''}><summary style="cursor:pointer"><b>⚙️ ${esc(K.nick)} 的資料設定（改暱稱、刪除紀錄）</b></summary>
+  <form id="renKid" class="row" autocomplete="off" style="margin-top:10px"><label class="field" style="flex:1 1 200px;margin:0"><span class="small muted">新的暱稱</span><input class="inp" name="nick" maxlength="12" value="${esc(K.nick)}" required></label><button class="btn small" type="submit" style="align-self:flex-end;min-height:44px">改暱稱</button></form>
+  <p class="small muted" style="margin:12px 0 6px">刪除會清掉 ${esc(K.nick)} 在這台裝置上的所有紀錄（國小和國中情境的徽章、筆記、家庭理財約定），無法復原。家長金錢人格是家長自己的，不會被刪除。</p>
+  ${V.del?`<div class="row" style="background:var(--berry-soft);border-radius:14px;padding:10px 12px"><b>確定要刪除「${esc(K.nick)}」的所有紀錄嗎？</b><button class="btn small" style="--c:var(--berry-dk)" data-act="delyes">確定刪除</button><button class="btn small ghost" data-act="delno">取消</button></div>`:`<button class="btn small ghost" data-act="del">🗑️ 刪除這個孩子的紀錄</button>`}</details>`;
+}
+function stCard(id,a){
+  const s=ST[id][K.stage], r=peek(id), ok=done(id);
+  const learned=a&&id<=a, next=a&&id===a;
+  const pills=[ok?'<span class="pill ok">✓ 完成</span>':'',
+    next?'<span class="pill nx">孩子最近學到這站</span>':learned?'<span class="pill sch">孩子學過</span>':'',
+    !ok&&r.task?'<span class="pill">任務 ✓</span>':'', !ok&&r.feelPick!=null?'<span class="pill">感受 ✓</span>':''].join(' ');
+  return `<button class="stc${next?' next':learned?' learned':''}" data-act="open" data-id="${id}">
+    ${ok?`<span class="bd" title="${BADGE[id][1]}">${BADGE[id][0]}</span>`:''}
+    <span class="no">${GUIDE[id][0]} 第 ${id} 站${K.stage==='jh'?'・'+jhGrade(id):''}</span><b>${s.title}</b>
+    <span class="sch">${s.school.replace(/^國[小中]第 \d+ 站/,'學校：')}</span><span>${pills}</span></button>`;
+}
+function stationView(id){
+  id=+id; const s=ST[id][K.stage], r=rec(id), g=GUIDE[id];
+  const myth=r.myth==null?`<div class="row"><button class="btn small" style="--c:var(--leaf-dk)" data-act="myth" data-v="1">⭕ 對</button><button class="btn small" style="--c:var(--berry-dk)" data-act="myth" data-v="0">❌ 不對</button></div>`
+    :`<div class="fb ${(r.myth===1)===s.myth.a?'ok':'no'}"><b>${(r.myth===1)===s.myth.a?'👍 和我們想的一樣':'🤔 換個角度想想'}：這句話${s.myth.a?'是對的':'不太對'}。</b><br>${s.myth.why}</div><button class="link" data-act="myth" data-v="">再選一次</button>`;
+  const sel=r.feelSel||[], revealed=r.feelPick!=null||r.feelShow;
+  const chips=order(s.feel.fs.length,seedOf(id,1)).map(i=>{const [e,n,l]=s.feel.fs[i];return `<button class="chip${revealed&&l?' likely':''}" data-act="fsel" data-i="${i}" aria-pressed="${sel.includes(i)}">${e} ${n}${revealed&&l?' ✓':''}</button>`}).join('');
+  const feelFb=revealed?`<div class="fb ok small">綠框是孩子在這個情境裡<b>常見的感受</b>。被拒絕時，孩子常常不只一種感受，「生氣」底下可能是失望或丟臉。</div>`:`<button class="btn small ghost" data-act="fshow">看看孩子可能的感受</button>`;
+  const rs=order(s.feel.rs.length,seedOf(id,2)).map(i=>{const [t,good,why]=s.feel.rs[i];const shown=r.feelPick!=null;return `<button class="opt${shown?(good?' good':' bad'):''}${r.feelPick===i?' sel':''}" data-act="fpick" data-i="${i}">${t}${shown?`<span class="why">${good?'🌱 建議：':'⚠️ 可能的影響：'}${why}</span>`:''}</button>`}).join('');
+  const talk=s.talk.map((q,i)=>`<label class="check"><input type="checkbox" data-f="talk" data-i="${i}" ${(r.talk||[])[i]?'checked':''}> 💬 ${q}</label>`).join('');
+  const prev=id>1?`<button class="btn ghost" data-act="open" data-id="${id-1}">← 第 ${id-1} 站</button>`:'<span></span>';
+  const next=id<10?`<button class="btn ghost" data-act="open" data-id="${id+1}">第 ${id+1} 站 →</button>`:`<button class="btn" data-act="pact">📜 去訂家庭理財約定</button>`;
+  return `<div class="row" style="margin:0 0 8px;justify-content:space-between"><button class="link" data-act="home">← 回到地圖</button><div class="seg" role="group" aria-label="情境"><button data-act="stage" data-v="es" aria-pressed="${K.stage==='es'}">國小情境</button><button data-act="stage" data-v="jh" aria-pressed="${K.stage==='jh'}">國中情境</button></div></div>
+  <div class="card"><div class="sthead"><span class="ge" aria-hidden="true">${g[0]}</span><div><div class="muted small">第 ${id} 站・${g[1]}${K.stage==='jh'?'・孩子'+jhGrade(id):''}・${STAGE[K.stage]}情境</div><h1 style="margin:0">${s.title}</h1></div>${done(id)?`<span style="margin-left:auto;font-size:2.4rem" title="${BADGE[id][1]}">${BADGE[id][0]}</span>`:''}</div>
+    <div class="school">🏫 孩子在學校學到：${s.school.replace(/^國[小中]/,'')}</div></div>
+  <div class="card sec"><h3><span class="n">1</span>這一站的重點</h3><ul class="tidy">${s.core.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="card sec"><h3><span class="n">2</span>在家可以這樣做</h3><ul class="tidy">${s.home.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div class="card sec"><h3><span class="n">3</span>家長迷思破解</h3><p style="margin:.2em 0 .6em">「${s.myth.q}」這句話對嗎？</p>${myth}</div>
+  <div class="card sec"><h3><span class="n">4</span>感受練習：孩子想要，你說不</h3>
+    <div class="scene"><span class="e" aria-hidden="true">${s.feel.e}</span><p style="margin:0">${s.feel.t}</p></div>
+    <p style="margin:12px 0 0"><b>這時候，孩子心裡可能有哪些感受？</b><span class="muted small">（可以選好幾個）</span></p><div class="chips">${chips}</div>${feelFb}
+    <p style="margin:14px 0 0"><b>你會怎麼回應？</b><span class="muted small">選一個最接近你平常會說的話</span></p><div class="opts">${rs}</div>
+    ${r.feelPick!=null?'<p class="small muted" style="margin:0">記住「接・說・選」：接住情緒、說明理由、給出選擇。</p>':''}</div>
+  <div class="card sec"><h3><span class="n">5</span>親子任務：${s.task.t}</h3><p style="margin:.2em 0 .6em">${s.task.p}</p>
+    <label class="check"><input type="checkbox" data-f="task" ${r.task?'checked':''}> ✅ 我們完成這個任務了</label>
+    <h3 style="margin-top:10px">聊天題（吃飯、睡前、坐車時都可以聊）</h3>${talk}
+    <label class="field"><span class="small muted">孩子說了什麼？記下來，下次可以接著聊（只存在這台裝置）</span><textarea data-f="note" maxlength="600">${esc(r.note||'')}</textarea></label>
+    <p class="small muted" style="margin:0">完成「感受練習」和「親子任務」，就能拿到這站的徽章 ${BADGE[id][0]}「${BADGE[id][1]}」。</p></div>
+  <div class="nav">${prev}${next}</div>`;
+}
+const pName=top=>top&&top.length?top.map(k=>{const p=PERSONA.find(x=>x.k===k);return p.e+p.n}).join('、'):'';
+function personaView(){
+  const P=D.persona, ans=V.ans||(P.ans?P.ans.slice():[]); V.ans=ans;
+  const all=PQ.every((q,i)=>ans[i]!=null);
+  if(P.top&&!V.redo){
+    return `<div class="row" style="margin:0 0 8px"><button class="link" data-act="home">← 回到地圖</button></div>
+    <div class="card"><h1 style="margin-top:0">🪞 我的金錢人格</h1><p class="lead">每個人都有自己的金錢習慣，沒有好壞，只是各有優點和要留意的地方。孩子會從家長身上學到很多「沒說出口」的金錢觀。</p>
+    ${P.top.map(k=>{const p=PERSONA.find(x=>x.k===k);return `<div class="ptype"><span class="e">${p.e}</span><div><h3>${p.n}</h3><p style="margin:0">${p.d}</p><p style="margin:.3em 0 0"><b>對孩子的影響：</b>${p.risk}</p><p style="margin:.3em 0 0"><b>試試看：</b>${p.tip}</p></div></div>`}).join('')}
+    <p class="small muted">四種類型和孩子在學校做的「金錢人格」是同一套（學生版叫衝動型、焦慮型、無感型、成長型），可以和孩子一起對照。</p></div>
+    <div class="card"><label class="field" style="margin:0"><b>孩子在學校的金錢人格是？</b><span class="small muted">可以問孩子，或看他的成績單</span>
+      <select class="inp" data-f="childp"><option value="">不知道／還沒做</option>${PERSONA.map(p=>`<option value="${p.k}" ${P.child===p.k?'selected':''}>${p.e} ${p.kid}</option>`).join('')}</select></label>
+      ${P.child?`<div class="fb ok" style="margin-top:10px">${KIDTIP[P.child]}${P.top.includes(P.child)?'<br>你們是同一型！孩子很可能正在學你的習慣，你的改變就是最好的示範。':''}</div>`:''}</div>
+    <div class="row"><button class="btn ghost" data-act="redo">重新做一次</button><button class="btn" data-act="home">回到地圖</button></div>`;
+  }
+  return `<div class="row" style="margin:0 0 8px"><button class="link" data-act="home">← 回到地圖</button></div>
+  <div class="card"><h1 style="margin-top:0">🪞 家長金錢人格自評</h1><p class="lead">8 題，憑直覺選最像你的。結果只存在這台裝置。</p>
+  ${PQ.map((q,i)=>`<div class="pq"><b>${i+1}. ${q.t}</b><div class="scale">${PSCALE.map((l,v)=>`<button data-act="pans" data-i="${i}" data-v="${v}" aria-pressed="${ans[i]===v}">${l}</button>`).join('')}</div></div>`).join('')}
+  <div class="row" style="margin-top:10px"><button class="btn" data-act="psubmit" ${all?'':'disabled style="opacity:.5"'}>看結果</button>${all?'':'<span class="muted small">還有 '+PQ.filter((q,i)=>ans[i]==null).length+' 題</span>'}</div></div>`;
+}
+function badgeList(st){const b=Object.keys(ST).map(id=>({e:BADGE[id][0],n:BADGE[id][1],s:'第 '+id+' 站',on:done(id,st)}));
+  b.push({e:'🪞',n:'認識自己',s:'完成家長金錢人格',on:!!D.persona.top});
+  b.push({e:'📜',n:'家庭約定',s:'儲存家庭理財約定',on:!!((K.pact||{})[st]||{}).saved});
+  b.push({e:'🏆',n:'理財花園全開',s:'十站全部完成',on:doneCount(st)===10});return b}
+const badgeTotal=()=>badgeList(K.stage).filter(b=>b.on).length;
+function badgeView(){
+  const b=badgeList(K.stage);
+  return `<div class="row" style="margin:0 0 8px"><button class="link" data-act="home">← 回到地圖</button></div>
+  <div class="card"><h1 style="margin-top:0">🏅 ${esc(K.nick)} 家的徽章牆</h1><p class="lead">${STAGE[K.stage]}情境・已獲得 ${b.filter(x=>x.on).length} / ${b.length} 個。不計分、不分等級，每個徽章都是你們一起做到的事。</p>
+  <div class="badges">${b.map(x=>`<div class="bdg${x.on?'':' off'}"><span class="e">${x.e}</span><b>${x.n}</b><span class="small muted">${x.s}</span></div>`).join('')}</div></div>
+  <div class="row"><button class="btn" data-act="pact">📜 家庭理財約定</button><button class="btn ghost" data-act="home">回到地圖</button></div>`;
+}
+/* 家庭理財約定 */
+const PACTF=[
+ {k:'freq',l:'零用錢多久給一次',t:'sel',o:['每週','每兩週','每月']},
+ {k:'amt',l:'每次金額（元）',t:'num'},
+ {k:'day',l:'固定發放日',t:'txt',ph:'例如：週日晚餐後'},
+ {k:'pay',l:'零用錢要負責的開銷',t:'area',d:{es:'零食、文具小物、想要的小玩具。',jh:'早餐、飲料、和同學出去的花費、想要的東西。午餐和交通由家長另外給。'}},
+ {k:'cool',l:'想要的東西超過多少元，先放進冷靜期',t:'num',d:{es:100,jh:500}},
+ {k:'days',l:'冷靜期幾天',t:'num',d:{es:3,jh:3}},
+ {k:'borrow',l:'預支與借錢',t:'area',d:{es:'零用錢不預支。真的需要時，先說好什麼時候還。不跟同學借錢。',jh:'預支要寫下還款方式。同學之間借錢或代墊超過 200 元，先跟家長說。不使用先買後付。'}},
+ {k:'online',l:'網購與遊戲儲值',t:'area',d:{es:'網路購物和遊戲儲值，一律先問家長，用家長的帳號一起操作。',jh:'每月網購與遊戲儲值上限＿＿元，購買前先告訴家長。手機付款設定為需要家長同意。'}},
+ {k:'job',l:'打工與賺錢',t:'area',d:{es:'額外的家事（例如洗車、整理儲藏室）可以賺零用錢，日常家事大家一起做。',jh:'打工前先和家長一起確認工作內容、時薪（不低於最低工資）、工時和保險。'}},
+ {k:'safe',l:'防詐約定',t:'area',d:{es:'任何要我點連結、給密碼、買點數的訊息，先給家長看。我們家的暗號只有家人知道。',jh:'帳戶、提款卡、密碼絕不交給任何人。遇到可疑訊息先查證或打 165。被騙了第一時間說，家長先幫忙、不先責備。'}},
+ {k:'pmy',l:'家長的承諾',t:'area',d:{es:'固定時間給零用錢。孩子用花錢桶做的決定，我尊重，事後一起聊。我也遵守冷靜期。',jh:'固定時間給零用錢。尊重孩子用自己的錢做的決定，有疑問先問再說。每月和孩子一起看一次花費。'}},
+ {k:'kmy',l:'孩子的承諾',t:'area',d:{es:'拿到零用錢先分水桶再花。想要的東西先等一等。遇到錢的問題願意說出來。',jh:'先做預算再花錢。想要的東西先等一等。遇到錢、帳號或打工的問題，願意跟家長說。'}},
+ {k:'review',l:'多久一起檢討一次',t:'sel',o:['每月一次','每學期一次','每年一次']}];
+function pactData(){K.pact=K.pact||{};const st=K.stage;const p=K.pact[st]=K.pact[st]||{};
+  const def={freq:st==='es'?'每週':'每月',amt:st==='es'?100:1000,day:'',sp:st==='es'?30:40,sv:st==='es'?50:30,em:st==='es'?0:10,gv:st==='es'?20:20,review:'每月一次'};
+  PACTF.forEach(f=>{if(p[f.k]==null)p[f.k]=f.d?f.d[st]:def[f.k]!=null?def[f.k]:''});['sp','sv','em','gv'].forEach(k=>{if(p[k]==null)p[k]=def[k]});return p}
+function pactView(){
+  const p=pactData(), sum=['sp','sv','em','gv'].reduce((a,k)=>a+(+p[k]||0),0);
+  const fld=f=>{const v=p[f.k];const lab=`<span class="small"><b>${f.l}</b></span>`;
+    if(f.t==='sel')return `<label class="field">${lab}<select class="inp" data-pf="${f.k}">${f.o.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
+    if(f.t==='num')return `<label class="field">${lab}<input class="inp" type="number" inputmode="numeric" min="0" data-pf="${f.k}" value="${esc(v)}"></label>`;
+    if(f.t==='txt')return `<label class="field">${lab}<input class="inp" data-pf="${f.k}" maxlength="40" value="${esc(v)}" placeholder="${f.ph||''}"></label>`;
+    return `<label class="field" style="grid-column:1/-1">${lab}<textarea data-pf="${f.k}" maxlength="300">${esc(v)}</textarea></label>`};
+  const F=k=>fld(PACTF.find(f=>f.k===k));
+  return `<div class="row" style="margin:0 0 8px"><button class="link" data-act="home">← 回到地圖</button></div>
+  <div class="card"><h1 style="margin-top:0">📜 ${esc(K.nick)} 家的理財約定</h1><p class="lead">和孩子坐下來一起填。下面已經放好${STAGE[K.stage]}情境的建議文字，照你們家的情況改。填好按「儲存」，再列印出來簽名，貼在冰箱上。</p>
+  <h3>💰 零用錢</h3><div class="pgrid">${F('freq')}${F('amt')}${F('day')}</div><div class="pgrid">${F('pay')}</div>
+  <h3>🪣 拿到零用錢先分配（%）</h3><div class="pct">${[['sp','🛍️ 花錢'],['sv','🐷 儲蓄'],['em','🚑 緊急預備金'],['gv','💝 分享']].map(([k,l])=>`<label class="field"><span class="small"><b>${l}</b></span><input class="inp" type="number" inputmode="numeric" min="0" max="100" data-pf="${k}" value="${esc(p[k])}"></label>`).join('')}</div>
+  <p class="small ${sum===100?'muted':''}" id="pctSum" style="margin:0;${sum===100?'':'color:var(--berry);font-weight:700'}">合計 ${sum}%${sum===100?' ✓':'，要剛好 100%'}</p>
+  <h3 style="margin-top:12px">⏳ 冷靜期</h3><div class="pgrid">${F('cool')}${F('days')}</div>
+  <h3>🤝 其他約定</h3><div class="pgrid">${F('borrow')}${F('online')}${F('job')}${F('safe')}${F('pmy')}${F('kmy')}</div><div class="pgrid">${F('review')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" style="--c:var(--leaf-dk)" data-act="psave">💾 儲存</button><button class="btn" data-act="pprint">🖨️ 列印／存成 PDF</button><button class="btn ghost" data-act="pdl">⬇️ 下載文字檔</button></div>
+  <p class="small muted" style="margin:8px 0 0">${p.saved?'上次儲存：'+esc(p.saved)+'。':''}按「儲存」只存在這台裝置，換手機或清除瀏覽器資料就會消失，請再列印或下載另外保存。列印時選「另存為 PDF」就能存成檔案。</p></div>`;
+}
+function pactRows(){const p=pactData();const rows=[
+ ['零用錢',`${p.freq} ${p.amt} 元${p.day?'，'+p.day+'發放':''}`],['零用錢負責的開銷',p.pay],
+ ['先分配再花錢',`花錢 ${p.sp}%、儲蓄 ${p.sv}%、緊急預備金 ${p.em}%、分享 ${p.gv}%`],
+ ['冷靜期',`想要的東西超過 ${p.cool} 元，先等 ${p.days} 天再決定`],['預支與借錢',p.borrow],['網購與遊戲儲值',p.online],['打工與賺錢',p.job],['防詐約定',p.safe],['家長的承諾',p.pmy],['孩子的承諾',p.kmy],['一起檢討',p.review]];return rows}
+function pactPrint(){
+  const today=new Date().toLocaleDateString('zh-TW');
+  const pa=document.getElementById('printArea');
+  pa.innerHTML=`<h1>📜 ${esc(K.nick)} 家的理財約定</h1><p class="sub">${STAGE[K.stage]}情境・訂定日期：${today}</p>
+   <table>${pactRows().map(([a,b])=>`<tr><th>${a}</th><td>${esc(b).replace(/\n/g,'<br>')}</td></tr>`).join('')}</table>
+   <div class="sign"><span>孩子簽名：＿＿＿＿＿＿＿＿</span><span>家長簽名：＿＿＿＿＿＿＿＿</span></div>
+   <p class="foot">金錢的秘密基地・家長版｜${SIGN}｜CC BY-NC-SA 4.0</p>`;
+  document.body.classList.add('pp');
+  const off=()=>{document.body.classList.remove('pp');window.removeEventListener('afterprint',off)};
+  window.addEventListener('afterprint',off);
+  try{window.print()}catch(e){}
+  setTimeout(off,1500);
+}
+function pactDownload(){
+  const txt=`${K.nick} 家的理財約定（${STAGE[K.stage]}情境）\n訂定日期：${new Date().toLocaleDateString('zh-TW')}\n\n`+pactRows().map(([a,b])=>`【${a}】\n${b}\n`).join('\n')+`\n孩子簽名：＿＿＿＿＿＿　家長簽名：＿＿＿＿＿＿\n\n金錢的秘密基地・家長版｜${SIGN}｜CC BY-NC-SA 4.0\n`;
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+txt],{type:'text/plain;charset=utf-8'}));a.download=`家庭理財約定_${K.nick}.txt`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){toast('這裡不能下載，請改用列印')}
+}
+
+/* --- 事件 --- */
+function login(k){K=k;D.last=k.id;save();ss(SKEY,k.id);go({name:'home'})}
+function badgeCheck(id,before){if(!before&&done(id)){toast(`🏅 獲得徽章：${BADGE[id][0]} ${BADGE[id][1]}`);if(doneCount()===10)setTimeout(()=>toast('🏆 十站全部完成！理財花園全開'),2700)}}
+app.addEventListener('submit',e=>{if(e.target.id!=='renKid')return;e.preventDefault();
+  const nick=(e.target.nick.value||'').trim().slice(0,12);if(!nick||nick===K.nick)return;
+  if(D.kids.some(k=>k!==K&&k.nick===nick)){toast('這個暱稱已經有了，換一個吧');return}
+  K.nick=nick;save();V={name:'home'};render();toast('✏️ 暱稱已改成「'+nick+'」')});
+app.addEventListener('submit',e=>{if(e.target.id!=='addKid')return;e.preventDefault();
+  const nick=(e.target.nick.value||'').trim().slice(0,12);if(!nick)return;
+  if(D.kids.some(k=>k.nick===nick)){toast('這個暱稱已經有了，直接點上面的名字就好');return}
+  const k={id:'k'+Date.now().toString(36),nick,stage:V.ns||'es',at:{},rec:{},pact:{}};D.kids.push(k);login(k)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='newstage'){V.ns=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+  if(a==='pick'){const k=kidById(b.dataset.id);if(k)login(k);return}
+  if(a==='switch'){K=null;ss(SKEY,null);go({name:'login'});return}
+  if(!K)return;
+  if(a==='home')return go({name:'home'});
+  if(a==='stage'){K.stage=b.dataset.v;save();return go({name:V.name==='station'?'station':V.name,id:V.id})}
+  if(a==='open')return go({name:'station',id:+b.dataset.id});
+  if(a==='del'){V.del=true;render();return document.querySelector('[data-act=delyes]').scrollIntoView({block:'center'})}
+  if(a==='delno'){V.del=false;return render()}
+  if(a==='delyes'){const nick=K.nick;D.kids=D.kids.filter(k=>k!==K);if(D.last===K.id)delete D.last;save();K=null;ss(SKEY,null);go({name:'login'});return toast('🗑️ 已刪除「'+nick+'」的紀錄')}
+  if(a==='persona')return go({name:'persona'});
+  if(a==='badges')return go({name:'badges'});
+  if(a==='pact')return go({name:'pact'});
+  const id=V.id, r=V.name==='station'?rec(id):null;
+  if(a==='myth'){r.myth=b.dataset.v===''?null:+b.dataset.v;save();return render()}
+  if(a==='fsel'){const i=+b.dataset.i;r.feelSel=r.feelSel||[];r.feelSel=r.feelSel.includes(i)?r.feelSel.filter(x=>x!==i):r.feelSel.concat(i);save();return render()}
+  if(a==='fshow'){r.feelShow=true;save();return render()}
+  if(a==='fpick'){const before=done(id);r.feelPick=+b.dataset.i;r.feelShow=true;save();render();return badgeCheck(id,before)}
+  if(a==='pans'){V.ans[+b.dataset.i]=+b.dataset.v;return render()}
+  if(a==='psubmit'){const sc={imp:0,anx:0,num:0,grow:0};PQ.forEach((q,i)=>sc[q.k]+=(V.ans[i]||0));const mx=Math.max(...Object.values(sc));
+    D.persona.ans=V.ans.slice();D.persona.scores=sc;D.persona.top=PERSONA.filter(p=>sc[p.k]===mx).map(p=>p.k);D.persona.at=new Date().toISOString();save();toast('🪞 獲得徽章：認識自己');return go({name:'persona'})}
+  if(a==='redo')return go({name:'persona',redo:true,ans:(D.persona.ans||[]).slice()});
+  if((a==='psave'||a==='pprint'||a==='pdl')&&pctSum(pactData())!==100){toast('分配比例合計要剛好 100%，現在是 '+pctSum(pactData())+'%');const el=document.querySelector('[data-pf=sp]');if(el){el.scrollIntoView({block:'center'});el.focus()}return}
+  if(a==='psave'){const p=pactData();const first=!p.saved;p.saved=new Date().toLocaleString('zh-TW',{hour12:false});save();render();return toast(first?'📜 獲得徽章：家庭約定':'💾 已儲存')}
+  if(a==='pprint'){pactData().saved=pactData().saved||new Date().toLocaleString('zh-TW',{hour12:false});save();return pactPrint()}
+  if(a==='pdl')return pactDownload();
+});
+document.addEventListener('change',e=>{
+  const t=e.target;if(!K)return;
+  if(t.dataset.f==='at'){K.at=K.at||{};K.at[K.stage]=+t.value;save();return render()}
+  if(t.dataset.f==='childp'){D.persona.child=t.value;save();return render()}
+  if(t.dataset.f==='task'){const before=done(V.id);rec(V.id).task=t.checked;save();render();return badgeCheck(V.id,before)}
+  if(t.dataset.f==='talk'){const r=rec(V.id);r.talk=r.talk||[];r.talk[+t.dataset.i]=t.checked;save();return}
+  if(t.dataset.pf&&t.tagName==='SELECT'){pactData()[t.dataset.pf]=t.value;save()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;if(!K)return;
+  if(t.dataset.f==='note'){rec(V.id).note=t.value;save();return}
+  if(t.dataset.pf){const p=pactData();p[t.dataset.pf]=t.type==='number'?(t.value===''?'':+t.value):t.value;save();
+    if(['sp','sv','em','gv'].includes(t.dataset.pf)){const s=['sp','sv','em','gv'].reduce((a,k)=>a+(+p[k]||0),0),el=document.getElementById('pctSum');
+      el.textContent=`合計 ${s}%${s===100?' ✓':'，要剛好 100%'}`;el.style.cssText='margin:0;'+(s===100?'':'color:var(--berry);font-weight:700');el.className='small'+(s===100?' muted':'')}}
+});
+document.getElementById('credit').innerHTML=`<span>🌱 ${SIGN}</span><span>📜 授權：<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>（姓名標示－非商業性－相同方式分享）</span><span>🔒 不需要帳號，紀錄只存在這台裝置，不會上傳</span><span>🎨 插畫為 AI 生成</span><span>📘 <a href="handbook.html">家長指南</a>・<a href="../index.html">回到年段選擇</a></span>`;
+/* 啟動：同一個分頁重新整理時留在原本的孩子 */
+(function(){const id=ssGet(SKEY);const k=id&&kidById(id);if(k){K=k;V={name:'home'}}render()})();
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+</script>
+</body>
+</html>

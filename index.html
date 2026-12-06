@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>金錢的秘密基地｜選擇年段</title>
+<meta name="description" content="理財素養互動闖關遊戲：國小版（五年級）、國中版（七到九年級），以及陪孩子學理財的家長版。免帳號，紀錄只存在裝置，不會上傳。陳靜姿校長製作。">
+<meta name="theme-color" content="#7CCBF2">
+<!-- LINE／Facebook 分享預覽。網址對應 GitHub 儲存庫 chancey58-spec/money-garden；改作者放到自己的帳號時，請把 og:url 和 og:image 換成自己的網址 -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="金錢的秘密基地">
+<meta property="og:title" content="金錢的秘密基地｜國小版・國中版・家長版 理財闖關遊戲">
+<meta property="og:description" content="國小五年級與國中七到九年級的理財素養闖關遊戲，各 10 站，附教師手冊，另有陪孩子學理財的家長版。免帳號，成績只存在裝置。陳靜姿校長製作。">
+<meta property="og:url" content="https://chancey58-spec.github.io/money-garden/">
+<meta property="og:image" content="https://chancey58-spec.github.io/money-garden/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="elementary/icon-192.png">
+<link rel="apple-touch-icon" href="elementary/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&display=swap">
+<style>
+:root{
+  --sky1:#7CCBF2; --sky2:#D8F1FF; --bg:#EEF9E4; --surface:#FFFFFF; --ink:#22301E; --muted:#5A6A55; --line:#D3E5C8;
+  --leaf:#2E9E4F; --leaf-dk:#22763B; --leaf-soft:#DDF4E2; --water:#2C8BDD; --water-dk:#1E6AB0; --water-soft:#DCEEFD; --sun:#FFAE21; --sun-dk:#B5650E; --sun-soft:#FFEBCC;
+  --display:"LXGW WenKai TC","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  --body:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --sky1:#0C1836; --sky2:#1C2F5A; --bg:#121B14; --surface:#1C2820; --ink:#EAF3E4; --muted:#A9B9A3; --line:#2F4234;
+  --leaf:#5CC77B; --leaf-dk:#5CC77B; --leaf-soft:#1F3A27; --water:#6BB3F0; --water-dk:#6BB3F0; --water-soft:#1B3049; --sun-dk:#F2B45C; --sun-soft:#3E2E15;
+}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);color:var(--ink);background:linear-gradient(180deg,var(--sky1) 0,var(--sky2) 260px,var(--bg) 520px);min-height:100vh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);line-height:1.6}
+main{max-width:980px;margin:0 auto;padding:40px 20px 24px}
+header{text-align:center;margin-bottom:28px}
+h1{font-family:var(--display);font-size:clamp(2rem,6vw,3.2rem);margin:0 0 6px;color:#1F5E33;text-shadow:0 2px 0 rgba(255,255,255,.7);letter-spacing:.04em}
+.lead{margin:0;font-size:1.15rem;font-weight:700;color:#24405A}
+@media (prefers-color-scheme: dark){h1{color:#F3FBEF;text-shadow:none}.lead{color:#CFE3F5}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(30,60,30,.12)}
+.card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
+.body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{align-self:flex-start;font-weight:700;font-size:.9rem;padding:2px 12px;border-radius:999px}
+.es .tag{background:var(--leaf-soft);color:var(--leaf-dk)} .jh .tag{background:var(--water-soft);color:var(--water-dk)} .pa .tag{background:var(--sun-soft);color:var(--sun-dk)}
+h2{font-family:var(--display);font-size:1.6rem;margin:0;line-height:1.35}
+.nw{display:inline-block}
+.card p{margin:0;color:var(--muted)}
+.card ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:.95rem}
+.go{margin-top:auto;display:block;text-align:center;text-decoration:none;color:#fff;font-weight:700;font-size:1.25rem;padding:14px;border-radius:16px;min-height:56px}
+.es .go{background:var(--leaf)} .jh .go{background:var(--water)} .pa .go{background:var(--sun-dk)}
+.go:hover,.go:focus-visible{filter:brightness(1.08)} .go:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-color-scheme: dark){.go{color:#0E1A10}}
+.hb{text-align:center;font-size:.95rem}
+.hb a{color:inherit}
+.note{margin:26px 0 0;background:var(--surface);border:2px dashed var(--line);border-radius:18px;padding:14px 18px;font-size:.95rem;color:var(--muted)}
+footer{max-width:980px;margin:0 auto;padding:8px 20px 32px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.88rem;color:var(--muted)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>金錢的秘密基地</h1>
+    <p class="lead">理財素養闖關遊戲・請選擇你的年段，家長請選家長版</p>
+  </header>
+  <div class="cards">
+    <section class="card es">
+      <img src="elementary/garden.webp" alt="秘密花園插畫" width="1000" height="750">
+      <div class="body">
+        <span class="tag">國小版・五年級</span>
+        <h2>魔法金錢的秘密基地</h2>
+        <p>跟著動物守護者走過 10 站故事闖關。</p>
+        <ul>
+          <li>秘密花園：需要與想要、四個水桶、複利</li>
+          <li>魔法溫室：防詐、小小創業、冷靜期</li>
+          <li>世界花市港口：通膨匯率、定期定額、分享</li>
+        </ul>
+        <a class="go" href="elementary/index.html">進入國小版 🌱</a>
+        <div class="hb">📘 <a href="elementary/handbook.html">國小版教師手冊</a>（<a href="elementary/handbook.pdf">PDF</a>）</div>
+      </div>
+    </section>
+    <section class="card jh">
+      <img src="jh/greenhouse.webp" alt="魔法溫室插畫" width="1000" height="750">
+      <div class="body">
+        <span class="tag">國中版・七到九年級</span>
+        <h2><span class="nw">金錢的秘密基地</span><span class="nw">・國中版</span></h2>
+        <p>連結國中數學與公民，10 站分三年完成。</p>
+        <ul>
+          <li>七年級：預算、單利複利、信用卡循環利息</li>
+          <li>八年級：防詐、打工權益、網購猶豫期</li>
+          <li>九年級：通膨與實質利率、ETF、稅與勞健保</li>
+        </ul>
+        <a class="go" href="jh/index.html">進入國中版 🚀</a>
+        <div class="hb">📘 <a href="jh/handbook.html">國中版教師手冊</a>（<a href="jh/handbook.pdf">PDF</a>）</div>
+      </div>
+    </section>
+    <section class="card pa">
+      <img src="parent/harbor.webp" alt="世界花市港口插畫" width="1000" height="750">
+      <div class="body">
+        <span class="tag">家長版・國小與國中情境</span>
+        <h2>陪孩子一起學理財</h2>
+        <p>同一張十站地圖，看懂孩子在學校學了什麼，回家一起練習。</p>
+        <ul>
+          <li>每站「在家可以這樣做」和一個親子任務</li>
+          <li>孩子想買東西被拒絕時，怎麼回應</li>
+          <li>不計分，完成得徽章，列印家庭理財約定</li>
+        </ul>
+        <a class="go" href="parent/index.html">進入家長版 🏡</a>
+        <div class="hb">📘 <a href="parent/handbook.html">家長指南與親師說明信</a>（<a href="parent/handbook.pdf">PDF</a>）</div>
+      </div>
+    </section>
+  </div>
+  <p class="note">🔒 三個版本的紀錄分開存放，切換不會互相覆蓋。進入後可用 Safari「分享 → 加入主畫面」或 Chrome「安裝」，國小版、國中版、家長版會各有一個圖示，沒有網路也能用。</p>
+</main>
+<footer>
+  <span>🌱 設計者：陳靜姿校長製作</span>
+  <span>📜 授權：<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>（姓名標示－非商業性－相同方式分享，歡迎非商業改作）</span>
+  <span>🔒 不需要帳號，成績只存在這台裝置，不會上傳</span>
+  <span>🎨 插畫為 AI 生成</span>
+</footer>
+<script>
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+</script>
+</body>
+</html>
