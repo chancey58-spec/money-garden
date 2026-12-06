@@ -13,7 +13,7 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 <link rel="canonical" href="https://chancey58-spec.github.io/money-garden/jh/">
 <title>金錢的秘密基地・國中版</title>
-<meta name="description" content="國中理財素養互動遊戲（七到九年級）：10 站闖關，連結國中數學與公民，含金錢人格與感受辨識（SEL）。成績只存在裝置，不會上傳。">
+<meta name="description" content="國中理財素養互動遊戲（七到九年級）：10 站闖關，連結國中數學與公民，含用錢習慣傾向與感受辨識（SEL）。成績只存在裝置，不會上傳。">
 <meta name="theme-color" content="#7CCBF2">
 <!-- LINE／Facebook 分享預覽。網址對應 GitHub 儲存庫 chancey58-spec/money-garden 的 jh/ 資料夾；改作者放到自己的帳號時，請把 og:url 和 og:image 換成自己的網址 -->
 <meta property="og:type" content="website">
@@ -1528,7 +1528,7 @@ function portalView(){
   return `<div class="portal">
     <div class="plaque2"><h1>金錢的秘密基地・國中版</h1><small>✨ 七年級・八年級・九年級　三段理財闖關 ✨</small></div>
     <div class="owl">${`<div class="avatar" style="--ac:var(--wood);--acs:var(--sun-soft)" aria-hidden="true">🦉</div>`}<div class="bubble" style="--ac:var(--wood)"><b>貓頭鷹站長：</b>歡迎來到金錢的秘密基地・國中版！基地分成三區，建議一學年一區：七年級「初階・秘密花園」建立金錢觀念與預算，八年級「中階・數位溫室」學數位金融安全、打工權益和消費自主，九年級「進階・世界花市港口」看懂通膨、投資風險和公民責任。</div></div>
-    <div class="whobar noprint">${S.unlockAll?'<b>🧑‍🏫 老師模式：全部關卡已解鎖</b><button class="btn ghost" data-act="class">📋 全班成績總表</button>':`<b>👋 ${seatLabel(SEAT)}${S.name?'・'+esc(S.name):''}，歡迎！</b><button class="btn ghost" data-act="report">📋 我的成績單</button>${(S.persona||{}).pre?`<button class="btn ghost" data-act="persona" data-ph="pre" data-show="1">🪞 我的金錢人格</button>`:`<button class="btn ghost" data-act="persona" data-ph="pre">🪞 金錢人格自評</button>`}${postOpen()&&!(S.persona||{}).post?`<button class="btn" data-act="persona" data-ph="post" style="--c:var(--grape)">🪞 後測：再認識一次自己</button>`:(S.persona||{}).post?`<button class="btn ghost" data-act="persona" data-ph="post" data-show="1">🪞 後測結果</button>`:''}<button class="link" data-act="switch">不是我？換人</button>`}</div>
+    <div class="whobar noprint">${S.unlockAll?'<b>🧑‍🏫 老師模式：全部關卡已解鎖</b><button class="btn ghost" data-act="class">📋 全班成績總表</button>':`<b>👋 ${seatLabel(SEAT)}${S.name?'・'+esc(S.name):''}，歡迎！</b><button class="btn ghost" data-act="report">📋 我的成績單</button>${(S.persona||{}).pre?`<button class="btn ghost" data-act="persona" data-ph="pre" data-show="1">🪞 我的用錢習慣傾向</button>`:`<button class="btn ghost" data-act="persona" data-ph="pre">🪞 用錢習慣傾向自評</button>`}${postOpen()&&!(S.persona||{}).post?`<button class="btn" data-act="persona" data-ph="post" style="--c:var(--grape)">🪞 後測：再認識一次自己</button>`:(S.persona||{}).post?`<button class="btn ghost" data-act="persona" data-ph="post" data-show="1">🪞 後測結果</button>`:''}<button class="link" data-act="switch">不是我？換人</button>`}</div>
     <div class="lvgrid">${card('basic')}${card('mid')}${card('adv')}</div>
     ${toolsBar()}
     ${creditBar()}
@@ -1851,7 +1851,7 @@ Object.assign(EXT,{
      (G.notes=G.notes||[]).push({t:s.title,c:s.opts[st.o].l,r:s.opts[st.o].rs[st.r].l,w:t});SFX.star();return nextStage()}}}
 });
 
-/* ================= 第 5 項：SEL 金錢人格自評＋感受辨識 ================= */
+/* ================= 第 5 項：SEL 用錢習慣傾向自評＋感受辨識 ================= */
 const PERSONA=[
  {k:'imp',n:'衝動型',e:'💸',d:'看到喜歡的就想馬上擁有。優點是行動力強；可以練習用「冷靜罐」等一等再決定。'},
  {k:'anx',n:'焦慮型',e:'😨',d:'很怕花錢、怕買錯。優點是很謹慎；可以練習先照顧需要，花在需要上不用自責。'},
@@ -1869,17 +1869,17 @@ const postOpen=()=>D.postOpen||ALL().every(l=>done(l.id));
 function personaView(){
   const ph=V.ph||'pre',P=(S.persona||{})[ph];
   if(V.show&&P){const sc=P.scores,pre=(S.persona||{}).pre;
-    return `<div class="col persona"><div class="panel"><h2>🪞 ${ph==='pre'?'我的金錢人格（前測）':'我的金錢人格（後測）'}</h2>
-      <p class="intro" style="margin:0">每個人身上都有一點點四種人格，沒有好壞。看看你現在最像哪一種：</p>
+    return `<div class="col persona"><div class="panel"><h2>🪞 ${ph==='pre'?'我的用錢習慣傾向（前測）':'我的用錢習慣傾向（後測）'}</h2>
+      <p class="intro" style="margin:0">每個人身上都有一點點四種傾向，沒有好壞。看看你現在最像哪一種：</p>
       <div class="ptop">${P.top.map(k=>{const p=PERSONA.find(x=>x.k===k);return `<div class="pcard"><div class="pe">${p.e}</div><b>${p.n}</b><p>${p.d}</p></div>`}).join('')}</div>
       <div class="pbars2">${PERSONA.map(p=>`<div class="prow"><span>${p.e} ${p.n}</span><i><b style="width:${(sc[p.k]-2)/6*100}%"></b></i><em>${sc[p.k]} / 8</em>${ph==='post'&&pre?`<small>前測 ${pre.scores[p.k]}</small>`:''}</div>`).join('')}</div>
       ${ph==='post'&&pre?`<p class="rnote">和前測比一比：成長型 ${pre.scores.grow} → ${sc.grow}，衝動型 ${pre.scores.imp} → ${sc.imp}。你覺得自己哪裡改變了？</p>`:''}
       <button class="btn" data-act="portal" style="--c:var(--leaf)">${ph==='pre'?'開始冒險 →':'回到入口 →'}</button></div></div>`}
   const ans=V.ans||[];
   return `<div class="col persona"><div class="owl"><div class="avatar" style="--ac:var(--wood);--acs:var(--sun-soft)" aria-hidden="true">🦉</div><div class="bubble" style="--ac:var(--wood)"><b>貓頭鷹站長：</b>${ph==='pre'?'冒險開始前，先認識一下自己！':'冒險走完了，再認識一次自己，看看有沒有不一樣！'}下面 8 句話，選一個最像你的答案。沒有對錯，照真實的自己選就好。</div></div>
-    <div class="panel"><h2>🪞 金錢人格自評（${ph==='pre'?'前測':'後測'}）</h2>
+    <div class="panel"><h2>🪞 用錢習慣傾向自評（${ph==='pre'?'前測':'後測'}）</h2>
     ${PQ.map((q,i)=>`<div class="pq"><p><b>${i+1}.</b> ${q.t}</p><div class="pscale">${PSCALE.map((l,v)=>`<button class="${ans[i]===v+1?'on':''}" data-act="pa" data-i="${i}" data-v="${v+1}">${l}</button>`).join('')}</div></div>`).join('')}
-    <button class="btn" data-act="pa-done" style="--c:var(--grape)" ${ans.filter(Boolean).length<PQ.length?'disabled':''}>看看我的金錢人格 →</button>
+    <button class="btn" data-act="pa-done" style="--c:var(--grape)" ${ans.filter(Boolean).length<PQ.length?'disabled':''}>看看我的用錢習慣傾向 →</button>
     ${ph==='pre'?'':'<button class="link" data-act="portal">先不要，回到入口</button>'}</div></div>`;
 }
 /* 感受辨識：每站一題 */
@@ -2118,7 +2118,7 @@ function reportView(){
     <div class="rhead"><h2>📋 ${seatLabel(seat)}${p.name?'・'+esc(p.name):''} 的成績單</h2><span class="rnote">金錢的秘密基地・國中版・${now}</span></div>
     <div class="facts"><span>⭐ 第一次闖關星星 ${st.firstStars} / 30</span><span>🏆 最佳星星 ${st.bestStars} / 30</span><span>🚩 完成 ${st.done} / 10 站</span><span>🐦 任務信 ${st.missions} / 10</span></div>
     <div class="rtw"><table class="rt"><thead><tr><th>站</th><th class="c">第一次星星</th><th class="c">第一次答對</th><th>第一次答錯的題目</th><th class="c">最佳星星</th><th class="c">玩了幾次</th><th class="c">任務信</th></tr></thead><tbody>${rows}</tbody></table></div>
-    ${(()=>{const ps=p.persona||{};if(!ps.pre&&!ps.post)return '';return `<h3 style="margin:4px 0 0">🪞 金錢人格自評（前測／後測）</h3><div class="rtw"><table class="rt"><thead><tr><th>人格</th><th class="c">前測${ps.pre?'（'+new Date(ps.pre.at).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+'）':''}</th><th class="c">後測${ps.post?'（'+new Date(ps.post.at).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+'）':''}</th><th class="c">變化</th></tr></thead><tbody>${PERSONA.map(x=>{const a=ps.pre?ps.pre.scores[x.k]:null,b=ps.post?ps.post.scores[x.k]:null;return `<tr><td>${x.e} ${x.n}</td><td class="c">${a??'—'}${a!==null&&ps.pre.top.includes(x.k)?' ★':''}</td><td class="c">${b??'—'}${b!==null&&ps.post.top.includes(x.k)?' ★':''}</td><td class="c">${a!==null&&b!==null?(b-a>0?'+':'')+(b-a):'—'}</td></tr>`}).join('')}</tbody></table></div><p class="rnote">每種人格 2 題，每題 1～4 分，滿分 8。★＝最像的人格。成長型上升、衝動型下降，通常代表用錢習慣往好的方向走。</p>`})()}
+    ${(()=>{const ps=p.persona||{};if(!ps.pre&&!ps.post)return '';return `<h3 style="margin:4px 0 0">🪞 用錢習慣傾向自評（前測／後測）</h3><div class="rtw"><table class="rt"><thead><tr><th>傾向</th><th class="c">前測${ps.pre?'（'+new Date(ps.pre.at).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+'）':''}</th><th class="c">後測${ps.post?'（'+new Date(ps.post.at).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+'）':''}</th><th class="c">變化</th></tr></thead><tbody>${PERSONA.map(x=>{const a=ps.pre?ps.pre.scores[x.k]:null,b=ps.post?ps.post.scores[x.k]:null;return `<tr><td>${x.e} ${x.n}</td><td class="c">${a??'—'}${a!==null&&ps.pre.top.includes(x.k)?' ★':''}</td><td class="c">${b??'—'}${b!==null&&ps.post.top.includes(x.k)?' ★':''}</td><td class="c">${a!==null&&b!==null?(b-a>0?'+':'')+(b-a):'—'}</td></tr>`}).join('')}</tbody></table></div><p class="rnote">每種傾向 2 題，每題 1～4 分，滿分 8。★＝最像的傾向。成長型上升、衝動型下降，通常代表用錢習慣往好的方向走。</p>`})()}
     ${(()=>{const fs=ALL().map(l=>({l,f:((p.first||{})[l.id]||{}).feel})).filter(x=>x.f);return fs.length?`<h3 style="margin:4px 0 0">💗 感受辨識（第一次）</h3><div class="rtw"><table class="rt"><thead><tr><th>站</th><th>辨識出的感受</th><th>選擇的照顧方法</th><th class="c">第一次就選到好方法</th></tr></thead><tbody>${fs.map(({l,f})=>`<tr><td>${l.guide.e} ${l.id}</td><td>${f.f.map(esc).join('、')}</td><td>${esc(f.s)}</td><td class="c">${f.first?'✅':'再想一次'}</td></tr>`).join('')}</tbody></table></div>`:''})()}
     ${(()=>{const ns=ALL().flatMap(l=>{const f=(p.first||{})[l.id];return f&&f.notes?f.notes.map(n=>({l,n})):[]});return ns.length?`<h3 style="margin:4px 0 0">⭐ 國中挑戰：我的選擇和理由（第一次）</h3><div class="rtw"><table class="rt"><thead><tr><th>站</th><th>挑戰</th><th>我的選擇</th><th>理由／結果</th><th>我自己的話</th></tr></thead><tbody>${ns.map(({l,n})=>`<tr><td>${l.guide.e} ${l.id}</td><td>${esc(n.t)}</td><td>${esc(n.c)}</td><td>${esc(n.r)}</td><td>${n.w?esc(n.w):'<span class="dim">（沒有寫）</span>'}</td></tr>`).join('')}</tbody></table></div>`:''})()}
     <p class="rnote">「第一次」是第一次走完這一站的成績，建議老師用它來評量；之後重玩只會更新「最佳星星」。第一次答對＝第一次作答就答對的題數 ／ 這一站的總分。題目每次從題庫隨機抽。「挑戰」是國中挑戰題的得分，不算進星星，選擇和理由列在下方，建議老師搭配評分規準看。任務信是學生自己按「完成」，請搭配作品檢核。</p>
@@ -2150,7 +2150,7 @@ const d=new Date(),pad=x=>String(x).padStart(2,'0'),fn=`秘密基地國中版成
     try{const url=URL.createObjectURL(new Blob([JSON.stringify(exportBackup())],{type:'application/json'})),l=document.createElement('a');l.href=url;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);V.bkMsg=`已下載「${fn}」，請存到雲端硬碟或隨身碟。`}catch(err){V.bkMsg='這個瀏覽器不能下載檔案，請改用「複製全部成績」。'}}
 function classRows(){return seatIds().map(id=>{const p=load(id);return {id,p,st:profStats(p)}})}
 function classTSV(rows){
-  const ls=ALL(),head=['座號','姓名',...ls.flatMap(l=>[`第${l.id}站第一次星星`,`第${l.id}站第一次答對`]),'第一次星星合計','挑戰得分合計','最佳星星合計','完成站數','任務信','第一次答錯的題目','挑戰題的選擇與理由','前測人格','後測人格',...PERSONA.flatMap(x=>['前測'+x.n,'後測'+x.n]),'感受辨識'];
+  const ls=ALL(),head=['座號','姓名',...ls.flatMap(l=>[`第${l.id}站第一次星星`,`第${l.id}站第一次答對`]),'第一次星星合計','挑戰得分合計','最佳星星合計','完成站數','任務信','第一次答錯的題目','挑戰題的選擇與理由','前測傾向','後測傾向',...PERSONA.flatMap(x=>['前測'+x.n,'後測'+x.n]),'感受辨識'];
   const out=[head.join('\t')];
   rows.forEach(({id,p,st})=>{const f=p.first||{};
     out.push([seatLabel(id),p.name||'',...ls.flatMap(l=>f[l.id]?[f[l.id].stars,`${f[l.id].score}/${f[l.id].max}`]:p.best[l.id]?['改版前','']:['','']),st.firstStars,ls.reduce((a,l)=>a+(f[l.id]&&f[l.id].chm?f[l.id].chs:0),0)+'/'+ls.reduce((a,l)=>a+(f[l.id]&&f[l.id].chm?f[l.id].chm:0),0),st.bestStars,st.done,st.missions,
@@ -2169,14 +2169,14 @@ function classView(){
   return `<div class="report">
     <div class="rhead"><h2>🧑‍🏫 全班成績總表（這台裝置）</h2><span class="rnote">${new Date().toLocaleString('zh-TW',{dateStyle:'medium',timeStyle:'short'})}</span></div>
     <p class="rnote">每格是學生<b>第一次</b>走完那一站的星星和答對分數。進度存在每台裝置自己的瀏覽器裡；有好幾台裝置時，用下方「備份與合併」把各台的成績檔匯入同一台，或各自複製到同一張試算表。</p>
-    <div class="rtw"><table class="rt"><thead><tr><th class="c">座號</th><th>姓名</th>${ls.map(l=>`<th class="c" title="${esc(l.short)}">${l.guide.e}${l.id}</th>`).join('')}<th class="c">第一次<br>星星</th><th class="c">最佳<br>星星</th><th class="c">任務信</th><th class="c">人格<br>前測→後測</th><th class="noprint"></th></tr></thead><tbody>${body}</tbody></table></div>
+    <div class="rtw"><table class="rt"><thead><tr><th class="c">座號</th><th>姓名</th>${ls.map(l=>`<th class="c" title="${esc(l.short)}">${l.guide.e}${l.id}</th>`).join('')}<th class="c">第一次<br>星星</th><th class="c">最佳<br>星星</th><th class="c">任務信</th><th class="c">傾向<br>前測→後測</th><th class="noprint"></th></tr></thead><tbody>${body}</tbody></table></div>
     <div class="panel noprint"><h3 style="margin:0">📤 匯出到 Excel／Google 試算表</h3><p class="rnote">按「複製」，到試算表的 A1 格貼上，每一欄會自動分開。複製失敗的話，點一下下面的框框、全選後自己複製。</p>
       <textarea id="tsvBox" class="tsv" readonly>${esc(classTSV(rows))}</textarea>
       <div class="row"><button class="btn" data-act="copy-tsv" style="--c:var(--leaf)">📋 複製全部成績</button><button class="btn ghost" data-act="print">🖨️ 列印這張總表</button><span id="copyMsg" class="rnote" role="status"></span></div></div>
     <div class="panel noprint"><h3 style="margin:0">💾 備份與合併（多台裝置）</h3><p class="rnote">成績只存在這台裝置的瀏覽器裡。電腦教室有<b>還原卡</b>、Chromebook 用<b>訪客模式</b>，或 iPad 很久沒開這個網站時，資料可能會消失。<b>建議每節下課前按一次「匯出成績檔」</b>。把各台裝置的成績檔匯入同一台，就能在這張總表看到全班（同一個座號會自動合併，重複匯入同一個檔案不會重複計算）。</p>
       <div class="row"><button class="btn" data-act="export-json" style="--c:var(--water)">💾 匯出這台的成績檔</button><button class="btn ghost" data-act="import-json">📥 匯入成績檔並合併</button><input id="importFile" type="file" accept=".json,application/json" multiple hidden><span id="bkMsg" class="rnote" role="status">${V.bkMsg||''}</span></div></div>
     <div class="panel noprint"><h3 style="margin:0">⚙️ 老師設定</h3>
-      <div class="row"><button class="btn ${D.postOpen?'':'ghost'}" data-act="post-open" ${D.postOpen?'style="--c:var(--grape)"':''}>🪞 金錢人格後測：${D.postOpen?'已開放（按一下關閉）':'未開放（按一下開放）'}</button><span class="rnote">學生走完 10 站會自動開放；學期末想讓全班一起做，就按這裡開放。</span></div>
+      <div class="row"><button class="btn ${D.postOpen?'':'ghost'}" data-act="post-open" ${D.postOpen?'style="--c:var(--grape)"':''}>🪞 用錢習慣傾向後測：${D.postOpen?'已開放（按一下關閉）':'未開放（按一下開放）'}</button><span class="rnote">學生走完 10 站會自動開放；學期末想讓全班一起做，就按這裡開放。</span></div>
       <div class="row"><button class="btn ghost" data-act="chg-pin">🔑 修改老師密碼</button><button class="link danger" data-act="wipe-all">清除這台裝置所有學生的進度</button></div></div>
     <div class="row noprint"><button class="btn ghost" data-act="portal">← 回到入口</button><button class="btn ghost" data-act="switch">登出老師模式</button></div>
   </div>`;

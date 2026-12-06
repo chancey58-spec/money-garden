@@ -13,14 +13,14 @@ button{-webkit-user-select:none;user-select:none}
 </style>
 <link rel="canonical" href="https://chancey58-spec.github.io/money-garden/elementary/">
 <title>魔法金錢的秘密基地</title>
-<meta name="description" content="國小五年級理財素養互動遊戲：10 站故事闖關，含金錢人格與感受辨識（SEL）。成績只存在裝置，不會上傳。">
+<meta name="description" content="國小五年級理財素養互動遊戲：10 站故事闖關，含用錢習慣傾向與感受辨識（SEL）。成績只存在裝置，不會上傳。">
 <meta name="theme-color" content="#7CCBF2">
 <!-- LINE／Facebook 分享預覽。網址對應 GitHub 儲存庫 chancey58-spec/money-garden 的 elementary/ 資料夾；改作者放到自己的帳號時，請把 og:url 和 og:image 換成自己的網址 -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="魔法金錢的秘密基地">
 <meta property="og:title" content="魔法金錢的秘密基地｜國小五年級理財闖關遊戲">
-<meta property="og:description" content="10 站故事闖關：需要與想要、四個水桶、複利、防詐、小小創業、冷靜期、通膨匯率、定期定額。含金錢人格與感受辨識。免帳號，成績只存在裝置。陳靜姿校長製作。">
+<meta property="og:description" content="10 站故事闖關：需要與想要、四個水桶、複利、防詐、小小創業、冷靜期、通膨匯率、定期定額。含用錢習慣傾向與感受辨識。免帳號，成績只存在裝置。陳靜姿校長製作。">
 <meta property="og:url" content="https://chancey58-spec.github.io/money-garden/elementary/">
 <meta property="og:image" content="https://chancey58-spec.github.io/money-garden/elementary/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -566,7 +566,7 @@ const LESSONS = [
     {ic:'🦔', t:'阿刺的品格：Modest 謙虛', p:'刺蝟阿刺從不炫耀自己有多少種子。他把種子分進四個水桶，還常常分一點給小老鼠。謙虛的人，懂得為未來和別人留一份。'},
     {ic:'🌧️', t:'種子雨來了', p:'每次拿到零用錢，就像天上下了一場種子雨。要先準備好水桶接住，種子才不會一下子流光光。'},
     {ic:'🪣', t:'四個神奇水桶', p:'儲蓄桶存起來換更大的夢想；消費桶是現在可以用的；緊急預備金桶在花園遇到颱風時救急；給予桶分享給需要幫助的人。'},
-    {ic:'🫙', t:'回家用的三格儲蓄罐 5:3:2', p:'在家裡也可以用更簡單的三格儲蓄罐：存錢 5、花錢 3、分享 2。100 元就分成 50、30、20。'},
+    {ic:'🫙', t:'回家用的三格儲蓄罐 5:3:2', p:'在家裡也可以用更簡單的三格儲蓄罐：存錢 5、花錢 3、分享 2。100 元就分成 50、30、20。三格罐是四個水桶的簡化版：緊急預備金先放在「存錢」格裡，存錢格的一部分就是救急用的；年紀大一點，再分出第四格。'},
     {ic:'🛡️', t:'防護罩打開了', p:'四個水桶都有水，花園就有一層防護罩。突然要用錢也不慌張，還能把愛傳出去。'}
    ],
    wrap:{
@@ -721,16 +721,17 @@ const ADV=[
   wrap:{sum:['通膨像縮小藥水：同樣的種子，買到的東西變少了。','把種子放著不動，也會慢慢「縮小」；所以要讓種子去工作（變成母雞）。','匯率是換錢的比例，匯率變了，出國買東西的價格也會變。','把種子分在不同的花園，比較不怕單一地方出問題。'],
    mission:{t:'零食價格偵探',p:'問問家長或阿公阿嬤：他們小時候一包零食、一碗麵多少錢？和現在比一比，算算變貴了多少。'},
    teach:['讓學生比較家中長輩小時候和現在的物價。','討論：如果要出國玩，什麼時候換錢比較划算？','延伸：為什麼有人會把錢放在不同國家？']}},
- {id:9,lv:'adv',short:'雨天也播種',theme:'下跌不慌張・分批買珍奶股（定期定額）',icon:'🧋',color:'water',place:'珍奶碼頭',land:'🧋',guide:{e:'🐻',n:'熊熊船長'},virtue:{en:'Steady',zh:'沉穩',m:'下雨也照樣播種，跌價時不慌張'},badge:'🧋',badgeName:'沉穩船長',
+ {id:9,lv:'adv',short:'雨天也播種',theme:'一次買還是分批買？比較兩種做法・珍奶股（不是投資建議）',icon:'🧋',color:'water',place:'珍奶碼頭',land:'🧋',guide:{e:'🐻',n:'熊熊船長'},virtue:{en:'Steady',zh:'沉穩',m:'遇到漲跌先冷靜，想清楚計畫再決定'},badge:'🧋',badgeName:'沉穩船長',
   story:[
    {ic:'🐻',t:'熊熊船長的品格：Steady 沉穩',p:'熊熊船長開船遇過很多次暴風雨。他說：海浪一定會上上下下，慌張亂轉舵才最危險。'},
    {ic:'🏪',t:'珍奶股不是拿來喝的',p:'熊熊船長說的「珍奶股」，是把種子交給珍奶店，換到這家店的一小份（股份）。店生意好，股份可能變值錢；店生意不好，股份也會變便宜。買珍奶來喝是「消費」，種子花掉就沒了；買珍奶股是「投資」，種子變成一小份店，價格會上上下下。'},
-   {ic:'🧋',t:'分批買珍奶股',p:'不要一次把所有種子拿去買，每個月固定買一點點，這叫「定期定額」。價格高時買到少一點，價格低時自動買到多一點。'},
-   {ic:'⛈️',t:'跌價，像是打折',p:'珍奶股下跌 20%，同一份股份突然便宜了兩成。如果是照長期計畫慢慢買，這時候繼續播種，同樣的種子能買到更多股，這就是「雨天播種」。'},
+   {ic:'🧋',t:'一次買，還是分批買？',p:'一次買：一開始就把種子全部買下去。分批買（定期定額）：每個月固定買一點，價格高時買到少一點，價格低時買到多一點。兩種做法各有好處和風險，這一站我們用遊戲比一比。'},
+   {ic:'⛈️',t:'跌價了，怎麼辦？',p:'珍奶股下跌 20%，同一份股份變便宜兩成。有人覺得像「打折」，可以照計畫繼續買；也有人覺得要先停下來，因為價格不一定會回來。兩種想法都有道理，關鍵是：這些種子是不是很久都不會用到？'},
    {ic:'⚠️',t:'可是，沒有人保證會漲回來',p:'價格也可能一直不回來，例如珍奶店生意變差、甚至關門。所以要記得三件事：只用很久都不會用到的種子、不要全部放在同一家店、絕對不借錢來買。'},
+   {ic:'📌',t:'這不是投資建議',p:'珍奶股是故事裡虛構的。這一站是讓我們比較不同做法的風險，不是告訴你要買什麼。真的要投資，要等長大、和家人一起研究清楚。'},
    {ic:'🌬️',t:'冷靜咒語又來了',p:'看到價格下跌心裡好緊張？吸氣 4 秒、吐氣 4 秒。不用每天一直看，照計畫慢慢來。'}
   ],
-  wrap:{sum:['買珍奶來喝是消費；買珍奶股是投資，價格會上上下下。','定期定額：每個月固定買一點，不用猜什麼時候最便宜。','跌價像打折，但不保證一定漲回來：只用很久不會用到的種子、分散買、不借錢買。','慌張全部賣掉，常常會賣在最便宜的時候。','沒有人能保證明天一定漲，不要把種子一次全部押下去。'],
+  wrap:{sum:['買珍奶來喝是消費；買珍奶股是投資，價格會上上下下。','一次買和分批買各有好處和風險，要看錢的用途和能等多久。','跌價像打折，但不保證一定漲回來：只用很久不會用到的種子、分散買、不借錢買。','慌張全部賣掉，常常會賣在最便宜的時候。','沒有人能保證明天一定漲，不要把種子一次全部押下去。','這是學習用的比較，不是投資建議。'],
    mission:{t:'珍奶股分批買實驗',p:'和家人一起畫一張「珍奶股價格表」：假設 5 個月的價格，比較「一次全買」和「每月買一點」各能買到幾股。再想一想：如果最後價格沒有漲回來，兩種買法各剩多少？'},
    teach:['讓學生分組，一組一次買、一組分批買，比較結果；再把最後一個月改成「沒漲回來」重算一次。','討論：買珍奶喝和買珍奶股，差在哪裡？為什麼投資只能用很久不會用到的錢？','討論：價格下跌時，你的心情如何？可以怎麼做？','練習冷靜咒語（呼吸法）。']}},
  {id:10,lv:'adv',short:'分享噴泉與契約',theme:'契約精神、稅收和分享捐贈',icon:'📜',color:'rose',place:'村莊廣場',land:'⛲',guide:{e:'🦌',n:'鹿村長'},virtue:{en:'Responsible',zh:'負責',m:'說到做到、繳好公用桶，也樂於分享'},badge:'📜',badgeName:'負責小村民',
@@ -797,10 +798,10 @@ GAMES[9]=[
  {type:'dca'},
  {type:'scen',title:'風雨抗壓演練',intro:'暴風雨來了！選出沉穩的做法，讓冷靜值升高。',meter:'🧘',meterName:'冷靜值',
   data:[
-   {e:'⛈️',k:'下跌時全部賣掉',t:'珍奶股跌了 20%，同學大喊：「快全部賣掉！」你會……',o:[{l:'深呼吸，照原本的長期計畫繼續慢慢買',g:true,f:'沉穩！先冷靜，不跟著別人慌張做決定。'},{l:'馬上全部賣掉',g:false,f:'慌張賣掉，常常就賣在最便宜的時候。'}]},
+   {e:'⛈️',k:'下跌時全部賣掉',t:'珍奶股跌了 20%，同學大喊：「快全部賣掉！」你會……',o:[{l:'深呼吸，先看看自己原本的計畫再決定',g:true,f:'沉穩！先冷靜，不跟著別人慌張做決定。'},{l:'馬上全部賣掉',g:false,f:'慌張賣掉，常常就賣在最便宜的時候。'}]},
    {e:'📉',k:'一直盯著價格',t:'價格每天上上下下，你好緊張。你會……',o:[{l:'念冷靜咒語，不用每天一直看',g:true,f:'吸氣 4 秒、吐氣 4 秒，照計畫慢慢來。'},{l:'每小時都打開來看',g:false,f:'越看越緊張，反而容易做錯決定。'}]},
-   {e:'🗣️',k:'相信保證會漲',t:'有人說：「我保證明天一定漲！把所有種子都拿來買！」你會……',o:[{l:'不相信保證，繼續分批慢慢買',g:true,f:'沒有人能保證明天，分批買最安心。'},{l:'全部種子一次買下去',g:false,f:'一次全押，萬一跌了就全部一起淋雨。'}]},
-   {e:'🌧️',k:'雨天停止播種',t:'下雨天（市場下跌）時，種子比較便宜。熊熊船長會……',o:[{l:'繼續播種，同樣的錢買更多',g:true,f:'這就是「雨天播種」的魔法！'},{l:'停止播種，等天晴再說',g:false,f:'如果之後價格回升，就錯過了便宜買的機會。不過要記得，價格不保證會回來，所以只用長期不用的種子。'}]},
+   {e:'🗣️',k:'相信保證會漲',t:'有人說：「我保證明天一定漲！把所有種子都拿來買！」你會……',o:[{l:'不相信保證，回到自己原本的計畫',g:true,f:'沒有人能保證明天，不要因為別人一句話就一次全押。'},{l:'全部種子一次買下去',g:false,f:'一次全押，萬一跌了就全部一起淋雨。'}]},
+   {e:'🌧️',k:'先回頭看計畫',t:'下雨天（市場下跌）時，熊熊船長會先問自己什麼？',o:[{l:'這些是很久都用不到的種子嗎？我原本的計畫還合理嗎？',g:true,f:'沉穩！先確認錢的用途和計畫，再決定要繼續買、先停下來，還是調整做法。'},{l:'別人怎麼做，我就怎麼做',g:false,f:'每個人的種子用途不一樣，跟著別人做決定最容易後悔。'}]},
    {e:'💸',k:'借錢來買',t:'有人說：「現在跌好多，快去借錢多買一點！」你會……',o:[{l:'不借錢買，只用自己很久不會用到的種子',g:true,f:'對！價格可能不會回來，借來的種子卻一定要還，還要多付謝禮。'},{l:'借超級肥料，大買一筆',g:false,f:'萬一價格一直沒回來，你不但虧了，還要多還謝禮，會越來越慘。'}]}
   ]}];
 GAMES[10]=[
@@ -1500,7 +1501,7 @@ function portalView(){
   return `<div class="portal">
     <div class="plaque2"><h1>魔法金錢的秘密基地</h1><small>✨ 初階・中階・進階　三段理財冒險 ✨</small></div>
     <div class="owl">${`<div class="avatar" style="--ac:var(--wood);--acs:var(--sun-soft)" aria-hidden="true">🦉</div>`}<div class="bubble" style="--ac:var(--wood)"><b>貓頭鷹奶奶：</b>歡迎來到魔法金錢的秘密基地！這裡有三個區域。建議從「初階・秘密花園」開始，學會照顧種子以後，再到「中階・魔法溫室」學保護自己和冷靜消費，最後到「進階・世界花市港口」看看全世界。</div></div>
-    <div class="whobar noprint">${S.unlockAll?'<b>🧑‍🏫 老師模式：全部關卡已解鎖</b><button class="btn ghost" data-act="class">📋 全班成績總表</button>':`<b>👋 ${seatLabel(SEAT)}${S.name?'・'+esc(S.name):''}，歡迎！</b><button class="btn ghost" data-act="report">📋 我的成績單</button>${(S.persona||{}).pre?`<button class="btn ghost" data-act="persona" data-ph="pre" data-show="1">🪞 我的金錢人格</button>`:`<button class="btn ghost" data-act="persona" data-ph="pre">🪞 金錢人格自評</button>`}${postOpen()&&!(S.persona||{}).post?`<button class="btn" data-act="persona" data-ph="post" style="--c:var(--grape)">🪞 後測：再認識一次自己</button>`:(S.persona||{}).post?`<button class="btn ghost" data-act="persona" data-ph="post" data-show="1">🪞 後測結果</button>`:''}<button class="link" data-act="switch">不是我？換人</button>`}</div>
+    <div class="whobar noprint">${S.unlockAll?'<b>🧑‍🏫 老師模式：全部關卡已解鎖</b><button class="btn ghost" data-act="class">📋 全班成績總表</button>':`<b>👋 ${seatLabel(SEAT)}${S.name?'・'+esc(S.name):''}，歡迎！</b><button class="btn ghost" data-act="report">📋 我的成績單</button>${(S.persona||{}).pre?`<button class="btn ghost" data-act="persona" data-ph="pre" data-show="1">🪞 我的用錢習慣傾向</button>`:`<button class="btn ghost" data-act="persona" data-ph="pre">🪞 用錢習慣傾向自評</button>`}${postOpen()&&!(S.persona||{}).post?`<button class="btn" data-act="persona" data-ph="post" style="--c:var(--grape)">🪞 後測：再認識一次自己</button>`:(S.persona||{}).post?`<button class="btn ghost" data-act="persona" data-ph="post" data-show="1">🪞 後測結果</button>`:''}<button class="link" data-act="switch">不是我？換人</button>`}</div>
     <div class="lvgrid">${card('basic')}${card('mid')}${card('adv')}</div>
     ${toolsBar()}
     ${creditBar()}
@@ -1708,21 +1709,21 @@ const EXT={
  dca:{max:()=>2,init:()=>({m:0,buys:[]}),
   view(s,st,prog){const m=st.m,fin=m>=5,cups=st.buys.reduce((a,b,i)=>a+(b?100/DCA[i]:0),0),spent=st.buys.filter(Boolean).length*100;
    const bars=DCA.map((p,i)=>`<div class="pbar ${i===m&&!fin?'cur':''} ${i<m?(st.buys[i]?'bought':'skip'):''}"><i style="height:${i<=m||fin?p*1.6:30}px"></i><span>${i<=m||fin?p:'?'}</span><small>${i+1} 月</small></div>`).join('');
-   return `<div class="panel">${head('分批買珍奶股','每個月有 100 顆種子，可以買「珍奶股」（珍奶店的一小份股份，不是拿來喝的）。價格每月不一樣，你會照計畫一直買嗎？',prog)}
+   return `<div class="panel">${head('分批買珍奶股','每個月有 100 顆種子，可以買「珍奶股」（珍奶店的一小份股份，不是拿來喝的）。價格每月不一樣。你可以照原本的計畫買，也可以先不買，最後比較兩種結果。',prog)}
     <div class="pbars">${bars}</div>
     ${!fin&&m===1?'<div class="storm popin">⛈️ 暴風雨！珍奶股跌了 20%（50 → 40）</div>':''}
     <div class="facts" style="justify-content:center"><span>🏪 已買 ${cups.toFixed(1)} 股</span><span>🌰 花了 ${spent}</span></div>
-    ${!fin?`${sayBox(m===0?'第 1 個月，一股 50 顆種子。':m===1||m===2?'價格變便宜了！跌價，是打折……還是好可怕？':'這一次，價格回來了。')}
-      <div class="row"><button class="btn" data-act="g" data-v="buy">💰 照計畫用 100 顆買珍奶股</button><button class="btn ghost" data-act="g" data-v="skip">😱 好可怕，這個月不買</button></div>`
+    ${!fin?`${sayBox(m===0?'第 1 個月，一股 50 顆種子。':m===1||m===2?'價格變便宜了！你要照原本的計畫買，還是先停一下？':'這一次，價格回來了。')}
+      <div class="row"><button class="btn" data-act="g" data-v="buy">💰 照原本的計畫，用 100 顆買</button><button class="btn ghost" data-act="g" data-v="skip">⏸️ 這個月先不買</button></div>`
      :`<div class="compare"><div><b>一次全買</b><br>第 1 個月就花 500<br>🏪 10 股</div><div class="me"><b>你的分批買</b><br>花了 ${spent}<br>🏪 ${cups.toFixed(1)} 股</div><div><b>每月都照買</b><br>花了 500<br>🏪 11 股</div></div>
       <div class="futures"><b>🔮 兩種未來：你的 ${cups.toFixed(1)} 股最後值多少？</b>
         <div class="compare"><div><b>☀️ 價格回到 50</b><br>值 ${Math.round(cups*50)} 顆種子<br><small>${Math.round(cups*50)>=spent?'比花掉的多':'比花掉的少'}（花了 ${spent}）</small></div><div><b>🌧️ 價格一直停在 40</b><br>值 ${Math.round(cups*40)} 顆種子<br><small>${Math.round(cups*40)>=spent?'沒有虧':'比花掉的少，虧了 '+(spent-Math.round(cups*40))+' 顆'}</small></div></div>
-        <small>分批買可以讓平均價格比較低，但不能保證一定賺。所以只用很久不會用到的種子，也不要借錢來買。</small></div>
+        <small>價格回來時，下跌時有買的人買到比較多；價格沒回來時，買得越多虧得越多。兩種做法各有條件，沒有一定對的答案。只用很久不會用到的種子，也不要借錢來買。這是學習用的比較，不是投資建議。</small></div>
       ${sayBox('')}<button class="btn" data-act="g" data-v="next">下一關 →</button>`}</div>`},
   on(v,ev,s,st){if(v==='next')return nextStage();
-   const b=v==='buy';st.buys[st.m]=b;if(b){SFX.coin();if(st.m===1||st.m===2){G.score++;floatText('+1 🌰',ev.clientX,ev.clientY)}}else SFX.no();
+   const b=v==='buy';st.buys[st.m]=b;SFX.coin();if(st.m===1||st.m===2){G.score++;floatText('+1 🌰',ev.clientX,ev.clientY)}
    st.m++;G.say=null;
-   if(st.m>=5){const both=st.buys[1]&&st.buys[2];G.say={cls:both?'ok':'no',mood:both?'cheer':'think',html:both?'<b>雨天播種成功！</b> 下跌時你沒有慌張，照計畫買到更多股。這一次價格回到 50，所以分批買比一次全買值更多；可是看看下面，如果價格沒回來，還是會虧。':'<b>暴風雨時停下來了……</b> 跌價時照長期計畫繼續買，平均價格會比較低。不過記得，價格不保證會回來喔。'}}
+   if(st.m>=5){G.say={cls:'ok',mood:'think',html:'<b>比較完成！</b> 看看下面的「兩種未來」：價格回來時，下跌時有買的人買到比較多；價格沒回來時，買得越多虧得越多。兩種做法各有條件，沒有一定對的答案，重要的是先想清楚錢的用途再決定。'}}
    return render()}},
  tax:{max:()=>2,init:()=>({put:0,tries:0,share:null,phase:0}),
   view(s,st,prog){let body='';
@@ -1823,7 +1824,7 @@ Object.assign(EXT,{
      (G.notes=G.notes||[]).push({t:s.title,c:s.opts[st.o].l,r:s.opts[st.o].rs[st.r].l,w:t});SFX.star();return nextStage()}}}
 });
 
-/* ================= 第 5 項：SEL 金錢人格自評＋感受辨識 ================= */
+/* ================= 第 5 項：SEL 用錢習慣傾向自評＋感受辨識 ================= */
 const PERSONA=[
  {k:'imp',n:'衝動型',e:'💸',d:'看到喜歡的就想馬上擁有。優點是行動力強；可以練習用「冷靜罐」等一等再決定。'},
  {k:'anx',n:'焦慮型',e:'😨',d:'很怕花錢、怕買錯。優點是很謹慎；可以練習先照顧需要，花在需要上不用自責。'},
@@ -1841,17 +1842,17 @@ const postOpen=()=>D.postOpen||ALL().every(l=>done(l.id));
 function personaView(){
   const ph=V.ph||'pre',P=(S.persona||{})[ph];
   if(V.show&&P){const sc=P.scores,pre=(S.persona||{}).pre;
-    return `<div class="col persona"><div class="panel"><h2>🪞 ${ph==='pre'?'我的金錢人格（前測）':'我的金錢人格（後測）'}</h2>
-      <p class="intro" style="margin:0">每個人身上都有一點點四種人格，沒有好壞。看看你現在最像哪一種：</p>
+    return `<div class="col persona"><div class="panel"><h2>🪞 ${ph==='pre'?'我的用錢習慣傾向（前測）':'我的用錢習慣傾向（後測）'}</h2>
+      <p class="intro" style="margin:0">每個人身上都有一點點四種傾向，沒有好壞。看看你現在最像哪一種：</p>
       <div class="ptop">${P.top.map(k=>{const p=PERSONA.find(x=>x.k===k);return `<div class="pcard"><div class="pe">${p.e}</div><b>${p.n}</b><p>${p.d}</p></div>`}).join('')}</div>
       <div class="pbars2">${PERSONA.map(p=>`<div class="prow"><span>${p.e} ${p.n}</span><i><b style="width:${(sc[p.k]-2)/6*100}%"></b></i><em>${sc[p.k]} / 8</em>${ph==='post'&&pre?`<small>前測 ${pre.scores[p.k]}</small>`:''}</div>`).join('')}</div>
       ${ph==='post'&&pre?`<p class="rnote">和前測比一比：成長型 ${pre.scores.grow} → ${sc.grow}，衝動型 ${pre.scores.imp} → ${sc.imp}。你覺得自己哪裡改變了？</p>`:''}
       <button class="btn" data-act="portal" style="--c:var(--leaf)">${ph==='pre'?'開始冒險 →':'回到入口 →'}</button></div></div>`}
   const ans=V.ans||[];
   return `<div class="col persona"><div class="owl"><div class="avatar" style="--ac:var(--wood);--acs:var(--sun-soft)" aria-hidden="true">🦉</div><div class="bubble" style="--ac:var(--wood)"><b>貓頭鷹奶奶：</b>${ph==='pre'?'冒險開始前，先認識一下自己！':'冒險走完了，再認識一次自己，看看有沒有不一樣！'}下面 8 句話，選一個最像你的答案。沒有對錯，照真實的自己選就好。</div></div>
-    <div class="panel"><h2>🪞 金錢人格自評（${ph==='pre'?'前測':'後測'}）</h2>
+    <div class="panel"><h2>🪞 用錢習慣傾向自評（${ph==='pre'?'前測':'後測'}）</h2>
     ${PQ.map((q,i)=>`<div class="pq"><p><b>${i+1}.</b> ${q.t}</p><div class="pscale">${PSCALE.map((l,v)=>`<button class="${ans[i]===v+1?'on':''}" data-act="pa" data-i="${i}" data-v="${v+1}">${l}</button>`).join('')}</div></div>`).join('')}
-    <button class="btn" data-act="pa-done" style="--c:var(--grape)" ${ans.filter(Boolean).length<PQ.length?'disabled':''}>看看我的金錢人格 →</button>
+    <button class="btn" data-act="pa-done" style="--c:var(--grape)" ${ans.filter(Boolean).length<PQ.length?'disabled':''}>看看我的用錢習慣傾向 →</button>
     ${ph==='pre'?'':'<button class="link" data-act="portal">先不要，回到入口</button>'}</div></div>`;
 }
 /* 感受辨識：每站一題 */
@@ -2089,7 +2090,7 @@ function reportView(){
     <div class="rhead"><h2>📋 ${seatLabel(seat)}${p.name?'・'+esc(p.name):''} 的成績單</h2><span class="rnote">魔法金錢的秘密基地・${now}</span></div>
     <div class="facts"><span>⭐ 第一次闖關星星 ${st.firstStars} / 30</span><span>🏆 最佳星星 ${st.bestStars} / 30</span><span>🚩 完成 ${st.done} / 10 站</span><span>🐦 任務信 ${st.missions} / 10</span></div>
     <div class="rtw"><table class="rt"><thead><tr><th>站</th><th class="c">第一次星星</th><th class="c">第一次答對</th><th>第一次答錯的題目</th><th class="c">最佳星星</th><th class="c">玩了幾次</th><th class="c">任務信</th></tr></thead><tbody>${rows}</tbody></table></div>
-    ${(()=>{const ps=p.persona||{};if(!ps.pre&&!ps.post)return '';return `<h3 style="margin:4px 0 0">🪞 金錢人格自評（前測／後測）</h3><div class="rtw"><table class="rt"><thead><tr><th>人格</th><th class="c">前測${ps.pre?'（'+new Date(ps.pre.at).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+'）':''}</th><th class="c">後測${ps.post?'（'+new Date(ps.post.at).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+'）':''}</th><th class="c">變化</th></tr></thead><tbody>${PERSONA.map(x=>{const a=ps.pre?ps.pre.scores[x.k]:null,b=ps.post?ps.post.scores[x.k]:null;return `<tr><td>${x.e} ${x.n}</td><td class="c">${a??'—'}${a!==null&&ps.pre.top.includes(x.k)?' ★':''}</td><td class="c">${b??'—'}${b!==null&&ps.post.top.includes(x.k)?' ★':''}</td><td class="c">${a!==null&&b!==null?(b-a>0?'+':'')+(b-a):'—'}</td></tr>`}).join('')}</tbody></table></div><p class="rnote">每種人格 2 題，每題 1～4 分，滿分 8。★＝最像的人格。成長型上升、衝動型下降，通常代表用錢習慣往好的方向走。</p>`})()}
+    ${(()=>{const ps=p.persona||{};if(!ps.pre&&!ps.post)return '';return `<h3 style="margin:4px 0 0">🪞 用錢習慣傾向自評（前測／後測）</h3><div class="rtw"><table class="rt"><thead><tr><th>傾向</th><th class="c">前測${ps.pre?'（'+new Date(ps.pre.at).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+'）':''}</th><th class="c">後測${ps.post?'（'+new Date(ps.post.at).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+'）':''}</th><th class="c">變化</th></tr></thead><tbody>${PERSONA.map(x=>{const a=ps.pre?ps.pre.scores[x.k]:null,b=ps.post?ps.post.scores[x.k]:null;return `<tr><td>${x.e} ${x.n}</td><td class="c">${a??'—'}${a!==null&&ps.pre.top.includes(x.k)?' ★':''}</td><td class="c">${b??'—'}${b!==null&&ps.post.top.includes(x.k)?' ★':''}</td><td class="c">${a!==null&&b!==null?(b-a>0?'+':'')+(b-a):'—'}</td></tr>`}).join('')}</tbody></table></div><p class="rnote">每種傾向 2 題，每題 1～4 分，滿分 8。★＝最像的傾向。成長型上升、衝動型下降，通常代表用錢習慣往好的方向走。</p>`})()}
     ${(()=>{const fs=ALL().map(l=>({l,f:((p.first||{})[l.id]||{}).feel})).filter(x=>x.f);return fs.length?`<h3 style="margin:4px 0 0">💗 感受辨識（第一次）</h3><div class="rtw"><table class="rt"><thead><tr><th>站</th><th>辨識出的感受</th><th>選擇的照顧方法</th><th class="c">第一次就選到好方法</th></tr></thead><tbody>${fs.map(({l,f})=>`<tr><td>${l.guide.e} ${l.id}</td><td>${f.f.map(esc).join('、')}</td><td>${esc(f.s)}</td><td class="c">${f.first?'✅':'再想一次'}</td></tr>`).join('')}</tbody></table></div>`:''})()}
     ${(()=>{const ns=ALL().flatMap(l=>{const f=(p.first||{})[l.id];return f&&f.notes?f.notes.map(n=>({l,n})):[]});return ns.length?`<h3 style="margin:4px 0 0">⭐ 五年級挑戰：我的選擇和理由（第一次）</h3><div class="rtw"><table class="rt"><thead><tr><th>站</th><th>挑戰</th><th>我的選擇</th><th>理由／結果</th><th>我自己的話</th></tr></thead><tbody>${ns.map(({l,n})=>`<tr><td>${l.guide.e} ${l.id}</td><td>${esc(n.t)}</td><td>${esc(n.c)}</td><td>${esc(n.r)}</td><td>${n.w?esc(n.w):'<span class="dim">（沒有寫）</span>'}</td></tr>`).join('')}</tbody></table></div>`:''})()}
     <p class="rnote">「第一次」是第一次走完這一站的成績，建議老師用它來評量；之後重玩只會更新「最佳星星」。第一次答對＝第一次作答就答對的題數 ／ 這一站的總分。題目每次從題庫隨機抽。「挑戰」是五年級挑戰題的得分，不算進星星，選擇和理由列在下方，建議老師搭配評分規準看。任務信是學生自己按「完成」，請搭配作品檢核。</p>
@@ -2121,7 +2122,7 @@ const d=new Date(),pad=x=>String(x).padStart(2,'0'),fn=`秘密基地成績_${d.g
     try{const url=URL.createObjectURL(new Blob([JSON.stringify(exportBackup())],{type:'application/json'})),l=document.createElement('a');l.href=url;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);V.bkMsg=`已下載「${fn}」，請存到雲端硬碟或隨身碟。`}catch(err){V.bkMsg='這個瀏覽器不能下載檔案，請改用「複製全部成績」。'}}
 function classRows(){return seatIds().map(id=>{const p=load(id);return {id,p,st:profStats(p)}})}
 function classTSV(rows){
-  const ls=ALL(),head=['座號','姓名',...ls.flatMap(l=>[`第${l.id}站第一次星星`,`第${l.id}站第一次答對`]),'第一次星星合計','挑戰得分合計','最佳星星合計','完成站數','任務信','第一次答錯的題目','挑戰題的選擇與理由','前測人格','後測人格',...PERSONA.flatMap(x=>['前測'+x.n,'後測'+x.n]),'感受辨識'];
+  const ls=ALL(),head=['座號','姓名',...ls.flatMap(l=>[`第${l.id}站第一次星星`,`第${l.id}站第一次答對`]),'第一次星星合計','挑戰得分合計','最佳星星合計','完成站數','任務信','第一次答錯的題目','挑戰題的選擇與理由','前測傾向','後測傾向',...PERSONA.flatMap(x=>['前測'+x.n,'後測'+x.n]),'感受辨識'];
   const out=[head.join('\t')];
   rows.forEach(({id,p,st})=>{const f=p.first||{};
     out.push([seatLabel(id),p.name||'',...ls.flatMap(l=>f[l.id]?[f[l.id].stars,`${f[l.id].score}/${f[l.id].max}`]:p.best[l.id]?['改版前','']:['','']),st.firstStars,ls.reduce((a,l)=>a+(f[l.id]&&f[l.id].chm?f[l.id].chs:0),0)+'/'+ls.reduce((a,l)=>a+(f[l.id]&&f[l.id].chm?f[l.id].chm:0),0),st.bestStars,st.done,st.missions,
@@ -2140,14 +2141,14 @@ function classView(){
   return `<div class="report">
     <div class="rhead"><h2>🧑‍🏫 全班成績總表（這台裝置）</h2><span class="rnote">${new Date().toLocaleString('zh-TW',{dateStyle:'medium',timeStyle:'short'})}</span></div>
     <p class="rnote">每格是學生<b>第一次</b>走完那一站的星星和答對分數。進度存在每台裝置自己的瀏覽器裡；有好幾台裝置時，用下方「備份與合併」把各台的成績檔匯入同一台，或各自複製到同一張試算表。</p>
-    <div class="rtw"><table class="rt"><thead><tr><th class="c">座號</th><th>姓名</th>${ls.map(l=>`<th class="c" title="${esc(l.short)}">${l.guide.e}${l.id}</th>`).join('')}<th class="c">第一次<br>星星</th><th class="c">最佳<br>星星</th><th class="c">任務信</th><th class="c">人格<br>前測→後測</th><th class="noprint"></th></tr></thead><tbody>${body}</tbody></table></div>
+    <div class="rtw"><table class="rt"><thead><tr><th class="c">座號</th><th>姓名</th>${ls.map(l=>`<th class="c" title="${esc(l.short)}">${l.guide.e}${l.id}</th>`).join('')}<th class="c">第一次<br>星星</th><th class="c">最佳<br>星星</th><th class="c">任務信</th><th class="c">傾向<br>前測→後測</th><th class="noprint"></th></tr></thead><tbody>${body}</tbody></table></div>
     <div class="panel noprint"><h3 style="margin:0">📤 匯出到 Excel／Google 試算表</h3><p class="rnote">按「複製」，到試算表的 A1 格貼上，每一欄會自動分開。複製失敗的話，點一下下面的框框、全選後自己複製。</p>
       <textarea id="tsvBox" class="tsv" readonly>${esc(classTSV(rows))}</textarea>
       <div class="row"><button class="btn" data-act="copy-tsv" style="--c:var(--leaf)">📋 複製全部成績</button><button class="btn ghost" data-act="print">🖨️ 列印這張總表</button><span id="copyMsg" class="rnote" role="status"></span></div></div>
     <div class="panel noprint"><h3 style="margin:0">💾 備份與合併（多台裝置）</h3><p class="rnote">成績只存在這台裝置的瀏覽器裡。電腦教室有<b>還原卡</b>、Chromebook 用<b>訪客模式</b>，或 iPad 很久沒開這個網站時，資料可能會消失。<b>建議每節下課前按一次「匯出成績檔」</b>。把各台裝置的成績檔匯入同一台，就能在這張總表看到全班（同一個座號會自動合併，重複匯入同一個檔案不會重複計算）。</p>
       <div class="row"><button class="btn" data-act="export-json" style="--c:var(--water)">💾 匯出這台的成績檔</button><button class="btn ghost" data-act="import-json">📥 匯入成績檔並合併</button><input id="importFile" type="file" accept=".json,application/json" multiple hidden><span id="bkMsg" class="rnote" role="status">${V.bkMsg||''}</span></div></div>
     <div class="panel noprint"><h3 style="margin:0">⚙️ 老師設定</h3>
-      <div class="row"><button class="btn ${D.postOpen?'':'ghost'}" data-act="post-open" ${D.postOpen?'style="--c:var(--grape)"':''}>🪞 金錢人格後測：${D.postOpen?'已開放（按一下關閉）':'未開放（按一下開放）'}</button><span class="rnote">學生走完 10 站會自動開放；學期末想讓全班一起做，就按這裡開放。</span></div>
+      <div class="row"><button class="btn ${D.postOpen?'':'ghost'}" data-act="post-open" ${D.postOpen?'style="--c:var(--grape)"':''}>🪞 用錢習慣傾向後測：${D.postOpen?'已開放（按一下關閉）':'未開放（按一下開放）'}</button><span class="rnote">學生走完 10 站會自動開放；學期末想讓全班一起做，就按這裡開放。</span></div>
       <div class="row"><button class="btn ghost" data-act="chg-pin">🔑 修改老師密碼</button><button class="link danger" data-act="wipe-all">清除這台裝置所有學生的進度</button></div></div>
     <div class="row noprint"><button class="btn ghost" data-act="portal">← 回到入口</button><button class="btn ghost" data-act="switch">登出老師模式</button></div>
   </div>`;

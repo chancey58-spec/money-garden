@@ -1,5 +1,5 @@
 /* 金錢的秘密基地・國中版：離線快取。更新遊戲時把 VERSION 改掉，舊快取會自動清除。 */
-const VERSION = 'mgjh-2026-12-06n';
+const VERSION = 'mgjh-2026-12-06o';
 const CORE = ['./', './index.html', './handbook.html', './manifest.webmanifest',
   './garden.webp', './greenhouse.webp', './harbor.webp', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
