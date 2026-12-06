@@ -76,6 +76,14 @@ footer a{color:inherit}
 .mgx-btn:hover,.mgx-btn:focus-visible{filter:brightness(1.08)} .mgx-btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .mgx-btn.mgx-sun{background:var(--sun-dk)}
 @media (prefers-color-scheme: dark){.mgx-btn{color:#0E1A10}}
+/* 0. 頂端站群列（回總站、姊妹站） */
+.mgx-topbar{background:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mgx-topbar-in{max-width:980px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.mgx-topbar a{font-size:.9rem;font-weight:700;text-decoration:none;color:var(--leaf-dk);background:var(--leaf-soft);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.mgx-topbar a:hover,.mgx-topbar a:focus-visible{filter:brightness(.96)}
+.mgx-topbar a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-color-scheme: dark){.mgx-topbar{background:rgba(12,24,54,.6);border-bottom-color:rgba(255,255,255,.08)}}
+@media (max-width:560px){.mgx-topbar-in{justify-content:center;padding:8px 12px}.mgx-topbar a{font-size:.84rem;padding:4px 10px}}
 /* 1. 姊妹站 */
 .mgx-sister{background:linear-gradient(135deg,var(--leaf-soft),var(--mgx-beige));border-color:var(--mgx-beige-line);display:flex;gap:18px;align-items:flex-start}
 .mgx-sister-ico{font-size:2.6rem;line-height:1;flex:none}
@@ -117,15 +125,20 @@ footer a{color:inherit}
 .mgx-table td.mgx-nw{white-space:nowrap}
 </style>
 <style id="mgg-style">
-/* 智慧分區防複製：一般區塊不能選取；.allow-copy 區塊、輸入框、文字框照常可選取與複製 */
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.allow-copy,.allow-copy *,input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* 文字可以自由選取與複製（複製時自動附出處，見 cpa-script）；只有按鈕不讓選取，避免連點時反白 */
+button{-webkit-user-select:none;user-select:none}
 .mgg-toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;max-width:min(430px,calc(100vw - 32px));background:rgba(30,52,34,.94);color:#fff;font:600 14px/1.55 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;padding:10px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:opacity .5s;pointer-events:none}
 .mgg-toast.mgg-out{opacity:0}
 @media print{.mgg-toast{display:none!important}}
 </style>
 </head>
 <body>
+<nav class="mgx-topbar" aria-label="站群切換">
+  <div class="mgx-topbar-in">
+    <a href="https://chancey58-spec.github.io/">🏠 陳靜姿校長個人研究總站</a>
+    <a href="https://chancey58-spec.github.io/training/guide.html">🧭 姊妹站：校訂課程評鑑實戰網</a>
+  </div>
+</nav>
 <main>
   <header>
     <h1>金錢的秘密基地</h1>
@@ -197,32 +210,15 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
       </div>
     </section>
 
-    <!-- ② 全國教室實踐足跡與課堂採用回報 -->
+    <!-- ② 邀請分享實踐足跡（收到真實回饋並取得同意後，可在此加入回饋卡片；.mgx-quotes / .mgx-quote 樣式仍保留可用） -->
     <section class="mgx-box" aria-labelledby="mgx-foot-h">
-      <h2 id="mgx-foot-h">🗺️ 全國教室實踐足跡與課堂採用回報</h2>
+      <h2 id="mgx-foot-h">🌱 邀請您成為第一所分享的學校</h2>
+      <p class="mgx-muted" style="margin:0 0 10px">在班上、課發會或家裡用過《金錢的秘密基地》嗎？歡迎告訴我們您怎麼用、孩子有什麼反應，或分享您改作的教案。取得您的同意後，會標註學校或分享者，收錄成實踐足跡，成為其他老師與家長的起點。</p>
       <ul class="mgx-stats">
-        <li>🏫 跨縣市國中小彈性學習課程皆可採用</li>
+        <li>🏫 國中小彈性學習課程皆可採用</li>
         <li>📜 親師共學・家庭零用錢約定可列印下載</li>
         <li>🆓 CC BY-NC-SA 4.0 免費公益開放</li>
       </ul>
-      <div class="mgx-quotes">
-        <figure class="mgx-quote">
-          <span class="mgx-demo">示範回饋</span>
-          <blockquote>「第 5 站防詐騙關卡一開，全班搶著找假訊息的破綻。『拒絕、離開、告訴大人』三句話，孩子下課還在互考。」</blockquote>
-          <figcaption>— 國小高年級導師・帶班闖防詐騙關卡</figcaption>
-        </figure>
-        <figure class="mgx-quote">
-          <span class="mgx-demo">示範回饋</span>
-          <blockquote>「把打工權益和複利試算放在同一個月上，學生第一次發現時薪、工時和存錢速度原來連在一起。」</blockquote>
-          <figcaption>— 國中公民老師・結合打工權益與複利計算</figcaption>
-        </figure>
-        <figure class="mgx-quote">
-          <span class="mgx-demo">示範回饋</span>
-          <blockquote>「用家長版陪孩子分四個水桶，他自己決定分享桶要幫流浪動物。這是我們家第一次好好坐下來聊錢。」</blockquote>
-          <figcaption>— 家長・和孩子討論四個水桶</figcaption>
-        </figure>
-      </div>
-      <p class="mgx-muted mgx-small" style="margin:0 0 14px">以上為示範回饋，取得老師與家長同意後，會換成各縣市教室的真實實踐足跡。</p>
       <!-- 回報按鈕：日後若改用 Google 表單，把下面 href 換成表單網址即可（例如 https://forms.gle/xxxx），並保留 target="_blank" rel="noopener" -->
       <a class="mgx-btn mgx-sun" href="mailto:chancey5818@gmail.com?subject=%E3%80%90%E9%87%91%E9%8C%A2%E7%9A%84%E7%A7%98%E5%AF%86%E5%9F%BA%E5%9C%B0%E3%80%91%E8%AA%B2%E5%A0%82%E6%8E%A1%E7%94%A8%E5%9B%9E%E5%A0%B1%E8%88%87%E5%BF%83%E5%BE%97%E5%88%86%E4%BA%AB">✍️ 30 秒回報您的班級／家庭實踐足跡（或分享改作教案）</a>
     </section>
@@ -379,37 +375,6 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 <script>
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script>
-<script>
-/* 智慧分區防複製（© 陳靜姿校長原創，CC BY-NC-SA 4.0）
-   一般區塊攔截右鍵、整頁全選（Ctrl+A）、複製（Ctrl+C）與檢視原始碼（Ctrl+U），並在右下角顯示提示。
-   例外：.allow-copy 區塊（課綱對照表、家庭理財約定）與所有輸入框、文字框，照常可以選取、複製、貼上。 */
-(function(){
-  var MSG='© 陳靜姿校長原創理財教育資源（CC BY-NC-SA 4.0）｜歡迎免費公益教學使用，禁止商業轉載與去名抄襲';
-  var last=0;
-  function tip(){
-    var now=Date.now();if(now-last<1500)return;last=now;
-    var d=document.createElement('div');d.className='mgg-toast';d.setAttribute('role','status');d.textContent=MSG;
-    document.body.appendChild(d);
-    setTimeout(function(){d.classList.add('mgg-out')},2800);setTimeout(function(){d.remove()},3400);
-  }
-  function free(n){
-    if(n&&n.nodeType!==1)n=n.parentElement;
-    return !!(n&&n.closest&&n.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),.allow-copy'));
-  }
-  function selFree(){
-    var s=window.getSelection&&window.getSelection();
-    return !!(s&&!s.isCollapsed&&free(s.anchorNode)&&free(s.focusNode));
-  }
-  document.addEventListener('contextmenu',function(e){if(free(e.target))return;e.preventDefault();tip()});
-  document.addEventListener('keydown',function(e){
-    if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
-    var k=(e.key||'').toLowerCase();
-    if(k==='u'){e.preventDefault();tip();return}
-    if(k==='a'){if(free(e.target))return;e.preventDefault();tip();return}
-    if(k==='c'||k==='x'){if(free(e.target)||selFree())return;e.preventDefault();tip()}
-  });
-})();
-</script>
 <!-- 原始碼數位指紋（結尾）｜CHANCEY-MONEY-GARDEN-2026-ORIGINAL｜原創設計者：陳靜姿校長｜官方源頭：https://chancey58-spec.github.io/money-garden/｜CC BY-NC-SA 4.0：歡迎非商業改作，請保留原作者署名與本段註解 -->
 <!-- 複製信箱按鈕：點了寄信卻打開沒登入的 Outlook 時，可改用複製信箱貼到 Gmail -->
 <style id="cpm-style">
@@ -453,6 +418,36 @@ try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window
     b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy()});
     a.insertAdjacentElement('afterend',b);
   }
+})();
+</script>
+<script id="cpa-script">
+/* 複製自動附出處（© 陳靜姿校長原創，CC BY-NC-SA 4.0）
+   本頁文字可以自由選取與複製；一次複製超過 20 個字時，貼上的內容最後會自動附上出處與網址。
+   輸入框、文字框，以及「一鍵複製」「複製信箱」「複製全部成績」等按鈕複製的內容都不受影響。 */
+(function(){
+  var PAGE='金錢的秘密基地｜選擇年段', MIN=20;
+  function inField(n){
+    if(n&&n.nodeType!==1)n=n.parentElement;
+    return !!(n&&n.closest&&n.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'));
+  }
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  document.addEventListener('copy',function(e){
+    try{
+      var a=document.activeElement;
+      if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+      var s=window.getSelection&&window.getSelection();
+      if(!s||s.isCollapsed||!s.rangeCount||inField(s.anchorNode)||inField(s.focusNode))return;
+      var text=s.toString();
+      if(text.replace(/\s/g,'').length<MIN||!e.clipboardData)return;
+      var url=location.href.split('#')[0];
+      var src='— 出處：陳靜姿校長《'+PAGE+'》'+url+'（CC BY-NC-SA 4.0）';
+      var box=document.createElement('div');
+      for(var i=0;i<s.rangeCount;i++)box.appendChild(s.getRangeAt(i).cloneContents());
+      e.clipboardData.setData('text/plain',text+'\n\n'+src);
+      e.clipboardData.setData('text/html',box.innerHTML+'<p>'+esc(src)+'</p>');
+      e.preventDefault();
+    }catch(err){}
+  });
 })();
 </script>
 <!-- 列印頁尾版權署名（螢幕不顯示，只在列印時出現於頁面最底部） -->

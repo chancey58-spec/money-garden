@@ -166,9 +166,8 @@ details.steps summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 }
 </style>
 <style id="mgg-style">
-/* 智慧分區防複製：一般區塊不能選取；.allow-copy 區塊、輸入框、文字框照常可選取與複製 */
-body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.allow-copy,.allow-copy *,input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* 文字可以自由選取與複製（複製時自動附出處，見 cpa-script）；只有按鈕不讓選取，避免連點時反白 */
+button{-webkit-user-select:none;user-select:none}
 .mgg-toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;max-width:min(430px,calc(100vw - 32px));background:rgba(30,52,34,.94);color:#fff;font:600 14px/1.55 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;padding:10px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:opacity .5s;pointer-events:none}
 .mgg-toast.mgg-out{opacity:0}
 @media print{.mgg-toast{display:none!important}}
@@ -668,38 +667,37 @@ document.getElementById('credit').innerHTML=`<span>🌱 ${SIGN}</span><span>📜
 (function(){const id=ssGet(SKEY);const k=id&&kidById(id);if(k){K=k;V={name:'home'}}render()})();
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script>
-<script>
-/* 智慧分區防複製（© 陳靜姿校長原創，CC BY-NC-SA 4.0）
-   一般區塊攔截右鍵、整頁全選（Ctrl+A）、複製（Ctrl+C）與檢視原始碼（Ctrl+U），並在右下角顯示提示。
-   例外：.allow-copy 區塊（課綱對照表、家庭理財約定）與所有輸入框、文字框，照常可以選取、複製、貼上。 */
+<!-- 原始碼數位指紋（結尾）｜CHANCEY-MONEY-GARDEN-2026-ORIGINAL｜原創設計者：陳靜姿校長｜官方源頭：https://chancey58-spec.github.io/money-garden/｜CC BY-NC-SA 4.0：歡迎非商業改作，請保留原作者署名與本段註解 -->
+<script id="cpa-script">
+/* 複製自動附出處（© 陳靜姿校長原創，CC BY-NC-SA 4.0）
+   本頁文字可以自由選取與複製；一次複製超過 20 個字時，貼上的內容最後會自動附上出處與網址。
+   輸入框、文字框，以及「一鍵複製」「複製信箱」「複製全部成績」等按鈕複製的內容都不受影響。 */
 (function(){
-  var MSG='© 陳靜姿校長原創理財教育資源（CC BY-NC-SA 4.0）｜歡迎免費公益教學使用，禁止商業轉載與去名抄襲';
-  var last=0;
-  function tip(){
-    var now=Date.now();if(now-last<1500)return;last=now;
-    var d=document.createElement('div');d.className='mgg-toast';d.setAttribute('role','status');d.textContent=MSG;
-    document.body.appendChild(d);
-    setTimeout(function(){d.classList.add('mgg-out')},2800);setTimeout(function(){d.remove()},3400);
-  }
-  function free(n){
+  var PAGE='金錢的秘密基地・家長版', MIN=20;
+  function inField(n){
     if(n&&n.nodeType!==1)n=n.parentElement;
-    return !!(n&&n.closest&&n.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),.allow-copy'));
+    return !!(n&&n.closest&&n.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'));
   }
-  function selFree(){
-    var s=window.getSelection&&window.getSelection();
-    return !!(s&&!s.isCollapsed&&free(s.anchorNode)&&free(s.focusNode));
-  }
-  document.addEventListener('contextmenu',function(e){if(free(e.target))return;e.preventDefault();tip()});
-  document.addEventListener('keydown',function(e){
-    if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
-    var k=(e.key||'').toLowerCase();
-    if(k==='u'){e.preventDefault();tip();return}
-    if(k==='a'){if(free(e.target))return;e.preventDefault();tip();return}
-    if(k==='c'||k==='x'){if(free(e.target)||selFree())return;e.preventDefault();tip()}
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  document.addEventListener('copy',function(e){
+    try{
+      var a=document.activeElement;
+      if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+      var s=window.getSelection&&window.getSelection();
+      if(!s||s.isCollapsed||!s.rangeCount||inField(s.anchorNode)||inField(s.focusNode))return;
+      var text=s.toString();
+      if(text.replace(/\s/g,'').length<MIN||!e.clipboardData)return;
+      var url=location.href.split('#')[0];
+      var src='— 出處：陳靜姿校長《'+PAGE+'》'+url+'（CC BY-NC-SA 4.0）';
+      var box=document.createElement('div');
+      for(var i=0;i<s.rangeCount;i++)box.appendChild(s.getRangeAt(i).cloneContents());
+      e.clipboardData.setData('text/plain',text+'\n\n'+src);
+      e.clipboardData.setData('text/html',box.innerHTML+'<p>'+esc(src)+'</p>');
+      e.preventDefault();
+    }catch(err){}
   });
 })();
 </script>
-<!-- 原始碼數位指紋（結尾）｜CHANCEY-MONEY-GARDEN-2026-ORIGINAL｜原創設計者：陳靜姿校長｜官方源頭：https://chancey58-spec.github.io/money-garden/｜CC BY-NC-SA 4.0：歡迎非商業改作，請保留原作者署名與本段註解 -->
 <!-- 列印頁尾版權署名（螢幕不顯示，只在列印時出現於頁面最底部） -->
 <style id="chancey-print-sig-style">#chanceyPrintSig{display:none}@media print{html body div#chanceyPrintSig.chancey-print-sig{display:block!important;clear:both;margin:6pt 0 0;padding:3pt 0 0;border-top:.5pt solid #ddd;color:#999!important;background:none!important;font:8pt/1.5 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif;text-align:center;break-inside:avoid;page-break-inside:avoid;position:static;opacity:1;transform:none;visibility:visible}}</style>
 <div id="chanceyPrintSig" class="chancey-print-sig" aria-hidden="true">原創設計：陳靜姿校長（https://chancey58-spec.github.io/）｜免費教育公益資源（CC BY-NC-SA 4.0 授權，歡迎教育公益使用，禁止商業販售與去名轉載）｜聯絡交流：chancey5818@gmail.com</div>
