@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<!-- 原始碼數位指紋｜原創設計者：陳靜姿校長｜官方源頭網址：https://chancey58-spec.github.io/money-garden/｜授權條款：CC BY-NC-SA 4.0｜唯一數位指紋代碼：CHANCEY-MONEY-GARDEN-2026-ORIGINAL -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>金錢的秘密基地・家長版</title>
@@ -163,6 +164,14 @@ details.steps summary{cursor:pointer;font-weight:700;font-size:1.05rem}
   #printArea .foot{margin-top:18pt;font-size:9pt;color:#555;text-align:center}
 }
 </style>
+<style id="mgg-style">
+/* 智慧分區防複製：一般區塊不能選取；.allow-copy 區塊、輸入框、文字框照常可選取與複製 */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.allow-copy,.allow-copy *,input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.mgg-toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;max-width:min(430px,calc(100vw - 32px));background:rgba(30,52,34,.94);color:#fff;font:600 14px/1.55 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;padding:10px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:opacity .5s;pointer-events:none}
+.mgg-toast.mgg-out{opacity:0}
+@media print{.mgg-toast{display:none!important}}
+</style>
 </head>
 <body>
 <div id="storeWarn">⚠️ 這個瀏覽器無法儲存紀錄（可能是無痕模式），關掉頁面後紀錄會消失。</div>
@@ -173,7 +182,7 @@ details.steps summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 </header>
 <main id="app" aria-live="polite"></main>
 <footer class="credit" id="credit"></footer>
-<div id="printArea"></div>
+<div id="printArea" class="allow-copy"></div>
 <script>
 /* ===== 內容資料：每站分國小（es）與國中（jh）情境 ===== */
 const REGIONS=[
@@ -567,7 +576,7 @@ function pactView(){
     return `<label class="field" style="grid-column:1/-1">${lab}<textarea data-pf="${f.k}" maxlength="300">${esc(v)}</textarea></label>`};
   const F=k=>fld(PACTF.find(f=>f.k===k));
   return `<div class="row" style="margin:0 0 8px"><button class="link" data-act="home">← 回到地圖</button></div>
-  <div class="card"><h1 style="margin-top:0">📜 ${esc(K.nick)} 家的理財約定</h1><p class="lead">和孩子坐下來一起填。下面已經放好${STAGE[K.stage]}情境的建議文字，照你們家的情況改。填好按「儲存」，再列印出來簽名，貼在冰箱上。</p>
+  <div class="card allow-copy"><h1 style="margin-top:0">📜 ${esc(K.nick)} 家的理財約定</h1><p class="lead">和孩子坐下來一起填。下面已經放好${STAGE[K.stage]}情境的建議文字，照你們家的情況改。填好按「儲存」，再列印出來簽名，貼在冰箱上。</p>
   <h3>💰 零用錢</h3><div class="pgrid">${F('freq')}${F('amt')}${F('day')}</div><div class="pgrid">${F('pay')}</div>
   <h3>🪣 拿到零用錢先分配（%）</h3><div class="pct">${[['sp','🛍️ 花錢'],['sv','🐷 儲蓄'],['em','🚑 緊急預備金'],['gv','💝 分享']].map(([k,l])=>`<label class="field"><span class="small"><b>${l}</b></span><input class="inp" type="number" inputmode="numeric" min="0" max="100" data-pf="${k}" value="${esc(p[k])}"></label>`).join('')}</div>
   <p class="small ${sum===100?'muted':''}" id="pctSum" style="margin:0;${sum===100?'':'color:var(--berry);font-weight:700'}">合計 ${sum}%${sum===100?' ✓':'，要剛好 100%'}</p>
@@ -658,5 +667,37 @@ document.getElementById('credit').innerHTML=`<span>🌱 ${SIGN}</span><span>📜
 (function(){const id=ssGet(SKEY);const k=id&&kidById(id);if(k){K=k;V={name:'home'}}render()})();
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script>
+<script>
+/* 智慧分區防複製（© 陳靜姿校長原創，CC BY-NC-SA 4.0）
+   一般區塊攔截右鍵、整頁全選（Ctrl+A）、複製（Ctrl+C）與檢視原始碼（Ctrl+U），並在右下角顯示提示。
+   例外：.allow-copy 區塊（課綱對照表、家庭理財約定）與所有輸入框、文字框，照常可以選取、複製、貼上。 */
+(function(){
+  var MSG='© 陳靜姿校長原創理財教育資源（CC BY-NC-SA 4.0）｜歡迎免費公益教學使用，禁止商業轉載與去名抄襲';
+  var last=0;
+  function tip(){
+    var now=Date.now();if(now-last<1500)return;last=now;
+    var d=document.createElement('div');d.className='mgg-toast';d.setAttribute('role','status');d.textContent=MSG;
+    document.body.appendChild(d);
+    setTimeout(function(){d.classList.add('mgg-out')},2800);setTimeout(function(){d.remove()},3400);
+  }
+  function free(n){
+    if(n&&n.nodeType!==1)n=n.parentElement;
+    return !!(n&&n.closest&&n.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),.allow-copy'));
+  }
+  function selFree(){
+    var s=window.getSelection&&window.getSelection();
+    return !!(s&&!s.isCollapsed&&free(s.anchorNode)&&free(s.focusNode));
+  }
+  document.addEventListener('contextmenu',function(e){if(free(e.target))return;e.preventDefault();tip()});
+  document.addEventListener('keydown',function(e){
+    if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+    var k=(e.key||'').toLowerCase();
+    if(k==='u'){e.preventDefault();tip();return}
+    if(k==='a'){if(free(e.target))return;e.preventDefault();tip();return}
+    if(k==='c'||k==='x'){if(free(e.target)||selFree())return;e.preventDefault();tip()}
+  });
+})();
+</script>
+<!-- 原始碼數位指紋（結尾）｜CHANCEY-MONEY-GARDEN-2026-ORIGINAL｜原創設計者：陳靜姿校長｜官方源頭：https://chancey58-spec.github.io/money-garden/｜CC BY-NC-SA 4.0：歡迎非商業改作，請保留原作者署名與本段註解 -->
 </body>
 </html>

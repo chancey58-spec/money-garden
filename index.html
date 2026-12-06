@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<!-- 原始碼數位指紋｜原創設計者：陳靜姿校長｜官方源頭網址：https://chancey58-spec.github.io/money-garden/｜授權條款：CC BY-NC-SA 4.0｜唯一數位指紋代碼：CHANCEY-MONEY-GARDEN-2026-ORIGINAL -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>金錢的秘密基地｜選擇年段</title>
@@ -61,6 +62,66 @@ h2{font-family:var(--display);font-size:1.6rem;margin:0;line-height:1.35}
 .note{margin:26px 0 0;background:var(--surface);border:2px dashed var(--line);border-radius:18px;padding:14px 18px;font-size:.95rem;color:var(--muted)}
 footer{max-width:980px;margin:0 auto;padding:8px 20px 32px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.88rem;color:var(--muted)}
 footer a{color:inherit}
+/* ===== 首頁延伸區塊（姊妹站、實踐足跡、學習地圖、課綱對照）：一律用 mgx- 開頭，不影響上面的版面 ===== */
+:root{--mgx-beige:#FFF7E8;--mgx-beige-line:#F1DFC0}
+@media (prefers-color-scheme: dark){:root{--mgx-beige:#2A2418;--mgx-beige-line:#4A3D26}}
+.mgx-wrap{margin:30px 0 0;display:flex;flex-direction:column;gap:20px}
+.mgx-box{background:var(--surface);border:2px solid var(--line);border-radius:26px;padding:20px 22px;box-shadow:0 8px 24px rgba(30,60,30,.10)}
+.mgx-box h2{font-size:1.45rem;margin:0 0 8px}
+.mgx-kicker{display:inline-block;font-weight:700;font-size:.88rem;padding:2px 12px;border-radius:999px;background:var(--leaf-soft);color:var(--leaf-dk);margin-bottom:8px}
+.mgx-muted{color:var(--muted)}
+.mgx-small{font-size:.9rem}
+.mgx-btn{display:inline-block;text-decoration:none;color:#fff;background:var(--leaf);font-weight:700;font-size:1.05rem;padding:12px 20px;border-radius:16px;min-height:48px;border:0;cursor:pointer;font-family:inherit;line-height:1.4}
+.mgx-btn:hover,.mgx-btn:focus-visible{filter:brightness(1.08)} .mgx-btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.mgx-btn.mgx-sun{background:var(--sun-dk)}
+@media (prefers-color-scheme: dark){.mgx-btn{color:#0E1A10}}
+/* 1. 姊妹站 */
+.mgx-sister{background:linear-gradient(135deg,var(--leaf-soft),var(--mgx-beige));border-color:var(--mgx-beige-line);display:flex;gap:18px;align-items:flex-start}
+.mgx-sister-ico{font-size:2.6rem;line-height:1;flex:none}
+.mgx-sister ul{margin:6px 0 14px;padding-left:1.2em;color:var(--ink)}
+@media (max-width:560px){.mgx-sister{flex-direction:column;gap:6px}}
+/* 2. 實踐足跡 */
+.mgx-stats{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 16px;padding:0;list-style:none}
+.mgx-stats li{background:var(--mgx-beige);border:1.5px solid var(--mgx-beige-line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem}
+.mgx-quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 12px}
+.mgx-quote{margin:0;background:var(--mgx-beige);border:1.5px solid var(--mgx-beige-line);border-radius:20px;padding:14px 16px 12px;position:relative;display:flex;flex-direction:column;gap:8px}
+.mgx-quote blockquote{margin:0;font-size:.98rem}
+.mgx-quote figcaption{font-size:.88rem;color:var(--muted);margin-top:auto}
+.mgx-demo{align-self:flex-start;font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--sun-soft);color:var(--sun-dk)}
+/* 3、4. 折疊區 */
+.mgx-fold{padding:0;overflow:hidden}
+.mgx-fold>summary{cursor:pointer;list-style:none;padding:18px 22px;font-family:var(--display);font-size:1.25rem;line-height:1.45;display:flex;gap:10px;align-items:flex-start}
+.mgx-fold>summary::-webkit-details-marker{display:none}
+.mgx-fold>summary::after{content:"＋ 展開";margin-left:auto;flex:none;font-family:var(--body);font-size:.85rem;font-weight:700;color:var(--leaf-dk);background:var(--leaf-soft);border-radius:999px;padding:3px 12px;margin-top:3px}
+.mgx-fold[open]>summary::after{content:"－ 收合"}
+.mgx-fold>summary:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;border-radius:26px}
+.mgx-fold-body{padding:0 22px 22px;border-top:2px dashed var(--line)}
+.mgx-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
+.mgx-col{border-radius:20px;padding:14px 16px;border:1.5px solid var(--line)}
+.mgx-col h3{font-family:var(--display);font-size:1.2rem;margin:0 0 6px}
+.mgx-col h4{margin:10px 0 2px;font-size:.95rem}
+.mgx-col ol,.mgx-col ul{margin:0;padding-left:1.5em;font-size:.95rem}
+.mgx-col li{margin:2px 0}
+.mgx-col a{color:inherit;font-weight:700}
+.mgx-es{background:var(--leaf-soft)} .mgx-jh{background:var(--water-soft)} .mgx-pa{background:var(--sun-soft)}
+.mgx-summary{background:var(--mgx-beige);border:1.5px solid var(--mgx-beige-line);border-radius:18px;padding:14px 16px;margin:16px 0 10px}
+.mgx-summary p{margin:0 0 10px}
+.mgx-copyok{display:inline-block;margin-left:10px;font-weight:700;color:var(--leaf-dk);font-size:.95rem}
+.mgx-fold h3.mgx-h{font-family:var(--display);font-size:1.15rem;margin:18px 0 6px}
+.mgx-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mgx-table{border-collapse:collapse;width:100%;min-width:560px;font-size:.93rem;background:var(--surface)}
+.mgx-table th,.mgx-table td{border:1px solid var(--line);padding:7px 10px;vertical-align:top;text-align:left}
+.mgx-table thead th{background:var(--leaf-soft);color:var(--ink)}
+.mgx-table code{font-family:inherit;font-weight:700;white-space:nowrap;color:var(--leaf-dk)}
+.mgx-table td.mgx-nw{white-space:nowrap}
+</style>
+<style id="mgg-style">
+/* 智慧分區防複製：一般區塊不能選取；.allow-copy 區塊、輸入框、文字框照常可選取與複製 */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.allow-copy,.allow-copy *,input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.mgg-toast{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;max-width:min(430px,calc(100vw - 32px));background:rgba(30,52,34,.94);color:#fff;font:600 14px/1.55 "PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;padding:10px 14px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:opacity .5s;pointer-events:none}
+.mgg-toast.mgg-out{opacity:0}
+@media print{.mgg-toast{display:none!important}}
 </style>
 </head>
 <body>
@@ -117,15 +178,237 @@ footer a{color:inherit}
     </section>
   </div>
   <p class="note">🔒 三個版本的紀錄分開存放，切換不會互相覆蓋。進入後可用 Safari「分享 → 加入主畫面」或 Chrome「安裝」，國小版、國中版、家長版會各有一個圖示，沒有網路也能用。</p>
+
+  <div class="mgx-wrap">
+    <!-- ① 姊妹站《課程評鑑》推薦卡片 -->
+    <section class="mgx-box mgx-sister" aria-labelledby="mgx-sister-h">
+      <div class="mgx-sister-ico" aria-hidden="true">🧭</div>
+      <div>
+        <span class="mgx-kicker">姊妹站推薦・給老師與課發會</span>
+        <h2 id="mgx-sister-h">把「金錢的秘密基地」納入校訂課程後，如何輕鬆完成課程評鑑？</h2>
+        <p class="mgx-muted" style="margin:0">到姊妹站《校訂課程評鑑實戰網》，照著三套工具一步步做：</p>
+        <ul>
+          <li>📝《課程評鑑五步走學習單》：從對準目標到回饋修正，五個步驟各有學習單</li>
+          <li>📏《用尺改課程行動卡》：把評分規準校準成全校共同的語言</li>
+          <li>💞《SEL 融入成效卡》：課程成效不只看知識技能，也看見孩子的成長</li>
+        </ul>
+        <a class="mgx-btn" href="https://chancey58-spec.github.io/training/guide.html" target="_blank" rel="noopener">前往課程評鑑姊妹站 ↗</a>
+      </div>
+    </section>
+
+    <!-- ② 全國教室實踐足跡與課堂採用回報 -->
+    <section class="mgx-box" aria-labelledby="mgx-foot-h">
+      <h2 id="mgx-foot-h">🗺️ 全國教室實踐足跡與課堂採用回報</h2>
+      <ul class="mgx-stats">
+        <li>🏫 跨縣市國中小彈性學習課程皆可採用</li>
+        <li>📜 親師共學・家庭零用錢約定可列印下載</li>
+        <li>🆓 CC BY-NC-SA 4.0 免費公益開放</li>
+      </ul>
+      <div class="mgx-quotes">
+        <figure class="mgx-quote">
+          <span class="mgx-demo">示範回饋</span>
+          <blockquote>「第 5 站防詐騙關卡一開，全班搶著找假訊息的破綻。『拒絕、離開、告訴大人』三句話，孩子下課還在互考。」</blockquote>
+          <figcaption>— 國小高年級導師・帶班闖防詐騙關卡</figcaption>
+        </figure>
+        <figure class="mgx-quote">
+          <span class="mgx-demo">示範回饋</span>
+          <blockquote>「把打工權益和複利試算放在同一個月上，學生第一次發現時薪、工時和存錢速度原來連在一起。」</blockquote>
+          <figcaption>— 國中公民老師・結合打工權益與複利計算</figcaption>
+        </figure>
+        <figure class="mgx-quote">
+          <span class="mgx-demo">示範回饋</span>
+          <blockquote>「用家長版陪孩子分四個水桶，他自己決定分享桶要幫流浪動物。這是我們家第一次好好坐下來聊錢。」</blockquote>
+          <figcaption>— 家長・和孩子討論四個水桶</figcaption>
+        </figure>
+      </div>
+      <p class="mgx-muted mgx-small" style="margin:0 0 14px">以上為示範回饋，取得老師與家長同意後，會換成各縣市教室的真實實踐足跡。</p>
+      <!-- 回報按鈕：日後若改用 Google 表單，把下面 href 換成表單網址即可（例如 https://forms.gle/xxxx），並保留 target="_blank" rel="noopener" -->
+      <a class="mgx-btn mgx-sun" href="mailto:chancey5818@gmail.com?subject=%E3%80%90%E9%87%91%E9%8C%A2%E7%9A%84%E7%A7%98%E5%AF%86%E5%9F%BA%E5%9C%B0%E3%80%91%E8%AA%B2%E5%A0%82%E6%8E%A1%E7%94%A8%E5%9B%9E%E5%A0%B1%E8%88%87%E5%BF%83%E5%BE%97%E5%88%86%E4%BA%AB">✍️ 30 秒回報您的班級／家庭實踐足跡（或分享改作教案）</a>
+    </section>
+
+    <!-- ③ 10 站學習地圖總覽（預設收合） -->
+    <details class="mgx-box mgx-fold" id="map">
+      <summary><span>🗺️ 《金錢的秘密基地》國小・國中・家長版 10 站理財素養學習地圖總覽</span></summary>
+      <div class="mgx-fold-body">
+        <div class="mgx-cols">
+          <section class="mgx-col mgx-es">
+            <h3>🌱 國小版（五年級）</h3>
+            <h4>秘密花園</h4>
+            <ol>
+              <li>需要與想要（錢從哪裡來、電子支付）</li>
+              <li>四個水桶與 5:3:2 三格儲蓄罐</li>
+              <li>資產負債與複利魔法（滾雪球）</li>
+              <li>借 10 還 11：利息與信用</li>
+            </ol>
+            <h4>魔法溫室</h4>
+            <ol start="5">
+              <li>防詐騙小尖兵（假訊息、密碼）</li>
+              <li>小小創業家（解決問題換收入）</li>
+              <li>3 天魔法冷靜期（直播搶購、比較心）</li>
+            </ol>
+            <h4>世界花市港口</h4>
+            <ol start="8">
+              <li>通膨與匯率</li>
+              <li>定期定額小樹苗（分批買、跌價不慌）</li>
+              <li>分享水桶、稅收與契約</li>
+            </ol>
+            <p class="mgx-small" style="margin:8px 0 0">每站都有家庭理財任務（回家任務）。<a href="elementary/index.html">進入國小版</a>・<a href="elementary/handbook.html">教師手冊</a></p>
+          </section>
+          <section class="mgx-col mgx-jh">
+            <h3>🚀 國中版（七到九年級）</h3>
+            <h4>七年級・秘密花園</h4>
+            <ol>
+              <li>需要與想要、機會成本</li>
+              <li>個人預算（比例預算、先存後花）</li>
+              <li>單利與複利（72 法則）</li>
+              <li>信用卡循環利息與先買後付</li>
+            </ol>
+            <h4>八年級・數位溫室</h4>
+            <ol start="5">
+              <li>新型態網路防詐與人頭帳戶</li>
+              <li>青少年打工勞動權益與損益兩平</li>
+              <li>網購猶豫期法規、冷靜期與轉蛋機率</li>
+            </ol>
+            <h4>九年級・世界花市港口</h4>
+            <ol start="8">
+              <li>通膨與實質利率、匯率</li>
+              <li>ETF 指數型基金基礎與定期定額</li>
+              <li>契約、稅制與勞健保社會安全網</li>
+            </ol>
+            <p class="mgx-small" style="margin:8px 0 0"><a href="jh/index.html">進入國中版</a>・<a href="jh/handbook.html">教師手冊</a></p>
+          </section>
+          <section class="mgx-col mgx-pa">
+            <h3>🏡 家長版（國小與國中情境）</h3>
+            <ul>
+              <li>十站親子共學任務：每站「在家可以這樣做」與親子聊天題</li>
+              <li>非暴力消費溝通句型：「孩子想要、你說不」感受回應練習</li>
+              <li>可列印家庭零用錢約定書（家庭理財約定，親子一起簽名）</li>
+              <li>家長金錢人格自評</li>
+            </ul>
+            <p class="mgx-small" style="margin:8px 0 0"><a href="parent/index.html">進入家長版</a>・<a href="parent/handbook.html">家長指南</a></p>
+          </section>
+        </div>
+      </div>
+    </details>
+
+    <!-- ④ 教師專區：十二年國教新課綱核心素養對照表（預設收合，允許選取與複製） -->
+    <details class="mgx-box mgx-fold allow-copy" id="curriculum">
+      <summary><span>📋 教師專區：十二年國教新課綱核心素養對照表（可直接複製貼入校訂課程計畫書）</span></summary>
+      <div class="mgx-fold-body">
+        <div class="mgx-summary">
+          <p><b>課程總目標（一句話亮點摘要）</b></p>
+          <p id="mgx-goal">本課程結合生活情境任務與數位互動闖關，引導學生從「辨識需要與想要」出發，進階掌握「預算分配、風險防詐、勞動權益與穩健理財」知能，並融入 SEL 社會情緒學習與親子對話練習，培養具備自主行動、理性思辨與公民責任的現代素養公民。</p>
+          <button type="button" class="mgx-btn" id="mgx-copy-goal">📋 一鍵複製課程總目標摘要</button><span class="mgx-copyok" id="mgx-copy-msg" role="status" aria-live="polite"></span>
+        </div>
+
+        <h3 class="mgx-h">一、總綱核心素養（三面九項）對應</h3>
+        <div class="mgx-table-wrap"><table class="mgx-table">
+          <thead><tr><th>面向</th><th>核心素養項目</th><th>本課程的對應</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="2" class="mgx-nw">A 自主行動</td><td><code>A1</code> 身心素質與自我精進</td><td>冷靜期與延遲享樂、SEL 自我管理</td></tr>
+            <tr><td><code>A2</code> 系統思考與解決問題</td><td>需要與想要、四個水桶、防詐、複利與通膨</td></tr>
+            <tr><td rowspan="2" class="mgx-nw">B 溝通互動</td><td><code>B1</code> 符號運用與溝通表達</td><td>讀懂標價與契約、親子非暴力溝通</td></tr>
+            <tr><td><code>B2</code> 科技資訊與媒體素養</td><td>辨識網購誘導與一頁式詐騙</td></tr>
+            <tr><td class="mgx-nw">C 社會參與</td><td><code>C1</code> 道德實踐與公民意識</td><td>勞動權益、稅制與勞健保、分享水桶</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 class="mgx-h">二、國小版領域核心素養代碼對照</h3>
+        <div class="mgx-table-wrap"><table class="mgx-table">
+          <thead><tr><th>站別與主題</th><th>代碼</th><th>具體內涵（課綱原文）</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="2">第 1–2 站<br>需要與想要、四個水桶</td><td><code>綜-E-A2</code></td><td>探索學習方法，培養思考能力與自律負責的態度，並透過體驗與實踐解決日常生活問題。</td></tr>
+            <tr><td><code>數-E-A2</code></td><td>具備基本的算術操作能力、並能指認基本的形體與相對關係，在日常生活情境中，用數學表述與解決問題。</td></tr>
+            <tr><td rowspan="2">第 3、7 站<br>複利魔法、3 天魔法冷靜期</td><td><code>綜-E-A1</code></td><td>認識個人特質，初探生涯發展，覺察生命變化歷程，激發潛能，促進身心健全發展。</td></tr>
+            <tr><td><code>綜-E-B1</code></td><td>覺察自己的人際溝通方式，學習合宜的互動與溝通技巧，培養同理心，並應用於日常生活。</td></tr>
+            <tr><td rowspan="2">第 5 站<br>防詐騙小尖兵</td><td><code>綜-E-A3</code></td><td>規劃、執行學習及生活計畫，運用資源或策略，預防危機、保護自己，並以創新思考方式，因應日常生活情境。</td></tr>
+            <tr><td><code>社-E-B2</code></td><td>認識與運用科技、資訊及媒體，並探究其與人類社會價值、信仰及態度的關聯。</td></tr>
+            <tr><td rowspan="2">第 6、8 站<br>小小創業家、通膨與匯率</td><td><code>社-E-A2</code></td><td>敏覺居住地方的社會、自然與人文環境變遷，關注生活問題及其影響，並思考解決方法。</td></tr>
+            <tr><td><code>社-E-C2</code></td><td>建立良好的人際互動關係，養成尊重差異、關懷他人及團隊合作的態度。</td></tr>
+            <tr><td rowspan="2">第 4、9、10 站<br>借貸與信用、定期定額、分享水桶與契約</td><td><code>綜-E-C1</code></td><td>關懷生態環境與周遭人事物，體驗服務歷程與樂趣，理解並遵守道德規範，培養公民意識。</td></tr>
+            <tr><td><code>綜-E-B1</code></td><td>覺察自己的人際溝通方式，學習合宜的互動與溝通技巧，培養同理心，並應用於日常生活。</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 class="mgx-h">三、國中版領域核心素養代碼對照</h3>
+        <div class="mgx-table-wrap"><table class="mgx-table">
+          <thead><tr><th>年級與主題</th><th>代碼</th><th>具體內涵（課綱原文）</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="2">七年級（第 1–4 站）<br>個人預算、單利與複利、信用卡循環利息</td><td><code>數-J-A2</code></td><td>具備有理數、根式、坐標系之運作能力，並能以符號代表數或幾何物件，執行運算與推論，在生活情境或可理解的想像情境中，分析本質以解決問題。</td></tr>
+            <tr><td><code>社-J-A2</code></td><td>覺察人類生活相關議題，進而分析判斷及反思，並嘗試改善或解決問題。</td></tr>
+            <tr><td rowspan="2">八年級（第 5–7 站）<br>新型態網路防詐、打工勞動權益、網購猶豫期</td><td><code>社-J-C1</code></td><td>培養道德思辨與實踐能力、尊重人權的態度，具備民主素養、法治觀念、環境倫理以及在地與全球意識，參與社會公益活動。</td></tr>
+            <tr><td><code>社-J-B2</code></td><td>理解不同時空的科技與媒體發展和應用，增進媒體識讀能力，並思辨其在生活中可能帶來的衝突與影響。</td></tr>
+            <tr><td rowspan="2">九年級（第 8–10 站）<br>通膨與實質利率、ETF、稅制與勞健保</td><td><code>社-J-A3</code></td><td>主動學習與探究人類生活相關議題，善用資源並規劃相對應的行動方案及創新突破的可能性。</td></tr>
+            <tr><td><code>社-J-C2</code></td><td>具備同理與理性溝通的知能與態度，發展與人合作的互動關係。</td></tr>
+            <tr><td rowspan="2">跨年級（家長版）<br>親子消費溝通與家庭約定書</td><td><code>綜-J-A1</code></td><td>探索與開發自我潛能，善用資源促進生涯適性發展，省思自我價值，實踐生命意義。</td></tr>
+            <tr><td><code>綜-J-B1</code></td><td>尊重、包容與欣賞他人，適切表達自己的意見與感受，運用同理心及合宜的溝通技巧，促進良好的人際互動。</td></tr>
+          </tbody>
+        </table></div>
+        <p class="mgx-muted mgx-small" style="margin:12px 0 0">具體內涵文字依國家教育研究院公告之十二年國教各領域課程綱要「領域核心素養具體內涵」原文。學習表現、學習內容與議題代碼的逐站對照，請見<a href="elementary/handbook.html">國小版教師手冊</a>與<a href="jh/handbook.html">國中版教師手冊</a>第四節。</p>
+      </div>
+    </details>
+  </div>
 </main>
 <footer>
   <span>🌱 設計者：陳靜姿校長製作</span>
   <span>📜 授權：<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>（姓名標示－非商業性－相同方式分享，歡迎非商業改作）</span>
   <span>🔒 不需要帳號，成績只存在這台裝置，不會上傳</span>
   <span>🎨 插畫為 AI 生成</span>
+  <span>🏠 <a href="https://chancey58-spec.github.io/">陳靜姿校長個人研究總站</a>｜歡迎指教與研習交流：<a href="mailto:chancey5818@gmail.com">chancey5818@gmail.com</a></span>
 </footer>
+<script>
+/* 一鍵複製課程總目標摘要 */
+(function(){
+  var btn=document.getElementById('mgx-copy-goal'),msg=document.getElementById('mgx-copy-msg'),src=document.getElementById('mgx-goal');
+  if(!btn||!src)return;
+  var tm;
+  function say(t){msg.textContent=t;clearTimeout(tm);tm=setTimeout(function(){msg.textContent=''},3500)}
+  function fallback(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:-9999px;opacity:0';
+    document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();
+    say(ok?'✅ 已複製！可直接貼到課程計畫書。':'請長按或拖曳選取上面的文字後複製。');
+  }
+  btn.addEventListener('click',function(){
+    var text=src.textContent.trim();
+    if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){say('✅ 已複製！可直接貼到課程計畫書。')},function(){fallback(text)})}
+    else fallback(text);
+  });
+})();
+</script>
 <script>
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script>
+<script>
+/* 智慧分區防複製（© 陳靜姿校長原創，CC BY-NC-SA 4.0）
+   一般區塊攔截右鍵、整頁全選（Ctrl+A）、複製（Ctrl+C）與檢視原始碼（Ctrl+U），並在右下角顯示提示。
+   例外：.allow-copy 區塊（課綱對照表、家庭理財約定）與所有輸入框、文字框，照常可以選取、複製、貼上。 */
+(function(){
+  var MSG='© 陳靜姿校長原創理財教育資源（CC BY-NC-SA 4.0）｜歡迎免費公益教學使用，禁止商業轉載與去名抄襲';
+  var last=0;
+  function tip(){
+    var now=Date.now();if(now-last<1500)return;last=now;
+    var d=document.createElement('div');d.className='mgg-toast';d.setAttribute('role','status');d.textContent=MSG;
+    document.body.appendChild(d);
+    setTimeout(function(){d.classList.add('mgg-out')},2800);setTimeout(function(){d.remove()},3400);
+  }
+  function free(n){
+    if(n&&n.nodeType!==1)n=n.parentElement;
+    return !!(n&&n.closest&&n.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),.allow-copy'));
+  }
+  function selFree(){
+    var s=window.getSelection&&window.getSelection();
+    return !!(s&&!s.isCollapsed&&free(s.anchorNode)&&free(s.focusNode));
+  }
+  document.addEventListener('contextmenu',function(e){if(free(e.target))return;e.preventDefault();tip()});
+  document.addEventListener('keydown',function(e){
+    if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
+    var k=(e.key||'').toLowerCase();
+    if(k==='u'){e.preventDefault();tip();return}
+    if(k==='a'){if(free(e.target))return;e.preventDefault();tip();return}
+    if(k==='c'||k==='x'){if(free(e.target)||selFree())return;e.preventDefault();tip()}
+  });
+})();
+</script>
+<!-- 原始碼數位指紋（結尾）｜CHANCEY-MONEY-GARDEN-2026-ORIGINAL｜原創設計者：陳靜姿校長｜官方源頭：https://chancey58-spec.github.io/money-garden/｜CC BY-NC-SA 4.0：歡迎非商業改作，請保留原作者署名與本段註解 -->
 </body>
 </html>
