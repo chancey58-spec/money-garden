@@ -1,6 +1,6 @@
 /* 金錢的秘密基地：首頁（年段選擇）的離線快取。只處理首頁本身，不碰 elementary/、jh/、parent/（它們各有自己的 sw.js）。
    改了首頁要把 VERSION 改掉；VERSION 要以 mgroot- 開頭，才不會清到國小版（mg-）或國中版（mgjh-）、家長版（mgpa-）的快取。 */
-const VERSION = 'mgroot-2026-12-06f';
+const VERSION = 'mgroot-2026-12-06g';
 const CORE = ['./', './index.html', './elementary/garden.webp', './jh/greenhouse.webp', './parent/harbor.webp', './elementary/icon-192.png'];
 const ROOT = new URL('./', self.location).pathname;
 self.addEventListener('install', e => {
