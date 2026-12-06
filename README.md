@@ -77,6 +77,9 @@
 | elementary/ | 國小版（五年級）：遊戲、教師手冊、插畫、圖示、離線快取 |
 | jh/ | 國中版（七到九年級）：遊戲、教師手冊、插畫、圖示、離線快取 |
 | parent/ | 家長版：網頁、家長指南（含親師說明信與回條）、插畫、圖示、離線快取 |
+| first-lesson.html | 「第一次上課怎麼帶」教師流程卡（可列印 A4） |
+| annual-numbers.js | 年度數字表：最低工資、利率上限、稅率等每年會變的數字（國中版、家長版讀這裡） |
+| tools/ | 重新產生學習單包與 PDF 的程式（見下方「重新產生學習單與 PDF」） |
 | LICENSE、CREDITS.md | 授權與素材出處 |
 | .nojekyll | 告訴 GitHub Pages 直接發佈檔案，不要另外處理 |
 
@@ -89,6 +92,29 @@
 | handbook.html、handbook.pdf | 國小版、國中版是教師手冊；家長版是家長指南（含親師說明信範本與家長回條） |
 | og-image.jpg | 該年段的分享預覽圖 |
 | manifest.webmanifest、sw.js、icon-192.png、icon-512.png | 加入主畫面與離線使用 |
+
+## 每年 1 月的數字檢查
+
+最低工資、信用卡循環利率上限、營業稅、所得稅最低稅率等數字每年可能變動。每年 1 月（或勞動部公告新的最低工資後）請做一次：
+
+1. 到勞動部、金管會、財政部官網確認最新數字。
+2. 修改根目錄 `annual-numbers.js`：更新 `asOf`（確認時間）、`year`、`wageH`、`wageM` 等欄位；`next` 填下一年已公告但還沒生效的數字，沒有就把 `status` 改成空字串並調整 `note`。國中版、家長版遊戲裡的數字與計算題答案會自動跟著變。
+3. 手冊等靜態頁面不會自動更新：搜尋舊數字（例如 `196`、`29,500`），一併修改 `jh/handbook.html`、`parent/handbook.html`，再重新產生 PDF。
+4. 把根目錄、`jh/`、`parent/` 的 `sw.js` 的 `VERSION` 換成新字串，推送後到網站確認。
+
+目前狀態（2026 年 12 月）：2026 年時薪 196 元、月薪 29,500 元；2027 年起預計調為時薪 205 元、月薪 30,900 元（勞動部審議通過，待行政院核定）。
+
+## 重新產生學習單與 PDF
+
+`tools/` 裡的程式用 Python 執行，需要先安裝：`pip install playwright pypdf segno`（電腦裝有 Google Chrome 就會用它，否則先執行 `playwright install chromium`）。在 money-garden 根目錄執行：
+
+| 指令 | 做什麼 |
+| --- | --- |
+| `python tools/worksheets.py` | 重新產生 `elementary/worksheets.html`、`jh/worksheets.html`（學習單內容寫在這支程式裡） |
+| `python tools/chk_ws.py` | 檢查每張學習單有沒有超出一頁 A4 |
+| `python tools/make_pdfs.py` | 把三份手冊與兩份學習單包轉成 PDF，每頁加署名；只轉部分可加路徑，例如 `python tools/make_pdfs.py jh/handbook.html` |
+
+PDF 一律用「微軟正黑體」排版（避免檔案變大）；沒有這個字型的電腦會改用其他中文字型，版面可能略有不同。產生後記得更新對應 `sw.js` 的 `VERSION`。
 
 ## 資料與隱私
 
