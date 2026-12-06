@@ -53,7 +53,7 @@ def sheet(course, tag, title, goal, body):
 </section>'''
 
 # ---------------- 國小版 ----------------
-ES_C = '魔法金錢的秘密基地・國小版'
+ES_C = '金錢的秘密基地・國小版'
 ES_LV = ['金牌小主人', '小主人', '小園丁', '見習生']
 def esrub(*d): return rub(list(zip(ES_LV, d)))
 STAGE = 'es'

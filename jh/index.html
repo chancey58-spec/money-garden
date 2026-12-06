@@ -640,7 +640,7 @@ const GAMES = {
   {type:'quiz',title:'機會成本',intro:'選了 A，就放棄了 B。想想看，每個選擇真正的代價是什麼。',pick:3,items:[
    Q3('🔀','小安有 800 元，最想做的兩件事是買遊戲造型和報名暑期程式營。他買了造型，機會成本是？',0,['沒報名的暑期程式營','那 800 元紙鈔','沒有成本，因為是自己的錢'],'機會成本是放棄的「最想要的另一個選擇」，也就是程式營。','他為了造型放棄了什麼？'),
    Q3('📱','手機螢幕裂了但還能用。換新機 15,000 元，換螢幕 3,000 元。先照顧「需要」的做法是？',1,['直接換新機','先換螢幕，省下 12,000 元','不處理，等它完全壞掉'],'換螢幕就能解決需要，省下的 12,000 元可以留給其他目標。','哪一個能解決問題、又不多花？'),
-   Q3('⏰','週六下午去打工可以賺 784 元，你選擇和朋友去看電影（票價 300 元）。看電影的總代價是？',2,['300 元','784 元','300 元加上放棄的 784 元收入'],'除了票價，還放棄了打工收入，所以真正的代價是 300＋784＝1,084 元。','除了付出去的錢，還放棄了什麼？'),
+   Q3('⏰','週六下午去打工可以賺 '+(MGW*4).toLocaleString('en-US')+' 元，你選擇和朋友去看電影（票價 300 元）。看電影的總代價是？',2,['300 元',(MGW*4).toLocaleString('en-US')+' 元','300 元加上放棄的 '+(MGW*4).toLocaleString('en-US')+' 元收入'],'除了票價，還放棄了打工收入，所以真正的代價是 300＋'+(MGW*4).toLocaleString('en-US')+'＝'+(300+MGW*4).toLocaleString('en-US')+' 元。','除了付出去的錢，還放棄了什麼？'),
    Q3('👟','同一雙球鞋，什麼情況比較像「需要」？',0,['舊鞋破了、腳也長大了','出了新配色','班上同學都在穿'],'舊鞋不能穿才是需要；新配色和同學都有是想要。','沒有它，生活會不會出問題？')]},
   {type:'budget',title:'校外教學 600 元',intro:'家長給你 600 元參加校外教學。先顧好「一定要」的，再決定要不要買想要的。老師希望你至少留 60 元（10%）存起來。',money:600,unit:'元',saveGoal:60,items:[
    {e:'🍱',n:'午餐',p:120,need:true,c:'學校沒有供餐'},{e:'💧',n:'一瓶水',p:25,need:true,c:'整天在戶外'},{e:'🧥',n:'輕便雨衣',p:50,need:true,c:'氣象預報午後雷陣雨'},
@@ -1921,8 +1921,39 @@ Object.assign(EXT,{
 
 /* ---------- games ---------- */
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+/* ===== 常見錯誤選項的說明（答錯時先說錯在哪，再給提示） ===== */
+const MISS={"媽媽用行動支付付了 350 元": {"b": "看不到鈔票不代表沒花，帳戶裡的錢已經少了。", "c": "行動支付多半當下就扣款；就算綁信用卡，也只是晚點付，錢一樣要付。"}, "用家長綁定信用卡的帳號": {"b": "遊戲點數是用真的錢買的。", "c": "點數多半不能退款，買之前要想清楚。"}, "爸爸刷信用卡買了 2,000 元的鞋子": {"a": "刷卡不是不用付，是先消費、後付款。", "c": "銀行只是先墊，不是幫你出錢。"}, "小安有 800 元，最想做的兩件事": {"b": "機會成本不是那筆錢本身，而是因此放棄的「次好選擇」。", "c": "自己的錢也有機會成本：用在這裡，就不能用在那裡。"}, "週六下午去打工可以賺": {"a": "只算了票價，忘了放棄的打工收入也是代價。", "b": "只算了放棄的收入，票價也是實際花掉的錢。"}, "每月 2,000 元，照「存 5": {"b": "600 元是「花 3」那一份。", "c": "比例一共是 5＋3＋2＝10 份，存 5 份是一半。"}, "1,500 元照「存 4": {"a": "600 元是「存 4」或「花 4」那一份。", "b": "150 元是 1 份；預備與給予占 2 份。"}, "10,000 元存銀行，年利率 2%，單利 3 年": {"a": "200 元只是 1 年的利息，單利 3 年要乘 3。", "c": "2,000 元是把利率看成 20%。"}, "10,000 元，年報酬 10%，複利 2 年": {"a": "12,000 元是單利的算法；複利第 2 年，第 1 年的利息也會生利息。", "b": "11,000 元只算了 1 年。"}, "用 72 法則估算：年報酬 6%": {"b": "6 年是把報酬率直接當成年數，要用 72 ÷ 6。"}, "刷卡 6,000 元，帳單只繳了最低應繳": {"b": "最低應繳只是避免逾期，剩下的錢還是要繳，而且會被算利息。", "c": "銀行不會免費延後，循環利息很高。"}, "5,400 元未繳，循環年利率 15%": {"a": "15 元是把 15% 直接當成元。", "c": "810 元是一整年的利息，一個月要再除以 12。"}, "某角色的抽中機率是 1%": {"a": "1% 不代表第一抽就會中，平均要抽 100 次。", "c": "300 元只抽了 10 次；平均要抽 100 次。"}, "10,000 元放在抽屜 1 年": {"a": "錢沒有變多，是東西變貴了，能買的反而變少。", "c": "面額沒變，但能買的東西變少了，這就是購買力下降。"}, "便當從 100 元漲到 110 元": {"a": "零用錢漲 5%，便當漲 10%，物價漲得比較快。", "c": "兩邊的漲幅不同：一個 5%，一個 10%。"}, "定存利率 1.7%，通膨率 2%": {"a": "實質利率是相減，不是相加：1.7% － 2%。", "c": "1.7% 是還沒扣掉通膨的名目利率。"}, "假設 1 元新台幣可以換 4.5 日圓": {"a": "新台幣換成日圓要乘 4.5，不是除。"}, "一件 9,000 日圓的外套": {"b": "日圓換回新台幣要除以 4.5，不是乘。"}, "匯率從 1：4.5 變成 1：5": {"a": "1 元新台幣換到更多日圓，是新台幣變得更值錢，叫升值。"}, "ETF 和只買一家公司的股票相比": {"a": "ETF 也會跌，整體市場下跌時一樣會跌。", "c": "分散不保證賺比較多，主要是降低單一公司出事的風險。"}, "價格跌了 20%": {"a": "沒有人能保證一定會漲回來。", "b": "下跌也不代表永遠回不來。"}, "一件含稅價 1,050 元": {"a": "1,050 元已經含稅，要先除以 1.05 找出原價，不能直接乘 5%。", "c": "105 元是把稅率當成 10%。"}, "網購衣服收到後發現不合身，第 4 天": {"b": "拆開檢查商品，不影響 7 天猶豫期。", "c": "在猶豫期內退貨，不需要付違約金。"}};
+Object.keys(GAMES).forEach(id=>GAMES[id].forEach(s=>{if(s.type==='quiz')(s.items||[]).forEach(it=>{const k=Object.keys(MISS).find(k=>String(it.n).startsWith(k));if(k)it.miss=MISS[k]})}));
+/* ===== 「看情況」題：同一樣東西，情境不同，需要或想要也不同 ===== */
+(function(){const C=["同一樣東西，看情況", "同一樣東西會出現兩次。需要或想要不是東西本身決定的，要看情境。", [["💻", "筆記型電腦", "資訊課要交作業，家裡沒有任何電腦", "need", "同樣是筆電，學習要用而且家裡沒有，就是需要。"], ["💻", "筆記型電腦", "家裡電腦功能正常，想要一台電競筆電", "want", "同樣是筆電，舊的能用、為了更好玩而換，就是想要。"], ["🚕", "搭計程車", "深夜補習下課，已經沒有公車，又下大雨", "need", "同樣是搭計程車，沒有其他安全的交通方式時，就是需要。"], ["🚕", "搭計程車", "公車站就在旁邊，只是懶得走路", "want", "同樣是搭計程車，有公車可以搭還選計程車，就是想要。"], ["🧴", "防曬乳", "明天戶外教學，整天都在太陽下", "need", "同樣是防曬乳，保護健康要用，就是需要。"], ["🧴", "防曬乳", "家裡還有一瓶沒用完，網紅推薦了新款", "want", "同樣是防曬乳，已經有了還想買新款，就是想要。"]]],g=GAMES[1],i=g.findIndex(s=>s.type==='quiz'&&s.title==='需要還是想要？');if(i<0)return;
+  g.splice(i+1,0,{type:'quiz',title:C[0],intro:C[1],options:g[i].options,items:C[2].map(x=>({e:x[0],n:x[1],c:x[2],a:x[3],why:x[4]}))})})();
+/* ===== 暖身複習：每站開頭複習前幾站的題目（不計分，不影響成績） ===== */
+function reviewStage(id){
+  const lastMiss=new Set();Object.values(S.last||{}).forEach(r=>(r&&r.missed||[]).forEach(n=>lastMiss.add(n)));
+  const pool=[];Object.keys(GAMES).map(Number).filter(j=>j<id).forEach(j=>GAMES[j].forEach(s=>{if(s.type!=='quiz')return;
+    (s.items||[]).forEach(it=>{const opts=it.opts||s.options;if(!opts||!it.a)return;pool.push(Object.assign({},it,{opts:shuffle(opts),from:j}))})}));
+  if(pool.length<2)return null;
+  const missed=shuffle(pool.filter(it=>lastMiss.has(it.n))),rest=shuffle(pool.filter(it=>!lastMiss.has(it.n)));
+  const items=missed.slice(0,2).concat(rest).slice(0,id>2?3:2);
+  return {type:'review',title:'🔁 暖身複習',intro:'先複習前面學過的。暖身題不計分，答錯也沒關係！',items};
+}
+EXT.review={max:()=>0,init:()=>({i:0,tries:0,ok:false}),
+  view(s,st,prog){const it=s.items[st.i];
+    return `<div class="panel">${head(s.title,s.intro,`${prog?prog+'・':''}${st.i+1} / ${s.items.length}`)}
+    <div class="item popin" aria-live="polite"><div class="big" aria-hidden="true">${it.e}</div><div class="nm">${it.n}</div>${it.c?`<div class="ctx">${it.c}</div>`:''}<div class="ctx">（第 ${it.from} 站的題目）</div></div>
+    <div class="choices">${it.opts.map(o=>`<button class="choice ${o.cls||''} ${st.ok&&(o.v===it.a||(it.alt||[]).includes(o.v))?'right':''}" data-act="g" data-v="${o.v}" ${st.ok?'disabled':''}>${o.label}${o.sub?`<small>${o.sub}</small>`:''}</button>`).join('')}</div>
+    ${sayBox('還記得嗎？選一個答案吧！')}
+    <div style="display:flex;gap:10px;flex-wrap:wrap">${st.ok?`<button class="btn" data-act="g" data-v="next">${st.i+1<s.items.length?'下一題 →':'開始這一站 →'}</button>`:`<button class="btn ghost" data-act="g" data-v="skip">跳過暖身 →</button>`}</div></div>`},
+  on(v,ev,s,st){
+    if(v==='skip')return nextStage();
+    if(v==='next'){st.i++;st.tries=0;st.ok=false;G.say=null;if(st.i>=s.items.length)return nextStage();return render()}
+    const it=s.items[st.i];
+    if(v===it.a||(it.alt||[]).includes(v)){st.ok=true;SFX.ok();G.say={cls:'ok',mood:'cheer',html:`<b>記得很清楚！</b> ${it.why||''}`}}
+    else{st.tries++;SFX.no();G.say={cls:'no',mood:'think',html:`<b>再想想看</b> ${(it.miss&&it.miss[v]?it.miss[v]+' ':'')}${it.hint||hint({options:it.opts[0]&&it.opts[0].v==='need'?it.opts:null},it)}`,shake:true}}
+    return render()}};
+
 function startGame(id){
-  const stages=GAMES[id].map(prepStage);
+  const rv=reviewStage(id),stages=(rv?[rv]:[]).concat(GAMES[id].map(prepStage));
   G={id,stages,k:0,score:0,bonus:0,combo:0,missed:[],notes:[],ch:0,st:null,say:null,credit:shuffle(CREDIT).map(c=>Object.assign({},c,{o:shuffle(c.o)}))};
   G.max=stages.reduce((a,s)=>a+(EXT[s.type]?EXT[s.type].max(s):s.type==='quiz'?s.items.length:s.type==='alloc'?2:s.type==='hens'?2:s.type==='borrow'?1:CREDIT.length),0);
   G.chMax=stages.reduce((a,s)=>a+(s.type==='budget'||s.type==='dilemma'?EXT[s.type].max(s):0),0);
@@ -2031,7 +2062,7 @@ function onGame(v,ev){
     return nextStage();
   }
   if(s.type==='quiz'){const it=s.items[st.i];
-    if(v===it.a||(it.alt||[]).includes(v)){st.ok=true;correct(st.tries===0,ev,it.why)}else{st.tries++;wrong(it.n,it.hint||hint(s,it))}return render()}
+    if(v===it.a||(it.alt||[]).includes(v)){st.ok=true;correct(st.tries===0,ev,it.why)}else{st.tries++;wrong(it.n,(it.miss&&it.miss[v]?it.miss[v]+' ':'')+(it.hint||hint(s,it)))}return render()}
   if(s.type==='alloc'){
     if(v.startsWith('add')){if(st.b.reduce((a,b)=>a+b,0)<10){st.b[+v[3]]++;SFX.coin()}G.say=null;return render()}
     if(v.startsWith('sub')){const i=+v[3];if(st.b[i]>0){st.b[i]--;SFX.click()}G.say=null;return render()}
@@ -2253,6 +2284,28 @@ render();
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script>
 <!-- 原始碼數位指紋（結尾）｜CHANCEY-MONEY-GARDEN-2026-ORIGINAL｜原創設計者：陳靜姿校長｜官方源頭：https://chancey58-spec.github.io/money-garden/｜CC BY-NC-SA 4.0：歡迎非商業改作，請保留原作者署名與本段註解 -->
+<script id="tts-script">
+/* 🔊 念給我聽：用瀏覽器內建的語音朗讀目前畫面的題目（不需要網路帳號；沒有中文語音的裝置會隱藏按鈕） */
+(function(){
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+  var b=document.createElement('button');b.type='button';b.id='ttsBtn';b.className='allow-copy';b.textContent='🔊 念給我聽';
+  b.setAttribute('aria-label','念給我聽：朗讀目前畫面的文字');
+  var st=document.createElement('style');
+  st.textContent='#ttsBtn{position:fixed;left:12px;bottom:12px;z-index:60;font:inherit;font-weight:900;font-size:1rem;padding:10px 16px;border-radius:999px;border:3px solid #2F6B3A;background:#FFFDF5;color:#2F6B3A;box-shadow:0 4px 0 #2F6B3A;cursor:pointer}#ttsBtn.on{background:#2F6B3A;color:#fff}@media print{#ttsBtn{display:none!important}}';
+  document.head.appendChild(st);
+  function voice(){var vs=speechSynthesis.getVoices()||[];return vs.find(function(v){return /zh[-_]TW/i.test(v.lang)})||vs.find(function(v){return /^zh/i.test(v.lang)})||null}
+  function text(){var root=document.querySelector('#app .panel')||document.getElementById('app');if(!root)return '';
+    var c=root.cloneNode(true);c.querySelectorAll('[aria-hidden="true"],.big,svg,style,script').forEach(function(n){n.remove()});
+    return (c.innerText||c.textContent||'').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,'').replace(/\s+/g,' ').trim().slice(0,700)}
+  function stop(){speechSynthesis.cancel();b.classList.remove('on');b.textContent='🔊 念給我聽'}
+  b.addEventListener('click',function(){
+    if(speechSynthesis.speaking){stop();return}
+    var t=text();if(!t)return;var u=new SpeechSynthesisUtterance(t),v=voice();u.lang=v?v.lang:'zh-TW';if(v)u.voice=v;u.rate=0.95;
+    u.onend=u.onerror=stop;b.classList.add('on');b.textContent='⏹️ 停止朗讀';speechSynthesis.speak(u)});
+  document.addEventListener('click',function(e){if(e.target!==b&&e.target.closest&&e.target.closest('[data-act]')&&speechSynthesis.speaking)stop()},true);
+  document.body.appendChild(b);
+})();
+</script>
 <script id="cpa-script">
 /* 複製自動附出處（© 陳靜姿校長原創，CC BY-NC-SA 4.0）
    本頁文字可以自由選取與複製；一次複製超過 20 個字時，貼上的內容最後會自動附上出處與網址。

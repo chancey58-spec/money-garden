@@ -12,14 +12,14 @@ button{-webkit-user-select:none;user-select:none}
 @media print{.mgg-toast{display:none!important}}
 </style>
 <link rel="canonical" href="https://chancey58-spec.github.io/money-garden/elementary/">
-<title>魔法金錢的秘密基地</title>
+<title>金錢的秘密基地・國小版</title>
 <meta name="description" content="國小五年級理財素養互動遊戲：10 站故事闖關，含用錢習慣傾向與感受辨識（SEL）。成績只存在裝置，不會上傳。">
 <meta name="theme-color" content="#7CCBF2">
 <!-- LINE／Facebook 分享預覽。網址對應 GitHub 儲存庫 chancey58-spec/money-garden 的 elementary/ 資料夾；改作者放到自己的帳號時，請把 og:url 和 og:image 換成自己的網址 -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:site_name" content="魔法金錢的秘密基地">
-<meta property="og:title" content="魔法金錢的秘密基地｜國小五年級理財闖關遊戲">
+<meta property="og:site_name" content="金錢的秘密基地">
+<meta property="og:title" content="金錢的秘密基地・國小版｜國小五年級理財闖關遊戲">
 <meta property="og:description" content="10 站故事闖關：需要與想要、四個水桶、複利、防詐、小小創業、冷靜期、通膨匯率、定期定額。含用錢習慣傾向與感受辨識。免帳號，成績只存在裝置。陳靜姿校長製作。">
 <meta property="og:url" content="https://chancey58-spec.github.io/money-garden/elementary/">
 <meta property="og:image" content="https://chancey58-spec.github.io/money-garden/elementary/og-image.jpg">
@@ -1499,8 +1499,8 @@ function portalView(){
       <div class="row" style="justify-content:space-between"><span class="count">${n} / ${ls.length} 站・⭐ ${s}/${max}</span><button class="btn" data-act="level" data-lv="${lv}" style="--c:var(--${lv==='basic'?'rose':lv==='mid'?'leaf':'water'})">${n?'繼續':'進入'}${L.area} →</button></div>
     </article>`};
   return `<div class="portal">
-    <div class="plaque2"><h1>魔法金錢的秘密基地</h1><small>✨ 初階・中階・進階　三段理財冒險 ✨</small></div>
-    <div class="owl">${`<div class="avatar" style="--ac:var(--wood);--acs:var(--sun-soft)" aria-hidden="true">🦉</div>`}<div class="bubble" style="--ac:var(--wood)"><b>貓頭鷹奶奶：</b>歡迎來到魔法金錢的秘密基地！這裡有三個區域。建議從「初階・秘密花園」開始，學會照顧種子以後，再到「中階・魔法溫室」學保護自己和冷靜消費，最後到「進階・世界花市港口」看看全世界。</div></div>
+    <div class="plaque2"><h1>金錢的秘密基地・國小版</h1><small>✨ 初階・中階・進階　三段理財冒險 ✨</small></div>
+    <div class="owl">${`<div class="avatar" style="--ac:var(--wood);--acs:var(--sun-soft)" aria-hidden="true">🦉</div>`}<div class="bubble" style="--ac:var(--wood)"><b>貓頭鷹奶奶：</b>歡迎來到金錢的秘密基地！這裡有三個區域。建議從「初階・秘密花園」開始，學會照顧種子以後，再到「中階・魔法溫室」學保護自己和冷靜消費，最後到「進階・世界花市港口」看看全世界。</div></div>
     <div class="whobar noprint">${S.unlockAll?'<b>🧑‍🏫 老師模式：全部關卡已解鎖</b><button class="btn ghost" data-act="class">📋 全班成績總表</button>':`<b>👋 ${seatLabel(SEAT)}${S.name?'・'+esc(S.name):''}，歡迎！</b><button class="btn ghost" data-act="report">📋 我的成績單</button>${(S.persona||{}).pre?`<button class="btn ghost" data-act="persona" data-ph="pre" data-show="1">🪞 我的用錢習慣傾向</button>`:`<button class="btn ghost" data-act="persona" data-ph="pre">🪞 用錢習慣傾向自評</button>`}${postOpen()&&!(S.persona||{}).post?`<button class="btn" data-act="persona" data-ph="post" style="--c:var(--grape)">🪞 後測：再認識一次自己</button>`:(S.persona||{}).post?`<button class="btn ghost" data-act="persona" data-ph="post" data-show="1">🪞 後測結果</button>`:''}<button class="link" data-act="switch">不是我？換人</button>`}</div>
     <div class="lvgrid">${card('basic')}${card('mid')}${card('adv')}</div>
     ${toolsBar()}
@@ -1892,8 +1892,39 @@ Object.assign(EXT,{
 
 /* ---------- games ---------- */
 function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+/* ===== 常見錯誤選項的說明（答錯時先說錯在哪，再給提示） ===== */
+const MISS={"爸爸刷信用卡買了 2000 元的鞋子": {"a": "刷卡不是不用付錢：銀行只是先幫忙付，之後一定要還。", "c": "銀行不會送錢，只是先墊，帳單還是要自己付。"}, "200 元照 5:3:2 分，「花錢格」": {"b": "40 元是「分享格」（10 份裡的 2 份）。花錢格是 3 份。", "c": "100 元是「存錢格」（10 份裡的 5 份）。"}, "照 5:3:2 分，分享格放了 60 元": {"b": "分享格是 10 份裡的 2 份，60 元是 2 份，1 份是 30 元，全部是 10 份。", "c": "600 元是把 60 元當成 1 份，可是分享格有 2 份。"}, "小美拿到 150 元": {"a": "50 元是把 150 元平均分成三份，但 5:3:2 不是平均分。", "c": "100 元超過一半了；存錢格是 10 份裡的 5 份，剛好一半。"}, "1000 元存銀行，一年的利率是 2%": {"b": "2% 是每 100 元多 2 元，1000 元有 10 個 100 元，要多 20 元。", "c": "1200 元是把 2% 看成 20% 了。"}, "借 20 顆，約定每週多還 1 顆": {"b": "21 顆只算了一週的謝禮，借了 4 週要多還 4 顆。", "c": "80 顆是把 20 乘 4；要還的是借的 20 顆，加上 4 週的謝禮。"}, "想買 300 元的玩具，借錢買": {"a": "每週多還 10 元、共 8 週，多付的是 10 × 8。", "c": "300 元是玩具本身的價錢，多付的只有每週的謝禮。"}, "小安 10 歲開始、小樂 20 歲開始": {"c": "每年存一樣多，但小安多存了 10 年，雪球滾的時間也比較長，不會一樣大。"}, "10 年前一碗麵 80 元，現在 88 元": {"b": "8 是漲了 8 元，還要除以原本的 80 元，才是漲了百分之幾。", "c": "88 是現在的價錢，不是漲了多少。"}, "匯率從「1 顆換 3 片」": {"b": "1 顆換到的花瓣變少了，同樣的東西要用更多種子，是變貴。"}, "每月固定 100 顆。價格 50 時": {"b": "2 股是價格 50 時買到的；價格變成一半，同樣的錢可以買兩倍。"}, "珍奶股跌了 20%": {"a": "沒有人能保證一定會漲回來，這是常見的誤會。", "b": "跌了也不代表永遠回不來，以後可能漲也可能跌。"}, "每賺 10 顆放 1 顆進公用桶": {"b": "1 顆是賺 10 顆時放的；80 顆裡有 8 個 10 顆。", "c": "80 ÷ 10 ＝ 8，不是 10。"}, "繳稅和捐贈一樣嗎？": {"a": "稅不是自願的，是大家約好一定要繳的。", "c": "捐贈不是一定要給，是自願的。"}};
+Object.keys(GAMES).forEach(id=>GAMES[id].forEach(s=>{if(s.type==='quiz')(s.items||[]).forEach(it=>{const k=Object.keys(MISS).find(k=>String(it.n).startsWith(k));if(k)it.miss=MISS[k]})}));
+/* ===== 「看情況」題：同一樣東西，情境不同，需要或想要也不同 ===== */
+(function(){const C=["同一樣東西，看情況！", "同一樣東西會出現兩次。仔細看情境：答案會因為情況不同而改變喔！", [["🚲", "腳踏車", "家離學校很遠，每天騎車上學，舊車壞了修不好", "need", "同樣是腳踏車，要用來上學、而且壞了，就是需要。"], ["🚲", "腳踏車", "家裡已經有一台好騎的，想換成新顏色", "want", "同樣是腳踏車，已經有好騎的，換新顏色就是想要。"], ["💻", "平板", "老師要大家線上上課，家裡沒有任何電腦或平板", "need", "同樣是平板，上課要用、家裡又沒有，就是需要。"], ["💻", "平板", "家裡的平板還很好用，想要更大的螢幕玩遊戲", "want", "同樣是平板，舊的還能用，為了玩遊戲換大的就是想要。"], ["🍞", "麵包", "早上來不及吃早餐，肚子好餓", "need", "同樣是麵包，肚子餓需要吃東西，就是需要。"], ["🍞", "麵包", "剛吃飽，看到麵包店出了新口味", "want", "同樣是麵包，剛吃飽還想吃新口味，就是想要。"]]],g=GAMES[1],i=g.findIndex(s=>s.type==='quiz'&&s.title==='需要還是想要？');if(i<0)return;
+  g.splice(i+1,0,{type:'quiz',title:C[0],intro:C[1],options:g[i].options,items:C[2].map(x=>({e:x[0],n:x[1],c:x[2],a:x[3],why:x[4]}))})})();
+/* ===== 暖身複習：每站開頭複習前幾站的題目（不計分，不影響成績） ===== */
+function reviewStage(id){
+  const lastMiss=new Set();Object.values(S.last||{}).forEach(r=>(r&&r.missed||[]).forEach(n=>lastMiss.add(n)));
+  const pool=[];Object.keys(GAMES).map(Number).filter(j=>j<id).forEach(j=>GAMES[j].forEach(s=>{if(s.type!=='quiz')return;
+    (s.items||[]).forEach(it=>{const opts=it.opts||s.options;if(!opts||!it.a)return;pool.push(Object.assign({},it,{opts:shuffle(opts),from:j}))})}));
+  if(pool.length<2)return null;
+  const missed=shuffle(pool.filter(it=>lastMiss.has(it.n))),rest=shuffle(pool.filter(it=>!lastMiss.has(it.n)));
+  const items=missed.slice(0,2).concat(rest).slice(0,id>2?3:2);
+  return {type:'review',title:'🔁 暖身複習',intro:'先複習前面學過的。暖身題不計分，答錯也沒關係！',items};
+}
+EXT.review={max:()=>0,init:()=>({i:0,tries:0,ok:false}),
+  view(s,st,prog){const it=s.items[st.i];
+    return `<div class="panel">${head(s.title,s.intro,`${prog?prog+'・':''}${st.i+1} / ${s.items.length}`)}
+    <div class="item popin" aria-live="polite"><div class="big" aria-hidden="true">${it.e}</div><div class="nm">${it.n}</div>${it.c?`<div class="ctx">${it.c}</div>`:''}<div class="ctx">（第 ${it.from} 站的題目）</div></div>
+    <div class="choices">${it.opts.map(o=>`<button class="choice ${o.cls||''} ${st.ok&&(o.v===it.a||(it.alt||[]).includes(o.v))?'right':''}" data-act="g" data-v="${o.v}" ${st.ok?'disabled':''}>${o.label}${o.sub?`<small>${o.sub}</small>`:''}</button>`).join('')}</div>
+    ${sayBox('還記得嗎？選一個答案吧！')}
+    <div style="display:flex;gap:10px;flex-wrap:wrap">${st.ok?`<button class="btn" data-act="g" data-v="next">${st.i+1<s.items.length?'下一題 →':'開始這一站 →'}</button>`:`<button class="btn ghost" data-act="g" data-v="skip">跳過暖身 →</button>`}</div></div>`},
+  on(v,ev,s,st){
+    if(v==='skip')return nextStage();
+    if(v==='next'){st.i++;st.tries=0;st.ok=false;G.say=null;if(st.i>=s.items.length)return nextStage();return render()}
+    const it=s.items[st.i];
+    if(v===it.a||(it.alt||[]).includes(v)){st.ok=true;SFX.ok();G.say={cls:'ok',mood:'cheer',html:`<b>記得很清楚！</b> ${it.why||''}`}}
+    else{st.tries++;SFX.no();G.say={cls:'no',mood:'think',html:`<b>再想想看</b> ${(it.miss&&it.miss[v]?it.miss[v]+' ':'')}${it.hint||hint({options:it.opts[0]&&it.opts[0].v==='need'?it.opts:null},it)}`,shake:true}}
+    return render()}};
+
 function startGame(id){
-  const stages=GAMES[id].map(prepStage);
+  const rv=reviewStage(id),stages=(rv?[rv]:[]).concat(GAMES[id].map(prepStage));
   G={id,stages,k:0,score:0,bonus:0,combo:0,missed:[],notes:[],ch:0,st:null,say:null,credit:shuffle(CREDIT).map(c=>Object.assign({},c,{o:shuffle(c.o)}))};
   G.max=stages.reduce((a,s)=>a+(EXT[s.type]?EXT[s.type].max(s):s.type==='quiz'?s.items.length:s.type==='alloc'?2:s.type==='hens'?2:s.type==='borrow'?1:CREDIT.length),0);
   G.chMax=stages.reduce((a,s)=>a+(s.type==='budget'||s.type==='dilemma'?EXT[s.type].max(s):0),0);
@@ -2001,7 +2032,7 @@ function onGame(v,ev){
     return nextStage();
   }
   if(s.type==='quiz'){const it=s.items[st.i];
-    if(v===it.a||(it.alt||[]).includes(v)){st.ok=true;correct(st.tries===0,ev,it.why)}else{st.tries++;wrong(it.n,it.hint||hint(s,it))}return render()}
+    if(v===it.a||(it.alt||[]).includes(v)){st.ok=true;correct(st.tries===0,ev,it.why)}else{st.tries++;wrong(it.n,(it.miss&&it.miss[v]?it.miss[v]+' ':'')+(it.hint||hint(s,it)))}return render()}
   if(s.type==='alloc'){
     if(v.startsWith('add')){if(st.b.reduce((a,b)=>a+b,0)<10){st.b[+v[3]]++;SFX.coin()}G.say=null;return render()}
     if(v.startsWith('sub')){const i=+v[3];if(st.b[i]>0){st.b[i]--;SFX.click()}G.say=null;return render()}
@@ -2061,7 +2092,7 @@ function loginView(){
   const ids=seatIds().filter(x=>x!=='old'),maxN=Math.max(36,...ids.map(Number).filter(n=>n>0));
   const seatBtn=n=>{const id=String(n),info=D.seats[id];return `<button class="seat ${info?'has':''}" data-act="seat" data-seat="${id}"><b>${n}</b><small>${info?'⭐ '+seatStars(id):'　'}</small></button>`};
   return `<div class="col login">
-    <div class="plaque2"><h1>魔法金錢的秘密基地</h1><small>✨ 請先選你的座號 ✨</small></div>
+    <div class="plaque2"><h1>金錢的秘密基地・國小版</h1><small>✨ 請先選你的座號 ✨</small></div>
     ${owl('歡迎！這台電腦可以讓很多位同學輪流玩，<b>每個座號都有自己的進度</b>。請按下你的座號；玩完記得按右上角的「換人」，讓下一位同學登入。')}
     <div class="panel"><h2>我是幾號？</h2><div class="seatgrid">${Array.from({length:maxN},(_,k)=>seatBtn(k+1)).join('')}</div>
       <div class="row"><label for="seatIn">其他座號</label><input id="seatIn" class="seatIn" type="number" min="1" max="99" inputmode="numeric" data-enter="#seatOther"><button class="btn ghost" id="seatOther" data-act="seat-other">進入</button></div>
@@ -2087,7 +2118,7 @@ function reportView(){
       return `<tr><td>${l.guide.e} ${l.id}. ${l.short}${f?`<br><small class="dim">${d(f.at)}</small>`:''}</td>${fc}<td class="c">${b?`<span class="st">${starTxt(b.stars)}</span>`:'—'}</td><td class="c">${n||'—'}</td><td class="c">${p.missions[l.id]?'✅':'—'}</td></tr>`}).join('')}).join('');
   const back=S.unlockAll&&seat!==SEAT?`<button class="btn ghost" data-act="class">← 回到全班總表</button>`:`<button class="btn ghost" data-act="portal">← 回到入口</button>`;
   return `<div class="report">
-    <div class="rhead"><h2>📋 ${seatLabel(seat)}${p.name?'・'+esc(p.name):''} 的成績單</h2><span class="rnote">魔法金錢的秘密基地・${now}</span></div>
+    <div class="rhead"><h2>📋 ${seatLabel(seat)}${p.name?'・'+esc(p.name):''} 的成績單</h2><span class="rnote">金錢的秘密基地・國小版・${now}</span></div>
     <div class="facts"><span>⭐ 第一次闖關星星 ${st.firstStars} / 30</span><span>🏆 最佳星星 ${st.bestStars} / 30</span><span>🚩 完成 ${st.done} / 10 站</span><span>🐦 任務信 ${st.missions} / 10</span></div>
     <div class="rtw"><table class="rt"><thead><tr><th>站</th><th class="c">第一次星星</th><th class="c">第一次答對</th><th>第一次答錯的題目</th><th class="c">最佳星星</th><th class="c">玩了幾次</th><th class="c">任務信</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${(()=>{const ps=p.persona||{};if(!ps.pre&&!ps.post)return '';return `<h3 style="margin:4px 0 0">🪞 用錢習慣傾向自評（前測／後測）</h3><div class="rtw"><table class="rt"><thead><tr><th>傾向</th><th class="c">前測${ps.pre?'（'+new Date(ps.pre.at).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+'）':''}</th><th class="c">後測${ps.post?'（'+new Date(ps.post.at).toLocaleDateString('zh-TW',{month:'numeric',day:'numeric'})+'）':''}</th><th class="c">變化</th></tr></thead><tbody>${PERSONA.map(x=>{const a=ps.pre?ps.pre.scores[x.k]:null,b=ps.post?ps.post.scores[x.k]:null;return `<tr><td>${x.e} ${x.n}</td><td class="c">${a??'—'}${a!==null&&ps.pre.top.includes(x.k)?' ★':''}</td><td class="c">${b??'—'}${b!==null&&ps.post.top.includes(x.k)?' ★':''}</td><td class="c">${a!==null&&b!==null?(b-a>0?'+':'')+(b-a):'—'}</td></tr>`}).join('')}</tbody></table></div><p class="rnote">每種傾向 2 題，每題 1～4 分，滿分 8。★＝最像的傾向。成長型上升、衝動型下降，通常代表用錢習慣往好的方向走。</p>`})()}
@@ -2223,12 +2254,34 @@ render();
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.top===window&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script>
 <!-- 原始碼數位指紋（結尾）｜CHANCEY-MONEY-GARDEN-2026-ORIGINAL｜原創設計者：陳靜姿校長｜官方源頭：https://chancey58-spec.github.io/money-garden/｜CC BY-NC-SA 4.0：歡迎非商業改作，請保留原作者署名與本段註解 -->
+<script id="tts-script">
+/* 🔊 念給我聽：用瀏覽器內建的語音朗讀目前畫面的題目（不需要網路帳號；沒有中文語音的裝置會隱藏按鈕） */
+(function(){
+  if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+  var b=document.createElement('button');b.type='button';b.id='ttsBtn';b.className='allow-copy';b.textContent='🔊 念給我聽';
+  b.setAttribute('aria-label','念給我聽：朗讀目前畫面的文字');
+  var st=document.createElement('style');
+  st.textContent='#ttsBtn{position:fixed;left:12px;bottom:12px;z-index:60;font:inherit;font-weight:900;font-size:1rem;padding:10px 16px;border-radius:999px;border:3px solid #2F6B3A;background:#FFFDF5;color:#2F6B3A;box-shadow:0 4px 0 #2F6B3A;cursor:pointer}#ttsBtn.on{background:#2F6B3A;color:#fff}@media print{#ttsBtn{display:none!important}}';
+  document.head.appendChild(st);
+  function voice(){var vs=speechSynthesis.getVoices()||[];return vs.find(function(v){return /zh[-_]TW/i.test(v.lang)})||vs.find(function(v){return /^zh/i.test(v.lang)})||null}
+  function text(){var root=document.querySelector('#app .panel')||document.getElementById('app');if(!root)return '';
+    var c=root.cloneNode(true);c.querySelectorAll('[aria-hidden="true"],.big,svg,style,script').forEach(function(n){n.remove()});
+    return (c.innerText||c.textContent||'').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,'').replace(/\s+/g,' ').trim().slice(0,700)}
+  function stop(){speechSynthesis.cancel();b.classList.remove('on');b.textContent='🔊 念給我聽'}
+  b.addEventListener('click',function(){
+    if(speechSynthesis.speaking){stop();return}
+    var t=text();if(!t)return;var u=new SpeechSynthesisUtterance(t),v=voice();u.lang=v?v.lang:'zh-TW';if(v)u.voice=v;u.rate=0.95;
+    u.onend=u.onerror=stop;b.classList.add('on');b.textContent='⏹️ 停止朗讀';speechSynthesis.speak(u)});
+  document.addEventListener('click',function(e){if(e.target!==b&&e.target.closest&&e.target.closest('[data-act]')&&speechSynthesis.speaking)stop()},true);
+  document.body.appendChild(b);
+})();
+</script>
 <script id="cpa-script">
 /* 複製自動附出處（© 陳靜姿校長原創，CC BY-NC-SA 4.0）
    本頁文字可以自由選取與複製；一次複製超過 20 個字時，貼上的內容最後會自動附上出處與網址。
    輸入框、文字框，以及「一鍵複製」「複製信箱」「複製全部成績」等按鈕複製的內容都不受影響。 */
 (function(){
-  var PAGE='魔法金錢的秘密基地', MIN=20;
+  var PAGE='金錢的秘密基地・國小版', MIN=20;
   function inField(n){
     if(n&&n.nodeType!==1)n=n.parentElement;
     return !!(n&&n.closest&&n.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])'));

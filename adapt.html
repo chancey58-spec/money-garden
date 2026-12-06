@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改作指南｜金錢的秘密基地｜陳靜姿校長</title>
+<meta name="description" content="《金錢的秘密基地》改作指南：哪些可以依學校需求修改、哪些建議保留、署名與授權怎麼寫，以及不會寫程式也能在 GitHub 複製一份自己學校版本的步驟。CC BY-NC-SA 4.0。">
+<link rel="canonical" href="https://chancey58-spec.github.io/money-garden/adapt.html">
+<meta property="og:title" content="改作指南｜金錢的秘密基地">
+<meta property="og:url" content="https://chancey58-spec.github.io/money-garden/adapt.html">
+<meta property="og:image" content="https://chancey58-spec.github.io/money-garden/elementary/icon-512.png">
+<link rel="icon" href="elementary/icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:#2B2A22;background:#F4F7EE;line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bar a,.bar button{font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;color:#fff;background:#3E7A3A;border:0;border-radius:12px;padding:8px 14px;cursor:pointer}
+.bar a.alt{background:#1E6AB0}
+.card{background:#fff;border:2px solid #D6E2C8;border-radius:18px;padding:20px 22px}
+h1{font-size:1.6rem;margin:0 0 4px;color:#2F5E2C}
+.sub{margin:0 0 14px;color:#6B6A5E}
+h2{font-size:1.15rem;margin:22px 0 8px;color:#2F5E2C;border-left:5px solid #E5B04D;padding-left:8px}
+ul,ol{margin:4px 0;padding-left:1.3em}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:2px solid #D6E2C8;border-radius:14px;padding:12px 14px}
+.box.ok{background:#F2F9EC}.box.keep{background:#FFFBEF;border-color:#EBD9A8}.box.no{background:#FDF1EF;border-color:#EDC9C2}
+.box h3{margin:0 0 6px;font-size:1.02rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{border:1px solid #CFDCBF;padding:6px 8px;vertical-align:top;text-align:left}
+th{background:#EEF5E6}
+.copy{background:#F7F7F2;border:1px dashed #9DB58C;border-radius:10px;padding:10px 12px;font-size:.93rem}
+code{background:#EEF1E6;border-radius:4px;padding:0 4px}
+.foot{margin-top:16px;font-size:.78rem;color:#888;text-align:center}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+@media print{body{background:#fff}.bar{display:none}.card{border:0;padding:0}}
+</style></head><body><div class="wrap">
+<div class="bar"><a href="./">← 回到金錢的秘密基地</a><button type="button" onclick="print()">🖨️ 列印</button><a class="alt" href="https://github.com/chancey58-spec/money-garden" target="_blank" rel="noopener">GitHub 原始檔</a></div>
+<main class="card">
+<h1>✂️ 改作指南</h1>
+<p class="sub">《金錢的秘密基地》歡迎各校依學生需要改作。這頁說明哪些可以改、哪些建議保留、署名怎麼寫，以及怎麼複製一份自己學校的版本。不用等研習，照著做就能開始。</p>
+
+<h2>一、哪些可以改、哪些要保留</h2>
+<div class="two">
+<div class="box ok"><h3>✅ 歡迎依學校需要修改</h3><ul>
+<li>故事情境、人物和地名：改成學校所在社區的場景</li>
+<li>金額與物價：貼近在地生活，例如鄉下和都市的物價不同</li>
+<li>題目數量、順序與站別取捨，配合學校的節數</li>
+<li>學習單的版面、回家任務與替代做法</li>
+<li>語言：加注音、改成台語、客語、原住民族語或英語版本</li>
+<li>每年會變的數字：改 <code>annual-numbers.js</code> 一處即可</li>
+</ul></div>
+<div class="box keep"><h3>📌 建議保留（評鑑與公平需要）</h3><ul>
+<li>各站學習目標與規準向度：保留它們，才能用評鑑工具比較改作前後的成效</li>
+<li>答錯不扣分、給提示再試一次；家長簽名不計分，沒有零用錢的家庭有替代任務</li>
+<li>投資內容保持中立，並註明「不是投資建議」</li>
+<li>成績只存在裝置、不上傳的隱私設計</li>
+<li>原作者署名與 CC BY-NC-SA 4.0 授權連結</li>
+</ul></div>
+</div>
+<div class="box no" style="margin-top:14px"><h3>⛔ 不可以</h3><ul>
+<li>販售、收費課程或放進付費平台（非商業使用才在授權範圍內）</li>
+<li>拿掉原作者署名，或改成自己原創</li>
+<li>放入學生的真實姓名、照片、校徽或其他可以辨識學生的資料</li>
+</ul></div>
+
+<h2>二、署名與授權怎麼寫</h2>
+<p>改作後請一樣用 CC BY-NC-SA 4.0 分享，並在網頁或講義上寫清楚改了什麼。可以直接複製下面這段：</p>
+<div class="copy">本教材改作自陳靜姿校長《金錢的秘密基地》（https://chancey58-spec.github.io/money-garden/），依 CC BY-NC-SA 4.0 授權使用。改作者：○○縣○○國小○○○老師；改作內容：（例如：情境改為在地漁村、第 6 站改為班級市集、加上注音）。</div>
+
+<h2>三、不會寫程式也能複製一份（GitHub）</h2>
+<ol>
+<li>到 <a href="https://github.com/signup" target="_blank" rel="noopener">GitHub</a> 免費註冊帳號。</li>
+<li>打開 <a href="https://github.com/chancey58-spec/money-garden" target="_blank" rel="noopener">money-garden 原始檔</a>，按右上角 <b>Fork</b>，複製一份到自己的帳號。</li>
+<li>在自己的那份裡點要改的檔案（例如國小版是 <code>elementary/index.html</code>），按鉛筆圖示，用「搜尋」找到要改的文字，改好按 <b>Commit changes</b> 存檔。</li>
+<li><b>每次改完</b>，把同一個資料夾裡 <code>sw.js</code> 的 <code>VERSION</code> 換成新字串（例如加上當天日期），學生的裝置才會換成新版。國小版以 <code>mg-</code> 開頭、國中版以 <code>mgjh-</code>、家長版以 <code>mgpa-</code>、首頁以 <code>mgroot-</code> 開頭。</li>
+<li>到 <b>Settings → Pages</b>，Source 選 <b>Deploy from a branch</b>、分支選 <b>main</b>、資料夾選 <b>/ (root)</b>，按 Save。</li>
+<li>等 1～2 分鐘，網址會是 <code>https://你的帳號.github.io/money-garden/</code>。</li>
+</ol>
+<p>不想碰 GitHub 也沒關係：教師手冊、學習單包都有 PDF，可以直接下載改成學校的講義。程式細節請看 <a href="https://github.com/chancey58-spec/money-garden#readme" target="_blank" rel="noopener">README</a>。</p>
+
+<h2>四、正式名稱（改作或引用時請用這些名稱）</h2>
+<table>
+<tr><th>名稱</th><th>指的是</th></tr>
+<tr><td>陳靜姿校長｜教育實踐與課程研究空間（簡稱：陳靜姿校長教育研究空間）</td><td>個人總站 https://chancey58-spec.github.io/</td></tr>
+<tr><td>金錢的秘密基地（副標：理財素養與 SEL 闖關網）</td><td>本網站；三個版本是「金錢的秘密基地・國小版／國中版／家長版」</td></tr>
+<tr><td>校訂課程評鑑實戰網</td><td>姊妹站 https://chancey58-spec.github.io/training/guide.html</td></tr>
+<tr><td>課程評鑑五步走、用尺改課程、SEL 融入成效檢核</td><td>評鑑實戰網的三套工具（五步走附學習單；用尺改課程是規準校準）</td></tr>
+<tr><td>教師手冊、家長指南、學習單包、第一次上課流程卡、改作指南</td><td>本網站的文件</td></tr>
+</table>
+
+<h2>五、改好了，歡迎分享</h2>
+<p>改作的版本、在地化的情境或孩子的反應，歡迎寫信到 <a href="mailto:chancey5818@gmail.com?subject=%E3%80%90%E9%87%91%E9%8C%A2%E7%9A%84%E7%A7%98%E5%AF%86%E5%9F%BA%E5%9C%B0%E3%80%91%E6%94%B9%E4%BD%9C%E5%88%86%E4%BA%AB">chancey5818@gmail.com</a> 分享。取得您的同意後，會收錄成實踐足跡，讓更多學校參考。</p>
+<p class="foot">原創設計：陳靜姿校長《金錢的秘密基地》改作指南｜CC BY-NC-SA 4.0｜https://chancey58-spec.github.io/money-garden/</p>
+</main></div></body></html>

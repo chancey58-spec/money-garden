@@ -1,5 +1,5 @@
-/* 魔法金錢的秘密基地：離線快取。更新遊戲時把 VERSION 改掉，舊快取會自動清除。 */
-const VERSION = 'mg-2026-12-06p';
+/* 金錢的秘密基地：離線快取。更新遊戲時把 VERSION 改掉，舊快取會自動清除。 */
+const VERSION = 'mg-2026-12-06q';
 const CORE = ['./', './index.html', './handbook.html', './manifest.webmanifest',
   './garden.webp', './greenhouse.webp', './harbor.webp', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
