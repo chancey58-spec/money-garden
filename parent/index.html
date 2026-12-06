@@ -409,7 +409,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){storeOK
 function warn(){document.getElementById('storeWarn').style.display=storeOK?'none':'block'}
 function ss(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
 function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
-let K=null, V={name:'login'};
+let K=null, V={name:'login'};try{const q=new URLSearchParams(location.search).get('stage');if(q==='es'||q==='jh')V.ns=q}catch(e){}
 const STAGE={es:'國小',jh:'國中'};
 const kidById=id=>D.kids.find(k=>k.id===id);
 function rec(id){K.rec=K.rec||{};K.rec[K.stage]=K.rec[K.stage]||{};return K.rec[K.stage][id]=K.rec[K.stage][id]||{}}
