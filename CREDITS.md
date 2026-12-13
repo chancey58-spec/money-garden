@@ -18,7 +18,7 @@
 ## 其他素材
 - 地圖、角色與小梨子等圖形：以程式繪製（SVG），屬本作品的一部分。
 - 表情符號：顯示時使用各裝置系統內建的 emoji 字型。
-- 字型：標題用 LXGW WenKai TC（霞鶩文楷），經 Google Fonts 載入，SIL Open Font License 1.1；內文使用各裝置內建字型。
+- 字型：標題用 LXGW WenKai TC（霞鶩文楷）700，SIL Open Font License 1.1；字型檔放在本站 fonts/ 資料夾（取自 Google Fonts 的分割檔），訪客不會連到 Google；內文使用各裝置內建字型。
 - 音效：以瀏覽器 Web Audio 即時合成，沒有使用外部音檔。
 
 ## 隱私
