@@ -1,1 +1,1 @@
-window.MG_NUM={asOf:"2026 年 12 月",year:2026,wageH:196,wageM:29500,cardRateCap:15,vat:5,taxLow:5,next:{year:2027,wageH:205,wageM:30900,status:"勞動部審議通過，待行政院核定"}},window.MG_NUM.note="（數字更新至 "+MG_NUM.asOf+"；"+MG_NUM.next.year+" 年起預計調為時薪 "+MG_NUM.next.wageH+" 元、月薪 "+MG_NUM.next.wageM.toLocaleString("en-US")+" 元，"+MG_NUM.next.status+"）";
+window.MG_NUM={asOf:"2026 年 12 月",year:2027,wageH:205,wageM:30900,cardRateCap:15,vat:5,taxLow:5,prev:{year:2026,wageH:196,wageM:29500}},window.MG_NUM.note="（"+MG_NUM.year+" 年 1 月 1 日起適用；數字更新至 "+MG_NUM.asOf+"）";
